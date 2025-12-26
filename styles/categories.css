@@ -1,0 +1,82 @@
+.categories {
+    padding: 24px 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px 8px;
+    justify-items: center;
+}
+
+.category {
+    width: 80px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    padding: 3px;
+    position: relative;
+    /* for pseudo-element */
+    overflow: visible;
+    /* allow pseudo-element to show outside */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* normal categories with solid meron border */
+.circle:not(.spin) {
+    border: 2px solid #832729;
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.category span {
+    font-size: 1.2rem;
+    margin-top: 8px;
+    display: block;
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    color: #333;
+}
+
+/* spinning dotted circle only */
+.circle.spin {
+    border: none;
+    /* remove solid border */
+}
+
+.circle.spin::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 12px);
+    border-radius: 50%;
+    border: dotted #832729;
+    /* dotted spinning border */
+    animation: spin 10s linear infinite;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Rotation keyframes */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

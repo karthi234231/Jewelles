@@ -1,0 +1,177 @@
+/* Overlay */
+.login-popup .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+}
+
+/* Popup Card */
+.login-popup .popup-card {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    max-width: 24rem;
+    width: 90%;
+    background-color: #fff;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    z-index: 1010;
+    animation: slideUp 0.5s forwards ease-out;
+}
+
+/* Slide-up animation */
+@keyframes slideUp {
+    from {
+        transform: translateX(-50%) translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Close button */
+.login-popup .close-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    padding: 0.25rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-popup .close-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Top section */
+.popup-top {
+    position: relative;
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    background-color: #FFF4E6;
+}
+
+/* Icon circle with dotted spin */
+.icon-circle {
+    position: relative;
+    margin: 0 auto 1rem;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background-color: #FFF4E6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dotted-spin {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px dashed #8B232D;
+    animation: spin 2s linear infinite;
+    z-index: 0;
+    /* behind icon */
+}
+
+.gift-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    z-index: 1;
+    /* on top of dotted circle */
+}
+
+/* Spin animation */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Headings and sub-text */
+.popup-top h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #8B232D;
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.popup-top .sub-text {
+    font-size: 0.75rem;
+    color: #855E30;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+/* Form section */
+.popup-form {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.popup-form input {
+    height: 3rem;
+    border-radius: 9999px;
+    border: 1px solid #ccc;
+    padding: 0 1rem;
+    outline: none;
+    font-size: 0.875rem;
+    transition: border-color 0.2s;
+}
+
+.popup-form input:focus {
+    border-color: #8B232D;
+}
+
+.popup-form button {
+    background-color: #8B232D;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.5rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+
+.popup-form button:active {
+    transform: scale(0.95);
+}
+
+/* Terms text */
+.terms-text {
+    font-size: 0.625rem;
+    color: #555;
+    text-align: center;
+    padding: 0 1.5rem 1rem;
+}
+
+.terms-text a {
+    text-decoration: underline;
+    color: #8B232D;
+    transition: color 0.2s;
+}
+
+.terms-text a:hover {
+    color: #C96A6F;
+}

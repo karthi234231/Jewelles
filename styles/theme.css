@@ -1,0 +1,16 @@
+:root {
+    --primary: #832729;
+    --gold: #c5a059;
+
+    --bg-light: #ffffff;
+    --bg-dark: #121212;
+
+    --text-light: #333333;
+    --text-dark: #e0e0e0;
+}
+
+body {
+    background: var(--bg-light);
+    color: var(--text-light);
+    font-family: "Lato", sans-serif;
+}
