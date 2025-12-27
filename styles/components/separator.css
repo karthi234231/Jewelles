@@ -1,0 +1,27 @@
+.separator-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0 8vw;
+    /* gap from borders */
+    margin: 4vh 0;
+}
+
+.separator-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right,
+            transparent,
+            var(--primary),
+            transparent);
+    opacity: 0.9;
+}
+
+.separator-diamond {
+    width: 14px;
+    height: 14px;
+    background-color: var(--primary);
+    transform: rotate(45deg);
+    margin: 0 3vw;
+    opacity: 0.95;
+}

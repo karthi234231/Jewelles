@@ -1,33 +1,48 @@
 .categories {
-    padding: 24px 16px;
+    padding: 3rem 1.5rem;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px 8px;
+    /* max 4 per row */
+    gap: 2rem;
+    /* adjust spacing for luxury look */
     justify-items: center;
+    /* center items in their grid cell */
+    width: 100%;
 }
 
+/* For incomplete last row: less than 4 items */
+.grid> :nth-last-child(-n + 4):nth-child(n + 5) {
+    /* flex-like behavior for last row */
+    justify-self: center;
+}
+
+/* Optional: Use flex for last row to distribute nicely */
+.grid:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 2rem;
+}
+
+
 .category {
-    width: 80px;
+    width: 90px;
     text-align: center;
     cursor: pointer;
 }
 
 .circle {
-    width: 64px;
-    height: 64px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
-    padding: 3px;
+    padding: 4px;
     position: relative;
-    /* for pseudo-element */
-    overflow: visible;
-    /* allow pseudo-element to show outside */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
-/* normal categories with solid meron border */
 .circle:not(.spin) {
     border: 2px solid #832729;
 }
@@ -40,37 +55,28 @@
 }
 
 .category span {
-    font-size: 1.2rem;
-    margin-top: 8px;
+    margin-top: 10px;
     display: block;
-    text-align: center;
-    font-family: 'Lato', sans-serif;
-    color: #333;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    color: #2c2c2c;
 }
 
-/* spinning dotted circle only */
+/* 🔄 Dotted spinning luxury border */
 .circle.spin {
     border: none;
-    /* remove solid border */
 }
 
 .circle.spin::before {
     content: "";
     position: absolute;
-    top: -6px;
-    left: -6px;
-    width: calc(100% + 12px);
-    height: calc(100% + 12px);
+    inset: -7px;
     border-radius: 50%;
-    border: dotted #832729;
-    /* dotted spinning border */
-    animation: spin 10s linear infinite;
-    box-sizing: border-box;
-    pointer-events: none;
-    z-index: 10;
+    border: 2px dashed #832729;
+    animation: spin 12s linear infinite;
+    opacity: 0.85;
 }
 
-/* Rotation keyframes */
 @keyframes spin {
     from {
         transform: rotate(0deg);
