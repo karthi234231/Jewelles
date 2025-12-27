@@ -5,52 +5,52 @@ import "@/styles/components/reels-carousel.css";
 
 interface Reel {
     id: string;
+    type: "youtube" | "instagram" | "facebook";
     url: string;
 }
 
 const reelsData: Reel[] = [
-    { id: "1", url: "https://www.youtube.com/embed/59_usZm0HRg" },
-    { id: "2", url: "https://www.youtube.com/embed/NIdHUIVXaww" },
-    { id: "3", url: "https://www.youtube.com/embed/6UwOxrfJqPA" },
-    { id: "4", url: "https://www.youtube.com/embed/xxfjf3smJmk" },
-    { id: "5", url: "https://www.youtube.com/embed/87ljuIdrnKE" },
+    { id: "yt1", type: "youtube", url: "https://www.youtube.com/embed/59_usZm0HRg" },
+    { id: "yt2", type: "youtube", url: "https://www.youtube.com/embed/NIdHUIVXaww" },
+    { id: "yt3", type: "youtube", url: "https://www.youtube.com/embed/6UwOxrfJqPA" },
+    { id: "yt4", type: "youtube", url: "https://www.youtube.com/embed/xxfjf3smJmk" },
+    { id: "yt5", type: "youtube", url: "https://www.youtube.com/embed/87ljuIdrnKE" }
 ];
 
 export default function ReelsCarousel() {
     const containerRef = useRef<HTMLDivElement>(null);
     const [centerIndex, setCenterIndex] = useState(0);
 
-    const reels = [...reelsData, ...reelsData, ...reelsData];
-
     useEffect(() => {
         const container = containerRef.current;
         if (!container) return;
 
-        container.scrollLeft = container.scrollWidth / 3;
+        const handleScroll = () => {
+            const cards = Array.from(container.children) as HTMLElement[];
+            const containerCenter =
+                container.scrollLeft + container.offsetWidth / 2;
 
-        let raf: number;
-        const speed = 0.35;
+            let closestIndex = 0;
+            let minDistance = Infinity;
 
-        const animate = () => {
-            if (!container) return;
+            cards.forEach((card, index) => {
+                const cardCenter =
+                    card.offsetLeft + card.offsetWidth / 2;
+                const distance = Math.abs(containerCenter - cardCenter);
 
-            container.scrollLeft += speed;
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = index;
+                }
+            });
 
-            const sectionWidth = container.scrollWidth / 3;
-            if (container.scrollLeft >= sectionWidth * 2) {
-                container.scrollLeft -= sectionWidth;
-            }
-
-            const cardWidth = 282;
-            const index =
-                Math.round(container.scrollLeft / cardWidth) % reelsData.length;
-            setCenterIndex(index);
-
-            raf = requestAnimationFrame(animate);
+            setCenterIndex(closestIndex);
         };
 
-        raf = requestAnimationFrame(animate);
-        return () => cancelAnimationFrame(raf);
+        container.addEventListener("scroll", handleScroll);
+        handleScroll(); // initial detect
+
+        return () => container.removeEventListener("scroll", handleScroll);
     }, []);
 
     return (
@@ -58,19 +58,22 @@ export default function ReelsCarousel() {
             <h2 className="reels-title">Our Reels</h2>
 
             <div className="reels-carousel" ref={containerRef}>
-                {reels.map((reel, idx) => {
-                    const isCenter = idx % reelsData.length === centerIndex;
+                {reelsData.map((reel, idx) => {
+                    const isCenter = idx === centerIndex;
+
                     return (
                         <div
-                            key={`${reel.id}-${idx}`}
+                            key={reel.id}
                             className={`reel-card ${isCenter ? "center" : ""}`}
                         >
-                            <iframe
-                                loading={isCenter ? "eager" : "lazy"}
-                                src={`${reel.url}?autoplay=${isCenter ? 1 : 0}&mute=1&controls=1`}
-                                allow="autoplay; encrypted-media"
-                                allowFullScreen
-                            />
+                            {reel.type === "youtube" && (
+                                <iframe
+                                    loading="lazy"
+                                    src={`${reel.url}?autoplay=${isCenter ? 1 : 0}&mute=1&controls=1&playsinline=1`}
+                                    allow="autoplay; encrypted-media"
+                                    allowFullScreen
+                                />
+                            )}
                         </div>
                     );
                 })}

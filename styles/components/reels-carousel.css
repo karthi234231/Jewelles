@@ -15,29 +15,28 @@
 .reels-carousel {
     display: flex;
     gap: 2rem;
-    overflow-x: hidden;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
     padding: 0 20vw;
 }
 
 .reel-card {
     flex: 0 0 260px;
     height: 460px;
-    border-radius: 1.6rem;
-    background: #fff;
-    overflow: hidden;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.15);
+    scroll-snap-align: center;
+    filter: blur(4px) grayscale(40%);
     transform: scale(0.85);
-    filter: blur(4px) grayscale(50%);
-    opacity: 0.55;
-    transition: all 0.5s ease;
+    opacity: 0.6;
+    transition: all 0.4s ease;
 }
 
 .reel-card.center {
-    transform: scale(1);
     filter: none;
+    transform: scale(1);
     opacity: 1;
     z-index: 5;
 }
+
 
 .reel-card iframe {
     width: 100%;
