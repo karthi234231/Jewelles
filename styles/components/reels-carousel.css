@@ -17,17 +17,24 @@
     gap: 2rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    /* smooth snapping */
     padding: 0 20vw;
+    -webkit-overflow-scrolling: touch;
+    /* smooth scroll on mobile */
 }
 
 .reel-card {
     flex: 0 0 260px;
+    /* each card width fixed */
     height: 460px;
     scroll-snap-align: center;
+    /* snap cards to center */
     filter: blur(4px) grayscale(40%);
     transform: scale(0.85);
     opacity: 0.6;
     transition: all 0.4s ease;
+    border-radius: 1.6rem;
 }
 
 .reel-card.center {
@@ -36,7 +43,6 @@
     opacity: 1;
     z-index: 5;
 }
-
 
 .reel-card iframe {
     width: 100%;
