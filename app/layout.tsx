@@ -20,7 +20,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#ffcc00" />
+        <link rel="icon" href="/icons/icon-192x192.png" />
+      </head>
+      <body>{children}
+
+      </body>
     </html>
   );
 }
+
