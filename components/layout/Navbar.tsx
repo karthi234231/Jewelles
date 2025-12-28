@@ -10,27 +10,26 @@ import "@/styles/navbar.css";
 
 export default function Navbar() {
     const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+    const [ready, setReady] = useState(false); // PWA install ready
 
     useEffect(() => {
         const handler = (e: any) => {
-            e.preventDefault(); // prevent automatic browser prompt
-            setDeferredPrompt(e); // store the event
+            e.preventDefault();
+            setDeferredPrompt(e);
+            setReady(true); // mark as ready immediately
         };
 
         window.addEventListener("beforeinstallprompt", handler);
-
         return () => window.removeEventListener("beforeinstallprompt", handler);
     }, []);
 
     const handleAddToHome = () => {
-        if (!deferredPrompt) {
-            alert("PWA install not available yet.");
-            return;
-        }
-        deferredPrompt.prompt(); // show browser install prompt
+        if (!deferredPrompt) return; // do nothing if not ready
+        deferredPrompt.prompt();
         deferredPrompt.userChoice.then((choiceResult: any) => {
             console.log(choiceResult.outcome); // accepted / dismissed
-            setDeferredPrompt(null); // hide the prompt
+            setDeferredPrompt(null);
+            setReady(false);
         });
     };
 
@@ -45,9 +44,18 @@ export default function Navbar() {
 
                 {/* Right */}
                 <div className="nav-actions">
-                    {/* Storefront button triggers Add to Home */}
-                    <button className="nav-icon" onClick={handleAddToHome}>
+                    {/* Storefront icon triggers Add to Home */}
+                    <button
+                        className="nav-icon relative"
+                        onClick={handleAddToHome}
+                        disabled={!ready} // disable until ready
+                        title={!ready ? "Preparing install..." : "Add to Home Screen"}
+                    >
                         <StorefrontIcon fontSize="large" />
+                        {/* Optional small badge when ready */}
+                        {ready && (
+                            <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                        )}
                     </button>
 
                     <button className="nav-icon"><FavoriteBorderIcon fontSize="large" /></button>
