@@ -1,33 +1,19 @@
 "use client";
 
-import { useEffect } from "react";
-
 import Categories from "@/components/home/Categories";
 import PromoBanner from "@/components/home/PromoBanner";
 import CTAButton from "@/components/home/CTAButton";
 import Separator from "@/components/common/Separator";
 import ReelCarousel from "@/components/home/ReelsCarousel";
 
-
 export default function HomePage() {
-  useEffect(() => {
-    // no popup logic for now
-  }, []);
-
   return (
-    <>
-
-
-      <main style={{ paddingTop: "72px" }}>
-
-        <Categories />
-        <Separator />
-        <PromoBanner />
-        <CTAButton />
-        <ReelCarousel />
-
-      </main>
-
-    </>
+    <main style={{ paddingTop: "72px" }} className="fade-in">
+      <Categories />
+      <Separator />
+      <PromoBanner />
+      <CTAButton />
+      <ReelCarousel />
+    </main>
   );
 }
