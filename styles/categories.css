@@ -2,6 +2,18 @@
     padding: 3rem 1.5rem;
 }
 
+.categories .category {
+    margin: -1rem;
+    text-decoration: none;
+}
+
+.link-text {
+    font-size: 5rem;
+    font-family: var(--font-body);
+    color: #2c2c2c;
+    margin-top: 0.5rem;
+}
+
 .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -70,12 +82,13 @@
 .circle.spin::before {
     content: "";
     position: absolute;
-    inset: -7px;
+    inset: -1px;
     border-radius: 50%;
     border: 2px dashed #832729;
-    animation: spin 12s linear infinite;
+    animation: spin 45s linear infinite;
     opacity: 0.85;
 }
+
 
 @keyframes spin {
     from {

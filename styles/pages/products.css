@@ -1,0 +1,218 @@
+/* ================= Root Colors ================= */
+:root {
+    --primary: #832729;
+    --secondary: #b89e7f;
+
+    --background-light: #ffffff;
+    --background-dark: #221016;
+
+    --surface-dark: #2d161d;
+    --border-light: #d8d2c4;
+    --border-dark: #3a1f28;
+
+    --shadow-light: rgba(0, 0, 0, 0.08);
+    --shadow-heavy: rgba(0, 0, 0, 0.18);
+}
+
+/* ================= Typography ================= */
+.font-display {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    letter-spacing: 0.4px;
+}
+
+/* ================= Header ================= */
+.luxury-header {
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.breadcrumb-link {
+    color: #777;
+    cursor: pointer;
+}
+
+.breadcrumb-icon {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.breadcrumb-current {
+    font-weight: 600;
+}
+
+.page-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.results-count {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ================= Filters ================= */
+.luxury-filter-bar {
+    display: flex;
+    gap: 0.7rem;
+    overflow-x: auto;
+}
+
+.btn-outline-luxury {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.75rem;
+    border: 1px solid var(--border-light);
+    background: transparent;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* ================= Grid ================= */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+/* ================= Product Card ================= */
+.product-card {
+    width: 100%;
+    background-color: var(--background-light);
+    border: 1.2px solid var(--border-light);
+    border-radius: 1.3rem;
+    box-shadow: 0 6px 18px var(--shadow-light);
+    padding: 0.75rem;
+    transition: all 0.35s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 14px 40px var(--shadow-heavy);
+}
+
+/* ================= Image ================= */
+.product-image-wrapper {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #f4f4f4;
+}
+
+.product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.06);
+}
+
+/* ================= Info ================= */
+.product-info {
+    margin-top: 0.6rem;
+}
+
+.product-info h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #2b1a1a;
+    line-height: 1.35;
+}
+
+.price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.price span {
+    font-size: 0.75rem;
+}
+
+/* ================= Actions ================= */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+}
+
+/* ================= Buttons ================= */
+.btn-secondary {
+    background: transparent;
+    border: 1.3px solid var(--border-light);
+    color: var(--secondary);
+    padding: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary);
+    color: #fff;
+}
+
+.btn-add-cart {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(131, 39, 41, 0.45);
+    transition: all 0.35s ease;
+}
+
+.btn-add-cart:hover {
+    background: #6f1f22;
+    transform: translateY(-2px);
+}
+
+/* ================= Responsive Enhancements ================= */
+@media (min-width: 390px) {
+    .products-grid {
+        gap: 1.8rem;
+    }
+}
+
+@media (min-width: 640px) {
+    .products-grid {
+        gap: 2.2rem;
+    }
+}
+
+/* ================= Utilities ================= */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    scrollbar-width: none;
+}
+
+/* ================= Dark Mode ================= */
+.dark .product-card {
+    background-color: var(--surface-dark);
+    border-color: var(--border-dark);
+}
+
+.dark .product-info h3 {
+    color: #f4f1f1;
+}
+
+.dark .luxury-header {
+    background-color: rgba(34, 16, 22, 0.95);
+}

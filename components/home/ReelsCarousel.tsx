@@ -10,9 +10,9 @@ interface Reel {
 }
 
 const reelsData: Reel[] = [
-    { id: "yt1", type: "youtube", url: "https://www.youtube.com/embed/59_usZm0HRg" },
+    { id: "yt1", type: "youtube", url: "https://www.youtube.com/embed/6UwOxrfJqPA" },
     { id: "yt2", type: "youtube", url: "https://www.youtube.com/embed/NIdHUIVXaww" },
-    { id: "yt3", type: "youtube", url: "https://www.youtube.com/embed/6UwOxrfJqPA" },
+    { id: "yt3", type: "youtube", url: "https://www.youtube.com/embed/59_usZm0HRg" },
     { id: "yt4", type: "youtube", url: "https://www.youtube.com/embed/xxfjf3smJmk" },
     { id: "yt5", type: "youtube", url: "https://www.youtube.com/embed/87ljuIdrnKE" }
 ];
@@ -21,23 +21,21 @@ export default function ReelsCarousel() {
     const containerRef = useRef<HTMLDivElement>(null);
     const [centerIndex, setCenterIndex] = useState(0);
 
+    // Detect center card on scroll
     useEffect(() => {
         const container = containerRef.current;
         if (!container) return;
 
         const handleScroll = () => {
             const cards = Array.from(container.children) as HTMLElement[];
-            const containerCenter =
-                container.scrollLeft + container.offsetWidth / 2;
+            const containerCenter = container.scrollLeft + container.offsetWidth / 2;
 
             let closestIndex = 0;
             let minDistance = Infinity;
 
             cards.forEach((card, index) => {
-                const cardCenter =
-                    card.offsetLeft + card.offsetWidth / 2;
+                const cardCenter = card.offsetLeft + card.offsetWidth / 2;
                 const distance = Math.abs(containerCenter - cardCenter);
-
                 if (distance < minDistance) {
                     minDistance = distance;
                     closestIndex = index;
@@ -48,7 +46,7 @@ export default function ReelsCarousel() {
         };
 
         container.addEventListener("scroll", handleScroll);
-        handleScroll(); // initial detect
+        handleScroll(); // detect initially
 
         return () => container.removeEventListener("scroll", handleScroll);
     }, []);
@@ -60,12 +58,8 @@ export default function ReelsCarousel() {
             <div className="reels-carousel" ref={containerRef}>
                 {reelsData.map((reel, idx) => {
                     const isCenter = idx === centerIndex;
-
                     return (
-                        <div
-                            key={reel.id}
-                            className={`reel-card ${isCenter ? "center" : ""}`}
-                        >
+                        <div key={reel.id} className={`reel-card ${isCenter ? "center" : ""}`}>
                             {reel.type === "youtube" && (
                                 <iframe
                                     loading="lazy"

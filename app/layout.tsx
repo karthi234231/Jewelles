@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "@/styles/globals.css";
-
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-heading",
@@ -20,7 +21,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#ffcc00" />
+        <link rel="icon" href="/icons/icon-192x192.png" />
+      </head>
+      <body>
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
+
