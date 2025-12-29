@@ -7,8 +7,8 @@ const Footer = () => {
             {/* BRAND */}
             <div className="footer-brand">
                 <h1 className="footer-logo">
-                    <span className="logo-initial">T</span>
-                    ANISHQ<span className="logo-last">.</span>
+                    <span className="logo-initial">J</span>
+                    EWELLES<span className="logo-last">.</span>
 
                 </h1>
             </div>
@@ -43,7 +43,7 @@ const Footer = () => {
                     <div className="icon-circle">📞</div>
                     <div>
                         <span>Call Us</span>
-                        <a href="tel:18002660123">1800-266-0123</a>
+                        <a href="tel:18002660123">9553627999</a>
                     </div>
                 </div>
 
@@ -51,7 +51,7 @@ const Footer = () => {
                     <div className="icon-circle">💬</div>
                     <div>
                         <span>Chat With Us</span>
-                        <a href="tel:+918147349242">+91 8147349242</a>
+                        <a href="tel:+918147349242">+91 9553627999</a>
                     </div>
                 </div>
 

@@ -1,0 +1,218 @@
+[
+    {
+        "id": "royal-rajwadi-jhumka",
+        "name": "Royal Rajwadi Jhumka",
+        "category": "jhumkas",
+        "price": 5100,
+        "badge": "Bestseller",
+        "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDeASU9PX_fUVAF9kdoW2kRdFJTsvWhJXttT9M8vnwEG4ZU96WsInXgXIDUacIPcvxm0EhmhPnRoZBPVZbeFEISJimhjxyueT1kbYMjH8dZcVctwErVGKD2MAHGY3F5fj9qjc56dWp0ZPD9He6ULrpZC04RqhI2I8JsXkpait1_VzipgCC0WdON6jE7GWYM1Fi5gt3i5wy",
+        "description": "Traditional Rajwadi jhumkas with royal craftsmanship."
+    },
+    {
+        "id": "royal-rajwadi-festive",
+        "name": "Dassehra Special Jhumka",
+        "category": "festive",
+        "price": 5100,
+        "badge": "Bestseller",
+        "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDeASU9PX_fUVAF9kdoW2kRdFJTsvWhJXttT9M8vnwEG4ZU96WsInXgXIDUacIPcvxm0EhmhPnRoZBPVZbeFEISJimhjxyueT1kbYMjH8dZcVctwErVGKD2MAHGY3F5fj9qjc56dWp0ZPD9He6ULrpZC04RqhI2I8JsXkpait1_VzipgCC0WdON6jE7GWYM1Fi5gt3i5wy",
+        "description": "Traditional Rajwadi jhumkas with royal craftsmanship."
+    },
+    {
+        "id": "antique-ruby-jhumka",
+        "name": "Antique Ruby Jhumka",
+        "category": "jhumkas",
+        "price": 1299,
+        "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuA1xV6lsD2KakFXTW9UoV8BhlCkB0weXqM1iQn_H5HO4XFQUr3ewaSJvAQG8AYN-wTm0fB7Azuc76EF0J8u3Wndx8s6AW7B9kytGtTp2vDcqYEeKPtyF6iFGQjYMcZW-cUdL6K4oCADNDDaLnpVhVuIcaocH9y1M42F5ybEy8Nsm8ldtYMgv3IY13oSU46",
+        "description": "Antique gold plated jhumka with ruby stones."
+    },
+    {
+        "id": "temple-jhumka",
+        "name": "Temple Style Jhumka",
+        "category": "jhumkas",
+        "price": 899,
+        "badge": "Trending",
+        "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBxOC_Bfh_X1CD6VIfCyivVtBWJq32Z_1o12ykShcrwDkGOZqEwbGZYropwK3mZ6IXRug6qR1dps8_zYqQrovYF6GAy1NnVZXQ8jvJ62FHA5-Slm4dFKfGOQwl6VWiTpRBYifrS_uNasUai5m-uDEouZmmBTmx6tI_NHYJxqLWpu91V68eGUxkXDsmTRC",
+        "description": "Classic temple design jhumkas for festive wear."
+    },
+    {
+        "id": "silver-oxidised-jhumka",
+        "name": "Silver Oxidised Jhumka",
+        "category": "jhumkas",
+        "price": 550,
+        "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCPOSKqxlV44S8KF8jPTycWgc3jTeiLohg5jNxTAsvMoB0GM5JXU_9ovs0CDhiZplXsJKHNL7swC4pwwxWA2CxOjU8D6-Ja_7lUMG8rYHqTSLka1n9JMj6SAo2FXhplWV6BMpYK56mVMzBTSbOueDRqknnswzOByglkyD6mz9P_LZaVRH1fdh4ExzQ",
+        "description": "Lightweight oxidised silver jhumkas."
+    },
+    {
+        "id": "pearl-kundan-jhumka",
+        "name": "Pearl Kundan Jhumka",
+        "category": "jhumkas",
+        "price": 2450,
+        "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCpEh3lqz_-QcMtAT4Z8hQssVVIJ1oICniHqHFZ_gP5e6RgdXn9g4hRPC4nRciOa6u0zA67oOhBiIrll0Ry6gsxqGa643jLAgSi3nGRw2oLN4ZeM_r4JlxVatrjr9ICnJpkoj4Fcn5LnfEIPKXpvQ4wyki4GTG-W2l0ZBb6dMuaxsSwz7X2vkSebeqJOn",
+        "description": "Elegant pearl kundan jhumkas."
+    },
+    {
+        "id": "emerald-bangles",
+        "name": "Emerald Stone Bangles",
+        "category": "bangles",
+        "price": 7200,
+        "badge": "Bestseller",
+        "image": "https://example.com/bangles1.jpg",
+        "description": "Premium emerald studded bangles."
+    },
+    {
+        "id": "gold-polish-bangles",
+        "name": "Gold Polish Bangles",
+        "category": "bangles",
+        "price": 3400,
+        "image": "https://example.com/bangles2.jpg",
+        "description": "Traditional gold polish bangles."
+    },
+    {
+        "id": "kundan-bridal-bangles",
+        "name": "Kundan Bridal Bangles",
+        "category": "bangles",
+        "price": 8600,
+        "badge": "Trending",
+        "image": "https://example.com/bangles3.jpg",
+        "description": "Heavy bridal kundan bangles."
+    },
+    {
+        "id": "pearl-bangles",
+        "name": "Pearl Embedded Bangles",
+        "category": "bangles",
+        "price": 4100,
+        "image": "https://example.com/bangles4.jpg",
+        "description": "Elegant pearl bangles."
+    },
+    {
+        "id": "oxidised-silver-bangles",
+        "name": "Oxidised Silver Bangles",
+        "category": "bangles",
+        "price": 1900,
+        "image": "https://example.com/bangles5.jpg",
+        "description": "Daily wear oxidised bangles."
+    },
+    {
+        "id": "diamond-ring",
+        "name": "Minimal Diamond Ring",
+        "category": "rings",
+        "price": 15999,
+        "badge": "Bestseller",
+        "image": "https://example.com/ring1.jpg",
+        "description": "Minimal diamond ring for daily luxury."
+    },
+    {
+        "id": "kundan-ring",
+        "name": "Kundan Statement Ring",
+        "category": "rings",
+        "price": 3800,
+        "image": "https://example.com/ring2.jpg",
+        "description": "Bold kundan statement ring."
+    },
+    {
+        "id": "emerald-ring",
+        "name": "Emerald Stone Ring",
+        "category": "rings",
+        "price": 6200,
+        "image": "https://example.com/ring3.jpg",
+        "description": "Emerald gemstone ring."
+    },
+    {
+        "id": "pearl-ring",
+        "name": "Classic Pearl Ring",
+        "category": "rings",
+        "price": 2200,
+        "image": "https://example.com/ring4.jpg",
+        "description": "Elegant pearl ring."
+    },
+    {
+        "id": "gold-band-ring",
+        "name": "Gold Band Ring",
+        "category": "rings",
+        "price": 5400,
+        "image": "https://example.com/ring5.jpg",
+        "description": "Traditional gold band ring."
+    },
+    {
+        "id": "bridal-kundan-necklace",
+        "name": "Bridal Kundan Necklace",
+        "category": "necklaces",
+        "price": 18500,
+        "badge": "Bestseller",
+        "image": "https://example.com/necklace1.jpg",
+        "description": "Heavy bridal kundan necklace set."
+    },
+    {
+        "id": "temple-necklace",
+        "name": "Temple Design Necklace",
+        "category": "necklaces",
+        "price": 12400,
+        "image": "https://example.com/necklace2.jpg",
+        "description": "South Indian temple necklace."
+    },
+    {
+        "id": "pearl-layered-necklace",
+        "name": "Pearl Layered Necklace",
+        "category": "necklaces",
+        "price": 6900,
+        "image": "https://example.com/necklace3.jpg",
+        "description": "Layered pearl necklace."
+    },
+    {
+        "id": "emerald-choker",
+        "name": "Emerald Choker",
+        "category": "necklaces",
+        "price": 8800,
+        "image": "https://example.com/necklace4.jpg",
+        "description": "Modern emerald choker necklace."
+    },
+    {
+        "id": "gold-chain-necklace",
+        "name": "Classic Gold Chain",
+        "category": "necklaces",
+        "price": 5400,
+        "image": "https://example.com/necklace5.jpg",
+        "description": "Simple gold chain necklace."
+    },
+    {
+        "id": "stud-earrings",
+        "name": "Diamond Stud Earrings",
+        "category": "earrings",
+        "price": 9200,
+        "badge": "Trending",
+        "image": "https://example.com/earring1.jpg",
+        "description": "Minimal diamond stud earrings."
+    },
+    {
+        "id": "gold-hoops",
+        "name": "Gold Hoop Earrings",
+        "category": "earrings",
+        "price": 3600,
+        "image": "https://example.com/earring2.jpg",
+        "description": "Classic gold hoop earrings."
+    },
+    {
+        "id": "pearl-drops",
+        "name": "Pearl Drop Earrings",
+        "category": "earrings",
+        "price": 2400,
+        "image": "https://example.com/earring3.jpg",
+        "description": "Elegant pearl drop earrings."
+    },
+    {
+        "id": "kundan-earrings",
+        "name": "Kundan Earrings",
+        "category": "earrings",
+        "price": 4200,
+        "image": "https://example.com/earring4.jpg",
+        "description": "Traditional kundan earrings."
+    },
+    {
+        "id": "oxidised-earrings",
+        "name": "Oxidised Silver Earrings",
+        "category": "earrings",
+        "price": 1500,
+        "image": "https://example.com/earring5.jpg",
+        "description": "Daily wear oxidised earrings."
+    }
+]

@@ -7,6 +7,7 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
 import "@/styles/navbar.css";
+import Link from "next/link";
 
 export default function Navbar() {
     const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -38,9 +39,11 @@ export default function Navbar() {
             <div className="navbar-inner">
 
                 {/* Left */}
-                <button aria-label="Menu" className="nav-icon">
-                    <MenuIcon fontSize="large" />
-                </button>
+                <Link href="/" aria-label="Go to Home">
+                    <button className="nav-icon">
+                        <MenuIcon fontSize="large" />
+                    </button>
+                </Link>
 
                 {/* Right */}
                 <div className="nav-actions">
