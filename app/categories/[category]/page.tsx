@@ -1,4 +1,4 @@
-
+import Link from "next/link";
 import products from "@/app/utils/products.json";
 import "@/styles/pages/products.css";
 
@@ -25,14 +25,14 @@ export default async function CategoryPage({
                     <span className="material-symbols-outlined text-[10px] text-gray-400">
                         chevron_right
                     </span>
-                    <span className="font-semibold">
+                    <span className="font-semibold capitalize">
                         {category.replace("-", " ")}
                     </span>
                 </nav>
 
                 {/* Title */}
                 <div className="flex items-center justify-between">
-                    <h1 className="text-2xl font-bold tracking-tight">
+                    <h1 className="text-2xl font-bold tracking-tight capitalize">
                         {category.replace("-", " ")}
                     </h1>
                     <span className="text-sm font-semibold text-primary">
@@ -56,13 +56,18 @@ export default async function CategoryPage({
             {/* ================= Products ================= */}
             <main className="flex-1 p-5">
                 <div className="products-grid">
+
                     {filteredProducts.map((product) => (
-                        <div key={product.id} className="product-card flex flex-col gap-3 p-3">
+                        <Link
+                            key={product.id}
+                            href={`/product/${product.id}`}
+                            className="product-card flex flex-col gap-3 p-3 cursor-pointer"
+                        >
 
                             {/* Image */}
                             <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800">
                                 <img
-                                    src={product.image}
+                                    src={product.images[0]}
                                     alt={product.name}
                                     className="h-full w-full object-cover"
                                 />
@@ -70,7 +75,10 @@ export default async function CategoryPage({
 
                             {/* Info */}
                             <div className="flex flex-col gap-1 px-1">
-                                <h3 className="line-clamp-2">{product.name}</h3>
+                                <h3 className="line-clamp-2 font-medium">
+                                    {product.name}
+                                </h3>
+
                                 <p className="price">
                                     <span>₹</span>
                                     {product.price}
@@ -79,12 +87,17 @@ export default async function CategoryPage({
 
                             {/* Actions */}
                             <div className="actions">
-                                <button className="btn-secondary">View Details</button>
-                                <button className="btn-add-cart">Add to Cart</button>
+                                <button className="btn-secondary">
+                                    View Details
+                                </button>
+                                <button className="btn-add-cart">
+                                    Add to Cart
+                                </button>
                             </div>
 
-                        </div>
+                        </Link>
                     ))}
+
                 </div>
 
                 <div className="h-24" />
