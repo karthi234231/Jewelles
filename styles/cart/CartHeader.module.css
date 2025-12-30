@@ -1,0 +1,46 @@
+.header {
+    margin-top: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 1.25rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+}
+
+.back {
+    font-size: 1.1rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    color: #374151;
+}
+
+.back:hover {
+    background: #f3f4f6;
+}
+
+.title {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.clear {
+    font-size: 0.875rem;
+    color: #dc2626;
+    font-weight: 500;
+}
+
+.clear:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .title {
+        font-size: 1.05rem;
+    }
+}

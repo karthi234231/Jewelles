@@ -3,6 +3,8 @@ import { Playfair_Display, Inter } from "next/font/google";
 import "@/styles/globals.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import { CartProvider } from "@/context/CartContext";
+
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-heading",
@@ -18,7 +20,11 @@ export const metadata: Metadata = {
   description: "Timeless Jewellery Collection",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
@@ -26,12 +32,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#ffcc00" />
         <link rel="icon" href="/icons/icon-192x192.png" />
       </head>
+
       <body>
-        <Navbar />
-        {children}
-        <Footer />
+        {/* 🔥 CartProvider MUST be the top wrapper */}
+        <CartProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );
 }
-

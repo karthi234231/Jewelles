@@ -1,8 +1,23 @@
 "use client";
 
+import { useCart } from "@/context/CartContext";
 import styles from "@/styles/product/ProductBottomBar.module.css";
 
-export default function ProductBottomBar() {
+interface ProductBottomBarProps {
+  id: string;
+  name: string;
+  price: number;
+  image?: string;
+}
+
+export default function ProductBottomBar({ id, name, price, image }: ProductBottomBarProps) {
+  const { addToCart } = useCart();
+
+  const handleAddToCart = () => {
+    addToCart({ id, name, price, qty: 1, image: image || "", subtitle: "" });
+    alert(`${name} added to cart!`);
+  };
+
   return (
     <div className={styles.bar}>
       <div className={styles.gift}>
@@ -17,7 +32,7 @@ export default function ProductBottomBar() {
           Buy Now
         </button>
 
-        <button className={styles.cart} onClick={() => alert("Added to Cart")}>
+        <button className={styles.cart} onClick={handleAddToCart}>
           Add To Cart
         </button>
       </div>

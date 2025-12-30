@@ -3,21 +3,23 @@
 import { useEffect, useState } from "react";
 import MenuIcon from "@mui/icons-material/Menu";
 import StorefrontIcon from "@mui/icons-material/Storefront";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
 import "@/styles/navbar.css";
 import Link from "next/link";
+import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
+    const { cartCount } = useCart(); // 🔥 live cart count
+
     const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-    const [ready, setReady] = useState(false); // PWA install ready
+    const [ready, setReady] = useState(false);
 
     useEffect(() => {
         const handler = (e: any) => {
             e.preventDefault();
             setDeferredPrompt(e);
-            setReady(true); // mark as ready immediately
+            setReady(true);
         };
 
         window.addEventListener("beforeinstallprompt", handler);
@@ -25,10 +27,9 @@ export default function Navbar() {
     }, []);
 
     const handleAddToHome = () => {
-        if (!deferredPrompt) return; // do nothing if not ready
+        if (!deferredPrompt) return;
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult: any) => {
-            console.log(choiceResult.outcome); // accepted / dismissed
+        deferredPrompt.userChoice.then(() => {
             setDeferredPrompt(null);
             setReady(false);
         });
@@ -47,25 +48,39 @@ export default function Navbar() {
 
                 {/* Right */}
                 <div className="nav-actions">
-                    {/* Storefront icon triggers Add to Home */}
+
+                    {/* Add to Home */}
                     <button
                         className="nav-icon relative"
                         onClick={handleAddToHome}
-                        disabled={!ready} // disable until ready
-                        title={!ready ? "Preparing install..." : "Add to Home Screen"}
+                        disabled={!ready}
                     >
                         <StorefrontIcon fontSize="large" />
-                        {/* Optional small badge when ready */}
                         {ready && (
                             <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
                         )}
                     </button>
 
-                    <button className="nav-icon"><FavoriteBorderIcon fontSize="large" /></button>
-                    <button className="nav-icon"><PersonOutlineIcon fontSize="large" /></button>
-                    <button className="nav-icon"><ShoppingBagIcon fontSize="large" /></button>
-                </div>
+                    {/* Profile */}
+                    <button className="nav-icon">
+                        <PersonOutlineIcon fontSize="large" />
+                    </button>
 
+                    {/* Cart with badge + link */}
+                    <Link href="/cart" aria-label="Go to Cart">
+                        <button className="nav-icon relative">
+                            <ShoppingBagIcon fontSize="large" />
+
+                            {/* 🔥 Cart Counter Badge */}
+                            {cartCount > 0 && (
+                                <span className="cart-badge">
+                                    {cartCount}
+                                </span>
+                            )}
+                        </button>
+                    </Link>
+
+                </div>
             </div>
         </header>
     );

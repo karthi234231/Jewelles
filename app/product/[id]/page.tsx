@@ -21,7 +21,8 @@ export default function ProductPage() {
                 <ProductInfo product={product} />
             </section>
 
-            <ProductBottomBar />
+            <ProductBottomBar {...product} />
+
         </main>
     );
 }

@@ -1,0 +1,106 @@
+/* ==================================
+   ORDER SUMMARY – LUXURY / CLASSIC
+================================== */
+
+.summary {
+    background: #ffffff;
+    border-radius: 1.2vw;
+    padding: 2vw;
+
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1vw 3vw rgba(0, 0, 0, 0.06);
+
+    width: 100%;
+}
+
+/* ==================================
+   HEADING
+================================== */
+
+.heading {
+    font-size: 1.4vw;
+    font-weight: 600;
+    color: #111827;
+
+    margin-bottom: 1.6vw;
+    padding-bottom: 0.8vw;
+
+    border-bottom: 1px solid #f1f5f9;
+    letter-spacing: 0.02em;
+}
+
+/* ==================================
+   ROW GROUP
+================================== */
+
+.rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9vw;
+}
+
+/* Individual row */
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 1.1vw;
+    font-weight: 400;
+    color: #374151;
+}
+
+/* Right values slightly stronger */
+.row span:last-child {
+    font-weight: 500;
+    color: #111827;
+}
+
+/* ==================================
+   TOTAL
+================================== */
+
+.total {
+    margin-top: 1.8vw;
+    padding-top: 1.2vw;
+
+    border-top: 1px solid #e5e7eb;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 1.3vw;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ==================================
+   MOBILE OPTIMIZATION
+================================== */
+
+@media (max-width: 768px) {
+    .summary {
+        padding: 4.5vw;
+        border-radius: 4vw;
+    }
+
+    .heading {
+        font-size: 4.2vw;
+        margin-bottom: 4vw;
+    }
+
+    .rows {
+        gap: 3vw;
+    }
+
+    .row {
+        font-size: 3.6vw;
+    }
+
+    .total {
+        font-size: 4vw;
+        padding-top: 3.5vw;
+        margin-top: 4vw;
+    }
+}
