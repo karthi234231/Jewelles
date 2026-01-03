@@ -1,3 +1,7 @@
+/* ===============================
+   POPUP WRAPPER & OVERLAY
+================================ */
+
 .popupWrapper {
     position: fixed;
     inset: 0;
@@ -5,45 +9,46 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-bottom: 2rem;
-    /* margin bottom */
 }
 
 .overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
     z-index: 10;
 }
+
+/* ===============================
+   MODAL
+================================ */
 
 .modal {
     position: relative;
     z-index: 20;
     width: 100%;
-    max-width: 450px;
-    /* slightly bigger */
-    background-color: #fff;
-    border-radius: 1rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
     overflow: hidden;
-    animation: slide-up 0.35s ease-out forwards;
-    font-size: 1rem;
-    /* slightly bigger */
-    padding-bottom: 2rem;
+    animation: modalFadeUp 0.35s ease-out forwards;
 }
 
-@keyframes slide-up {
+@keyframes modalFadeUp {
     from {
-        transform: translateY(100%);
+        transform: translateY(40px);
         opacity: 0;
     }
-
     to {
         transform: translateY(0);
         opacity: 1;
     }
 }
+
+/* ===============================
+   CLOSE BUTTON
+================================ */
 
 .closeButton {
     position: absolute;
@@ -52,68 +57,75 @@
     background: transparent;
     border: none;
     cursor: pointer;
-    color: #555;
-    transition: color 0.2s;
+    color: #832729;
 }
 
 .closeButton:hover {
-    color: #000;
+    color: #111827;
 }
+
+/* ===============================
+   TABS
+================================ */
 
 .tabs {
     display: flex;
+    background: #fafafa;
     border-bottom: 1px solid #e5e7eb;
-    margin-top: 2.5rem;
 }
 
 .tabActive {
     flex: 1;
-    padding-bottom: 0.75rem;
-    text-align: center;
-    font-weight: 700;
+    padding: 1rem;
+    font-weight: 600;
     color: #8B2D2F;
-    border-bottom: 2px solid #8B2D2F;
-    font-size: 1.125rem;
+    background: #ffffff;
+    border-bottom: 3px solid #8B2D2F;
 }
 
 .tabInactive {
     flex: 1;
-    padding-bottom: 0.75rem;
-    text-align: center;
+    padding: 1rem;
     font-weight: 500;
-    color: #6B7280;
-    border-bottom: 2px solid transparent;
-    font-size: 1.125rem;
-    transition: color 0.2s;
+    color: #6b7280;
 }
 
 .tabInactive:hover {
     color: #8B2D2F;
 }
 
+/* ===============================
+   CONTENT
+================================ */
+
 .content {
-    padding: 1.5rem;
+    padding: 2rem 1.75rem;
 }
 
 .description {
+    font-size: 0.9rem;
     color: #8B2D2F;
-    font-weight: 500;
-    font-size: 0.95rem;
-    /* slightly bigger */
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
 }
+
+/* ===============================
+   FORM
+================================ */
 
 .form {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.4rem;
 }
 
 .phoneContainer {
     display: flex;
     gap: 0.75rem;
-    align-items: flex-start;
 }
+
+/* ===============================
+   COUNTRY CODE
+================================ */
 
 .codeContainer {
     position: relative;
@@ -122,80 +134,100 @@
 
 .codeLabel {
     position: absolute;
-    top: -0.5rem;
-    left: 0.5rem;
-    background-color: #fff;
-    padding: 0 0.25rem;
-    font-size: 0.625rem;
-    color: #6B7280;
+    top: -0.6rem;
+    left: 0.6rem;
+    background: #ffffff;
+    padding: 0 0.4rem;
+    font-size: 0.7rem;
+    color: #6b7280;
 }
 
 .codeSelect {
     width: 100%;
-    height: 3rem;
-    padding: 0.25rem 0.5rem;
-    border: 1px solid #D1D5DB;
-    border-radius: 0.375rem;
-    background-color: #f9fafb;
-    color: #111827;
-    outline: none;
+    height: 3.25rem;
+    border-radius: 0.6rem;
+    border: 1px solid #d1d5db;
+    background: #fafafa;
+    padding: 0 0.9rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
 }
 
-.expandIcon {
-    position: absolute;
-    right: 0.5rem;
-    top: 0.75rem;
-    pointer-events: none;
+.codeSelect:focus {
+    outline: none;
+    border-color: #8B2D2F;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(139, 45, 47, 0.15);
 }
+
+/* ===============================
+   MOBILE INPUT
+================================ */
 
 .mobileContainer {
-    flex: 1;
     position: relative;
+    flex: 1;
 }
 
 .mobileLabel {
     position: absolute;
-    top: -0.5rem;
-    left: 0.25rem;
-    background-color: #fff;
-    padding: 0 0.25rem;
-    font-size: 0.75rem;
-    /* bigger */
-    font-weight: 500;
-    color: #E53935;
-    z-index: 10;
+    top: -0.6rem;
+    left: 0.6rem;
+    background: #ffffff;
+    padding: 0 0.4rem;
+    font-size: 0.7rem;
+    color: #6b7280;
 }
 
 .mobileInput {
     width: 100%;
-    height: 3rem;
-    padding: 0 0.75rem;
-    border: 1px solid #E53935;
-    border-radius: 0.375rem;
-    background-color: #f9fafb;
-    color: #111827;
+    height: 3.25rem;
+    border-radius: 0.6rem;
+    border: 1px solid #d1d5db;
+    background: #fafafa;
+    padding: 0 0.9rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.mobileInput:focus {
     outline: none;
-    font-size: 1rem;
-    /* bigger */
+    border-color: #8B2D2F;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(139, 45, 47, 0.15);
 }
 
 .mobileError {
     font-size: 0.75rem;
-    color: #E53935;
-    margin-top: 0.25rem;
+    color: #e53935;
+    margin-top: 0.3rem;
 }
+
+/* ===============================
+   OTP INPUT
+================================ */
 
 .otpContainer input {
     width: 100%;
-    height: 3rem;
-    padding: 0 0.75rem;
-    border: 1px solid #D1D5DB;
-    border-radius: 0.375rem;
-    background-color: #f9fafb;
-    color: #111827;
-    outline: none;
-    font-size: 1rem;
+    height: 3.25rem;
+    border-radius: 0.6rem;
+    border: 1px solid #d1d5db;
+    background: #fafafa;
+    padding: 0 0.9rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
 }
+
+.otpContainer input:focus {
+    outline: none;
+    border-color: #8B2D2F;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(139, 45, 47, 0.15);
+}
+
+/* ===============================
+   REMEMBER ME
+================================ */
 
 .rememberContainer {
     display: flex;
@@ -204,31 +236,63 @@
 }
 
 .rememberInput {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.2rem;
+    height: 1.2rem;
 }
 
 .rememberLabel {
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     color: #111827;
 }
 
+/* ===============================
+   TERMS
+================================ */
+
 .terms {
     font-size: 0.75rem;
-    color: #6B7280;
+    color: #6b7280;
 }
 
+.terms a {
+    color: #8B2D2F;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.terms a:hover {
+    text-decoration: underline;
+}
+
+/* ===============================
+   SUBMIT BUTTON
+================================ */
+
 .submitBtn {
-    width: 100%;
-    background-color: #8B2D2F;
-    color: #fff;
-    font-weight: 700;
+    background: linear-gradient(135deg, #8B2D2F, #A03A3C);
+    color: #ffffff;
+    font-weight: 600;
     padding: 1rem;
-    /* slightly bigger */
-    border-radius: 0.375rem;
-    transition: all 0.2s;
+    border-radius: 0.75rem;
+    letter-spacing: 0.02em;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .submitBtn:hover {
-    background-color: #A03A3C;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(139, 45, 47, 0.3);
+}
+
+/* ===============================
+   ERROR STATES (USE CONDITIONALLY)
+================================ */
+
+.inputError {
+    border-color: #e53935 !important;
+}
+
+.labelError {
+    color: #e53935 !important;
 }

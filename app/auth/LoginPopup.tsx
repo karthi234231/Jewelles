@@ -40,13 +40,12 @@ export default function LoginPopup({ open, onClose }: LoginPopupProps) {
             <main className={styles.modal}>
                 {/* Close Button */}
                 <button className={styles.closeButton} onClick={onClose}>
-                    <span className="material-icons-outlined">close</span>
+                    <span className="material-icons-outlined">X</span>
                 </button>
 
                 {/* Tabs */}
                 <div className={styles.tabs}>
                     <button className={styles.tabActive}>Login/Sign Up</button>
-                    <button className={styles.tabInactive}>Guest User</button>
                 </div>
 
                 {/* Content */}
@@ -65,7 +64,7 @@ export default function LoginPopup({ open, onClose }: LoginPopupProps) {
                                         <option value="+91">+91</option>
 
                                     </select>
-                                    <span className={styles.expandIcon}>expand_more</span>
+                                    <span className={styles.expandIcon}></span>
                                 </div>
 
                                 {/* Mobile Input */}

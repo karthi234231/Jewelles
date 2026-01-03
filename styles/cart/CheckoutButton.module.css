@@ -8,13 +8,15 @@
     left: 0;
     width: 100%;
 
-    padding: 1.4vw 4vw;
+    /* padding: 1.4vw 4vw; */
+     padding: 1rem 1.25rem;
 
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(6px);
 
     border-top: 1px solid #e5e7eb;
-    box-shadow: 0 -0.6vw 2.4vw rgba(0, 0, 0, 0.08);
+    /* box-shadow: 0 -0.6vw 2.4vw rgba(0, 0, 0, 0.08); */
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.12);
 
     z-index: 60;
 }
@@ -27,8 +29,8 @@
     width: 100%;
 
     background: linear-gradient(135deg,
-            #1e40af,
-            #1d4ed8);
+            #832729,
+            #832729);
 
     color: #ffffff;
 
