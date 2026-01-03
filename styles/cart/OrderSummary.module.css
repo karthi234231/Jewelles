@@ -1,16 +1,58 @@
 /* ==================================
-   ORDER SUMMARY – LUXURY / CLASSIC
+   ORDER SUMMARY – JEWELLERY LUXURY
+   (DIMENSIONS PRESERVED)
 ================================== */
 
 .summary {
+    position: relative;
+
     background: #ffffff;
     border-radius: 1.2vw;
     padding: 2vw;
 
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 1vw 3vw rgba(0, 0, 0, 0.06);
+    border: 1px solid #efe7df;
+
+    box-shadow:
+        0 1.2vw 3.2vw rgba(0, 0, 0, 0.05),
+        inset 0 0.15vw 0 rgba(255, 255, 255, 0.6);
 
     width: 100%;
+
+    overflow: hidden;
+}
+
+/* ==================================
+   GOLD ACCENT LINE (TOP)
+================================== */
+
+.summary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 0.22vw;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d6b37c,
+        #f3d9a4,
+        #d6b37c,
+        transparent
+    );
+
+    opacity: 0;
+    transform: scaleX(0);
+    animation: goldReveal 1.1s ease-out forwards;
+}
+
+@keyframes goldReveal {
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
 }
 
 /* ==================================
@@ -20,13 +62,15 @@
 .heading {
     font-size: 1.4vw;
     font-weight: 600;
-    color: #111827;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: #3a1f1f;
 
     margin-bottom: 1.6vw;
-    padding-bottom: 0.8vw;
+    padding-bottom: 0.9vw;
 
-    border-bottom: 1px solid #f1f5f9;
-    letter-spacing: 0.02em;
+    border-bottom: 0.08vw solid #f3ebe3;
 }
 
 /* ==================================
@@ -39,7 +83,6 @@
     gap: 0.9vw;
 }
 
-/* Individual row */
 .row {
     display: flex;
     justify-content: space-between;
@@ -47,24 +90,25 @@
 
     font-size: 1.1vw;
     font-weight: 400;
-    color: #374151;
+    color: #5b4a4a;
 }
 
-/* Right values slightly stronger */
 .row span:last-child {
     font-weight: 500;
-    color: #111827;
+    color: #2f1b1b;
 }
 
 /* ==================================
-   TOTAL
+   TOTAL (HERO)
 ================================== */
 
 .total {
-    margin-top: 1.8vw;
-    padding-top: 1.2vw;
+    position: relative;
 
-    border-top: 1px solid #e5e7eb;
+    margin-top: 1.8vw;
+    padding-top: 1.4vw;
+
+    border-top: 0.1vw dashed #e6d8cc;
 
     display: flex;
     justify-content: space-between;
@@ -72,7 +116,56 @@
 
     font-size: 1.3vw;
     font-weight: 700;
-    color: #111827;
+    letter-spacing: 0.03em;
+
+    color: #7a2b2b;
+
+    overflow: hidden;
+}
+
+/* ✨ SUBTLE SHIMMER */
+.total::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 215, 160, 0.35),
+        transparent
+    );
+
+    animation: shimmer 3.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -60%;
+    }
+    45% {
+        left: 120%;
+    }
+    100% {
+        left: 120%;
+    }
+}
+
+/* 🧾 MICRO TEXT */
+.total span:last-child::after {
+    content: "Includes all taxes";
+    display: block;
+
+    font-size: 0.75vw;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+
+    color: #8b7a6a;
+    margin-top: 0.3vw;
 }
 
 /* ==================================
@@ -102,5 +195,14 @@
         font-size: 4vw;
         padding-top: 3.5vw;
         margin-top: 4vw;
+    }
+
+    .total span:last-child::after {
+        font-size: 2.6vw;
+        margin-top: 1vw;
+    }
+
+    .summary::before {
+        height: 0.8vw;
     }
 }

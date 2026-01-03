@@ -1,4 +1,4 @@
-.header {
+/* .header {
     margin-top: 80px;
     position: sticky;
     top: 0;
@@ -15,7 +15,7 @@
     font-size: 1.1rem;
     padding: 0.4rem 0.6rem;
     border-radius: 6px;
-    color: #374151;
+    color: #832729;
 }
 
 .back:hover {
@@ -42,5 +42,81 @@
 @media (max-width: 640px) {
     .title {
         font-size: 1.05rem;
+    }
+} */
+
+/* ===============================
+   CART HEADER – JEWELLERY LUXURY
+================================ */
+
+.header {
+    margin-top: 65px;
+    position: sticky;
+    top: 12px;
+    z-index: 40;
+
+    background: #ffffff;
+    border-radius: 18px;
+    border-bottom: 1px solid #efe7df;
+
+    padding: 1.2rem 1.4rem;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+}
+
+/* Back Button */
+.back {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    color: #7a2b2b;
+
+    transition: background 0.2s ease;
+}
+
+.back:hover {
+    background: rgba(122, 43, 43, 0.08);
+}
+
+/* Title */
+.title {
+    text-align: center;
+
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+
+    color: #3a1f1f;
+}
+
+/* Clear Cart */
+.clear {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    color: #a15a5a;
+
+    padding: 0.4rem 0.6rem;
+    border-radius: 999px;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.clear:hover {
+    background: rgba(161, 90, 90, 0.1);
+    color: #7a2b2b;
+}
+@media (max-width: 640px) {
+    .title {
+        font-size: 1.1rem;
     }
 }

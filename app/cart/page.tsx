@@ -46,12 +46,12 @@ export default function CartPage() {
                 <CheckoutButton onClick={handleCheckoutClick} />
             )}
 
-            {isLoginOpen && (
+            {/* {isLoginOpen && (
                 <LoginPopup
                     open={isLoginOpen}
                     onClose={() => setIsLoginOpen(false)}
                 />
-            )}
+            )} */}
         </div>
     );
 }

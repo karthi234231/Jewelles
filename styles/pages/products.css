@@ -74,11 +74,13 @@
 .products-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.4rem;
+    /* gap: 1.4rem; */
+    gap: 4vw;
+    padding: 4vw 3vw 10vw;
 }
 
 /* ================= Product Card ================= */
-.product-card {
+/* .product-card {
     width: 100%;
     background-color: var(--background-light);
     border: 1.2px solid var(--border-light);
@@ -86,15 +88,81 @@
     box-shadow: 0 6px 18px var(--shadow-light);
     padding: 0.75rem;
     transition: all 0.35s ease;
+} */
+
+.product-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 3.5vw;
+    border: 0.15vw solid #f1e7dc;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 2vw 6vw rgba(0, 0, 0, 0.06),
+        inset 0 0.2vw 0 rgba(255, 255, 255, 0.7);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
 }
 
-.product-card:hover {
+/* .product-card:hover {
     transform: translateY(-4px);
     border-color: var(--primary);
     box-shadow: 0 14px 40px var(--shadow-heavy);
+} */
+
+.product-card:hover {
+    transform: translateY(-0.6vw);
+    box-shadow:
+        0 4vw 10vw rgba(0, 0, 0, 0.1),
+        inset 0 0.2vw 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ==================================
+   WISHLIST (HEART)
+================================== */
+
+.wishlist {
+    position: absolute;
+    top: 2vw;
+    right: 2vw;
+
+    width: 7vw;
+    height: 7vw;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #9b3a3a;
+    font-size: 4vw;
+
+    box-shadow: 0 1.5vw 4vw rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.wishlist:hover {
+    transform: scale(1.08);
+    background: #fff1f1;
+}
+
+.wishlist.active {
+    background: #9b3a3a;
+    color: #ffffff;
 }
 
 /* ================= Image ================= */
+
 .product-image-wrapper {
     aspect-ratio: 4 / 5;
     overflow: hidden;
