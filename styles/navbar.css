@@ -28,7 +28,7 @@
     position: absolute;
     top: -6px;
     right: -6px;
-    background: #e11d48;
+    background: #111827;
     /* red-600 */
     color: white;
     font-size: 11px;
@@ -57,7 +57,7 @@
     border: none;
     padding: 0;
 
-    color: #832729;
+    color: #111827;
     /* PRIMARY COLOR */
 
     cursor: pointer;

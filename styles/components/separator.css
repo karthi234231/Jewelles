@@ -12,7 +12,7 @@
     height: 1px;
     background: linear-gradient(to right,
             transparent,
-            var(--primary),
+            #202634,
             transparent);
     opacity: 0.9;
 }
@@ -20,7 +20,7 @@
 .separator-diamond {
     width: 14px;
     height: 14px;
-    background-color: var(--primary);
+    background-color: #1a1a1a;
     transform: rotate(45deg);
     margin: 0 3vw;
     opacity: 0.95;

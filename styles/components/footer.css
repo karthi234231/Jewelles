@@ -1,298 +1,102 @@
-/* ===============================
-   RESET
-=============================== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border: 0 solid #e5e7eb;
 }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: #fef5f5;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-}
-
-/* ===============================
-   FOOTER ROOT
-=============================== */
+/* Footer base */
 footer {
-    background-color: #360e10;
-    color: #ffebe0;
-    margin: 5px;
-    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-    position: relative;
-    border-top: 1px solid #5e2a2c;
-    padding-top: 3rem;
-    padding-bottom: 2rem;
+  display: block;
+  margin-top: 3rem;
+    padding: 2rem;
+  background-color: #111827; /* gray-900 */
+  color: #ffffff;            /* text-white */
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ===============================
-   BRAND
-=============================== */
-footer .footer-brand {
-    text-align: center;
-    margin-bottom: 2rem;
-    position: relative;
+/* Text colors */
+.text-gray-400 {
+  color: #9ca3af;
 }
 
-footer .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.5rem;
-    letter-spacing: 0.35em;
-    color: #fff;
-    display: inline-block;
-    position: relative;
+/* Headings */
+h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
 }
 
-footer .logo-initial {
-    font-size: 3rem;
-    font-style: italic;
-    font-weight: 300;
+h4 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
-
-footer .logo-last {
-    font-size: 1.8rem;
-}
-
-footer .animate-pulse {
-    position: absolute;
-    top: -0.25rem;
-    left: 0.75rem;
-    font-size: 10px;
-    opacity: 0.8;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-
-    0%,
-    100% {
-        opacity: 0.8;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.2);
-    }
-}
-
-/* ===============================
-   LINKS GRID LEFT-RIGHT
-=============================== */
-footer .footer-links {
-    display: flex;
-    justify-content: space-between;
-    /* side by side */
-    gap: 2rem;
-    padding: 0 1.5rem;
-    margin-bottom: 2.5rem;
-}
-
-footer .footer-links-group {
-    flex: 1;
-}
-
-footer .footer-links-group h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #F2D8B3;
-    margin-bottom: 0.75rem;
-    border-bottom: 1px solid #5e2a2c;
-    display: inline-block;
-    padding-bottom: 0.25rem;
-}
-
-footer .footer-links-group ul {
-    list-style: none;
-    margin-top: 0.75rem;
-    padding-left: 0;
-}
-
-footer .footer-links-group ul li {
-    margin-bottom: 0.5rem;
-}
-
-footer .footer-links-group ul li a {
-    font-size: 1.3rem;
-    font-weight: 300;
-    color: rgba(255, 235, 224, 0.8);
-    transition: all 0.2s ease;
-}
-
-footer .footer-links-group ul li a:hover {
-    color: #F2D8B3;
-    transform: translateX(4px);
-}
-
-/* ===============================
-   CONTACT SECTION
-=============================== */
-footer .footer-contact {
-    padding: 0 1.5rem 2rem;
-}
-
-footer .footer-contact h3 {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #F2D8B3;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid #5e2a2c;
-    padding-bottom: 0.25rem;
-}
-
-footer .footer-contact-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-}
-
-footer .icon-circle {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: #4a1b1d;
-    border: 1px solid #5e2a2c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-}
-
-footer .footer-contact-row:hover .icon-circle {
-    background-color: #F2D8B3;
-    color: #360e10;
-}
-
-footer .footer-contact span {
-    display: block;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    opacity: 0.6;
-}
-
-footer .footer-contact a {
-    display: block;
-    font-size: 1.3rem;
-    font-weight: 500;
-    color: #ffebe0;
-    margin-top: 2px;
-    text-decoration: none;
-}
-
-footer .footer-contact a:hover {
-    color: #F2D8B3;
-}
-
-/* SOCIAL ICONS */
-footer .footer-contact .social-icons {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-footer .footer-contact .social-icons a {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid rgba(242, 216, 179, 0.2);
-    color: #ffebe0;
-    transition: all 0.3s ease;
-}
-
-footer .footer-contact .social-icons a:hover {
-    color: #360e10;
-    background-color: #F2D8B3;
-}
-
-/* ===============================
-   APP DOWNLOAD
-=============================== */
-footer .footer-app {
-    padding: 1.5rem;
-    border-top: 1px solid #5e2a2c;
-    text-align: center;
-}
-
-footer .footer-app h3 {
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: #F2D8B3;
-    margin-bottom: 0.75rem;
-    text-transform: uppercase;
-    opacity: 0.8;
-}
-
-footer .footer-app-grid {
+.footer-grid{
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
 }
 
-footer .footer-app-grid a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem;
-    background-color: #4a1b1d;
-    border: 1px solid #5e2a2c;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    color: #fff;
-    transition: all 0.3s ease;
+/* Contact button */
+.contact-btn {
+  background-color: #556b2f; /* olive-700 */
+  color: #fff;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+  transition: all 0.3s ease;
 }
 
-footer .footer-app-grid a:hover {
-    background-color: #5e2a2c;
+.contact-btn:hover {
+  background-color: #3d4f1f; /* olive-800 */
+  transform: scale(1.02);
 }
 
-/* ===============================
-   FOOTER BOTTOM
-=============================== */
-footer .footer-bottom {
-    padding: 1rem 1.5rem 0;
-    border-top: 1px solid #5e2a2c;
-    text-align: center;
+/* Floating WhatsApp button */
+.whatsapp-button {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  animation: fadeIn 0.6s ease-in-out;
 }
 
-footer .footer-bottom p {
-    font-size: 10px;
-    color: rgba(242, 216, 179, 0.4);
+.whatsapp-button button {
+  background-color: #556b2f;
+  color: #fff;
+  border-radius: 9999px;
+  padding: 1rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
 }
 
-footer .footer-bottom-links {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    font-size: 10px;
-    margin-top: 0.25rem;
+.whatsapp-button button:hover {
+  background-color: #3d4f1f;
+  transform: scale(1.02);
+  box-shadow: 0 6px 10px rgba(0,0,0,0.3);
 }
 
-footer .footer-bottom-links a {
-    color: rgba(242, 216, 179, 0.3);
-    text-decoration: none;
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-footer .footer-bottom-links a:hover {
-    color: #F2D8B3;
-}
-
-/* ===============================
-   RESPONSIVE
-=============================== */
-@media (max-width: 768px) {
-    footer .footer-links {
-        flex-direction: column;
-    }
+/* Copyright section */
+.footer-bottom {
+  border-top: 1px solid #1f2937; /* gray-800 */
+  margin-top: 2rem;
+  padding-top: 2rem;
+  text-align: center;
+  color: #9ca3af;
 }

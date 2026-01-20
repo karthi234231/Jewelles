@@ -56,7 +56,7 @@
 }
 
 .circle:not(.spin) {
-    border: 2px solid #832729;
+    border: 2px solid #343c4f;
 }
 
 .circle img {
@@ -71,7 +71,7 @@
     display: block;
     font-size: 1rem;
     font-family: var(--font-body);
-    color: #2c2c2c;
+    color: #576074;
 }
 
 /* 🔄 Dotted spinning luxury border */
@@ -84,7 +84,7 @@
     position: absolute;
     inset: -1px;
     border-radius: 50%;
-    border: 2px dashed #832729;
+    border: 2px dashed #576074;
     animation: spin 45s linear infinite;
     opacity: 0.85;
 }

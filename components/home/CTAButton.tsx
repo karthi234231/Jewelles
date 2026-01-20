@@ -14,10 +14,10 @@ export default function CTAButton({
             <button
                 onClick={onClick}
                 style={{
-                    backgroundColor: "#832729",           // Luxury burgundy
+                    backgroundColor: "#202634",           // Luxury burgundy
                     color: "#ffffff",
                     padding: "14px 32px",
-                    borderRadius: "999px",                // Pill shape
+                    borderRadius: "10px",                // Pill shape
                     border: "1px solid rgba(255,255,255,0.15)", // Soft luxury border
                     boxShadow:
                         "0 8px 20px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.15)", // Premium depth
