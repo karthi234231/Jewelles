@@ -1,28 +1,15 @@
-"use client";
-
 import products from "@/app/utils/products.json";
-import ProductGallery from "@/components/product/ProductGallery";
-import ProductInfo from "@/components/product/ProductInfo";
-import ProductBottomBar from "@/components/product/ProductBottomBar";
-import { useParams } from "next/navigation";
+import ProductPage from "./ProductPage";
 
-export default function ProductPage() {
-    const { id } = useParams();
-    const product = products.find((p) => p.id === id);
+export default async function ProductRoute({ params }: { params: Promise<{ id: string }> }) {
+  // ✅ unwrap the params promise
+  const { id } = await params;
 
-    if (!product) {
-        return <div className="pt-24 text-center">Product not found</div>;
-    }
+  const product = products.find((p) => p.id === id);
 
-    return (
-        <main className="pt-[72px] min-h-screen bg-background-light dark:bg-background-dark">
-            <section className="max-w-md mx-auto px-4 flex flex-col h-full gap-5">
-                <ProductGallery images={product.images} />
-                <ProductInfo product={product} />
-            </section>
+  if (!product) {
+    return <div>Product not found</div>;
+  }
 
-            <ProductBottomBar {...product} />
-
-        </main>
-    );
+  return <ProductPage product={product} />;
 }

@@ -1,10 +1,35 @@
 .categories {
     padding: 3rem 1.5rem;
+    
 }
 
 .categories .category {
     margin: -1rem;
     text-decoration: none;
+}
+.category-title {
+  margin-top: 80px; /* ensures it sits below fixed navbar */
+  margin-bottom: 24px;
+  font-size: 2.5rem;       /* large, eye-catching */
+  font-weight: 700;   
+       /* bold for emphasis */
+  text-transform: capitalize;
+  letter-spacing: -0.5px;  /* subtle tightening */
+  font-family: var(--font-display, sans-serif);
+  color: #2c2c2c;          /* dark neutral for luxury look */
+  text-align: center;      /* center aligned for balance */
+  position: relative;
+}
+
+/* Optional underline accent */
+.category-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #3E4F61; /* matches your brand accent */
+  margin: 12px auto 0;
+  border-radius: 2px;
 }
 
 .link-text {
@@ -31,6 +56,7 @@
     justify-self: center;
 }
 
+
 /* Optional: Use flex for last row to distribute nicely */
 .grid:last-child {
     display: flex;
@@ -44,6 +70,7 @@
     width: 90px;
     text-align: center;
     cursor: pointer;
+
 }
 
 .circle {

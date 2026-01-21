@@ -1,0 +1,31 @@
+.category-title {
+  margin-top: 100px; /* ensures it sits comfortably below fixed navbar */
+  margin-bottom: 40px;
+  padding: 0.5rem 1rem; /* subtle padding for breathing space */
+  
+  font-size: 3rem;             /* larger, commanding presence */
+  font-weight: 700;            /* bold but refined */
+  text-transform: uppercase;   /* luxury brands often use uppercase */
+  letter-spacing: 2px;         /* wide spacing for premium feel */
+  font-family: "Playfair Display", "Times New Roman", serif; /* elegant serif font */
+  color: #1a1a1a;              /* deep neutral for sophistication */
+  text-align: center;
+  position: relative;
+  
+  background: linear-gradient(90deg, #3E4F61, #832729); /* subtle gradient accent */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* gradient text effect */
+}
+
+/* Decorative underline accent */
+.category-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #3E4F61; /* brand accent color */
+  margin: 16px auto 0;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
