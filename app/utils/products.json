@@ -1,542 +1,605 @@
 [
+  {
+    "id": "idol-001",
+    "name": "Silver Ganesh Idol",
+    "subtitle": "Spiritual Home Decor",
+    "category": "gold-chains",
+    "price": 1999,
+    "oldPrice": 3499,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Elegant silver Ganesh idol for home decoration and blessings."
+  },
+  {
+    "id": "idol-002",
+    "name": "Silver Krishna Idol",
+    "subtitle": "Handcrafted Art",
+    "category": "gold-chains",
+    "price": 2499,
+    "oldPrice": 3999,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1",
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Handcrafted Krishna idol in silver finish for pooja decoration."
+  },
+  {
+    "id": "idol-003",
+    "name": "Silver Lakshmi Idol",
+    "subtitle": "Festive Spiritual Design",
+    "category": "silver-idols",
+    "price": 2899,
+    "oldPrice": 4499,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Elegant Lakshmi idol for prosperity and decoration."
+  },
+  {
+    "id": "idol-004",
+    "name": "Silver Shiva Idol",
+    "subtitle": "Meditative Craft",
+    "category": "silver-idols",
+    "price": 3199,
+    "oldPrice": 5299,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Handcrafted Shiva idol for spiritual ambiance."
+  },
+  {
+    "id": "idol-005",
+    "name": "Silver Vishnu Idol",
+    "subtitle": "Royal Home Art",
+    "category": "silver-idols",
+    "price": 3599,
+    "oldPrice": 5899,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg",
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Vishnu idol for home decoration and divine energy."
+  },
+  {
+    "id": "idol-006",
+    "name": "Silver Buddha Idol",
+    "subtitle": "Tranquil Peace Statue",
+    "category": "silver-idols",
+    "price": 2799,
+    "oldPrice": 4199,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Silver Buddha idol representing peace and enlightenment."
+  },
+  {
+    "id": "idol-007",
+    "name": "Silver Saraswati Idol",
+    "subtitle": "Artistic Musical Statue",
+    "category": "silver-idols",
+    "price": 2999,
+    "oldPrice": 4599,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Saraswati idol with musical elements crafted in silver."
+  },
+  {
+    "id": "idol-008",
+    "name": "Silver Durga Idol",
+    "subtitle": "Powerful Divine Figure",
+    "category": "silver-idols",
+    "price": 4399,
+    "oldPrice": 6799,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8",
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Silver Durga idol symbolizing strength and protection."
+  },
+  {
+    "id": "idol-009",
+    "name": "Silver Hanuman Idol",
+    "subtitle": "Protector and Devotion",
+    "category": "silver-idols",
+    "price": 2599,
+    "oldPrice": 3999,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Silver Hanuman idol for devotion and spiritual strength."
+  },
+  {
+    "id": "idol-010",
+    "name": "Silver Radha Krishna Idol",
+    "subtitle": "Eternal Divine Love",
+    "category": "silver-idols",
+    "price": 4799,
+    "oldPrice": 7499,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Radha Krishna idol celebrating divine love and unity."
+  },
+
     {
-        "id": "idol-001",
-        "name": "Silver Ganesh Idol",
-        "subtitle": "Spiritual Home Decor",
-        "category": "silver-idols",
-        "price": 1999,
-        "oldPrice": 3499,
-        "images": [
-            "https://images.pexels.com/photos/208735/pexels-photo-208735.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Elegant silver Ganesh idol for home decoration and blessings."
-    },
+    "id": "idol-011",
+    "name": "Silver Ganesha with Mouse",
+    "subtitle": "Festive Blessing Statue",
+    "category": "silver-idols",
+    "price": 2299,
+    "oldPrice": 3699,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Ganesha idol with his mouse companion crafted in silver."
+  },
+  {
+    "id": "idol-012",
+    "name": "Silver Lakshmi with Lotus",
+    "subtitle": "Graceful Prosperity Statue",
+    "category": "silver-idols",
+    "price": 3499,
+    "oldPrice": 5599,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Lakshmi idol adorned with a lotus base in silver."
+  },
+  {
+    "id": "idol-013",
+    "name": "Silver Shiva Nataraja",
+    "subtitle": "Cosmic Dance Statue",
+    "category": "silver-idols",
+    "price": 4999,
+    "oldPrice": 7999,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg",
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Shiva Nataraja silver idol symbolizing cosmic dance."
+  },
+  {
+    "id": "idol-014",
+    "name": "Silver Ganesha Blessings",
+    "subtitle": "Blessing and Fortune",
+    "category": "silver-idols",
+    "price": 2899,
+    "oldPrice": 4599,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Ganesha idol for blessings and good fortune."
+  },
+  {
+    "id": "idol-015",
+    "name": "Silver Saraswati Veena Idol",
+    "subtitle": "Music and Learning",
+    "category": "silver-idols",
+    "price": 3199,
+    "oldPrice": 4999,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Silver statue of Saraswati playing the veena."
+  },
+  {
+    "id": "idol-016",
+    "name": "Silver Nandi Idol",
+    "subtitle": "Guard of Shiva",
+    "category": "silver-idols",
+    "price": 2399,
+    "oldPrice": 3799,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Silver Nandi idol, keeper and mount of Shiva."
+  },
+  {
+    "id": "idol-017",
+    "name": "Silver Lakshmi Narayan",
+    "subtitle": "Divine Prosperity Couple",
+    "category": "silver-idols",
+    "price": 4599,
+    "oldPrice": 6999,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg",
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Lakshmi and Narayan pair in silver for divine decor."
+  },
+  {
+    "id": "idol-018",
+    "name": "Silver Hanuman Blessing",
+    "subtitle": "Devotion and Courage",
+    "category": "silver-idols",
+    "price": 2499,
+    "oldPrice": 3999,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Hanuman idol symbolizing courage and protection."
+  },
+  {
+    "id": "Diawli-specials",
+    "name": "Silver Radha Krishna Pair",
+    "subtitle": " Divine Love Statue",
+    "category": "festive",
+    "price": 4999,
+    "oldPrice": 7999,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Radha Krishna pair in silver capturing divine love."
+  },
+  {
+    "id": "idol-020",
+    "name": "Silver Saraswati Idol Small",
+    "subtitle": "Compact Artistic Idol",
+    "category": "silver-idols",
+    "price": 2199,
+    "oldPrice": 3599,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Compact silver Saraswati idol for elegant decor."
+  },
     {
-        "id": "idol-002",
-        "name": "Silver Krishna Idol",
-        "subtitle": "Handcrafted Art",
-        "category": "silver-idols",
-        "price": 2499,
-        "oldPrice": 3999,
-        "images": [
-            "https://images.pexels.com/photos/12702802/pexels-photo-12702802.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Handcrafted Krishna idol in silver finish for pooja decoration."
-    },
+    "id": "idol-021",
+    "name": "Silver Ganesha with Modak",
+    "subtitle": "Festive Delight Idol",
+    "category": "silver-idols",
+    "price": 2699,
+    "oldPrice": 4299,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Ganesha holding modak celebrating festive joy."
+  },
+  {
+    "id": "idol-022",
+    "name": "Silver Shiva Trishul Idol",
+    "subtitle": "Symbolic Divine Idol",
+    "category": "silver-idols",
+    "price": 2999,
+    "oldPrice": 4699,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Shiva idol with trishul for powerful spiritual decor."
+  },
+  {
+    "id": "idol-023",
+    "name": "Silver Lakshmi Blessing Idol",
+    "subtitle": "Prosperity and Grace",
+    "category": "silver-idols",
+    "price": 3299,
+    "oldPrice": 4999,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Silver idol of Lakshmi for prosperity and grace."
+  },
+  {
+    "id": "idol-024",
+    "name": "Silver Radha Krishna Blessing",
+    "subtitle": "Divine Harmony Idol",
+    "category": "silver-idols",
+    "price": 5199,
+    "oldPrice": 7999,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg",
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Radha Krishna blessing idol symbolizing divine harmony."
+  },
+  {
+    "id": "ring-001",
+    "name": "Golden Modest Leader Ring",
+    "subtitle": "Made With Pure 925 Silver",
+    "category": "festive",
+    "price": 2199,
+    "oldPrice": 4899,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "A bold yet elegant silver ring designed for everyday luxury."
+  },
+  {
+    "id": "ring-002",
+    "name": "Emerald Royal Ring",
+    "subtitle": "Handcrafted Stone Finish",
+    "category": "festive",
+    "price": 3499,
+    "oldPrice": 6999,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Royal emerald stone ring with a premium handcrafted finish."
+  },
+  {
+    "id": "ring-003",
+    "name": "Minimal Gold Band",
+    "subtitle": "Classic Daily Wear",
+    "category": "festive",
+    "price": 1999,
+    "oldPrice": 3599,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Minimal gold band ring perfect for daily styling."
+  },
+  {
+    "id": "ring-004",
+    "name": "Royal Diamond Ring",
+    "subtitle": "Luxury Evening Wear",
+    "category": "festive",
+    "price": 4999,
+    "oldPrice": 8999,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1",
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Elegant diamond-studded ring for evening occasions."
+  },
+  {
+    "id": "ring-005",
+    "name": "Antique Gold Ring",
+    "subtitle": "Traditional Design",
+    "category": "festive",
+    "price": 2799,
+    "oldPrice": 4999,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Antique style gold ring with intricate traditional design."
+  },
+  {
+    "id": "ring-006",
+    "name": "Ruby Gemstone Ring",
+    "subtitle": "Classic Festive Wear",
+    "category": "festive",
+    "price": 3999,
+    "oldPrice": 6999,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Ruby gemstone ring with classic festive elegance."
+  },
+  {
+    "id": "ring-007",
+    "name": "Sapphire Gold Ring",
+    "subtitle": "Luxury Party Wear",
+    "category": "festive",
+    "price": 4299,
+    "oldPrice": 7499,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Luxury sapphire gold ring designed for parties."
+  },
+  {
+    "id": "ring-008",
+    "name": "Emerald Leaf Ring",
+    "subtitle": "Nature Inspired",
+    "category": "festive",
+    "price": 3199,
+    "oldPrice": 5799,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Nature inspired emerald ring with leaf design."
+  },
+  {
+    "id": "ring-009",
+    "name": "Classic Solitaire Ring",
+    "subtitle": "Minimalist Design",
+    "category": "festive",
+    "price": 2499,
+    "oldPrice": 3999,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Classic solitaire ring with minimalist elegance."
+  },
+  {
+    "id": "ring-010",
+    "name": "Diamond Cluster Ring",
+    "subtitle": "Festive Luxury",
+    "category": "festive",
+    "price": 5699,
+    "oldPrice": 8999,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1",
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Diamond cluster ring ideal for festive luxury occasions."
+  },
     {
-        "id": "idol-003",
-        "name": "Silver Lakshmi Idol",
-        "subtitle": "Festive Spiritual Design",
-        "category": "silver-idols",
-        "price": 2899,
-        "oldPrice": 4499,
-        "images": [
-            "https://images.pexels.com/photos/14884659/pexels-photo-14884659.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Elegant Lakshmi idol for prosperity and decoration."
-    },
-    {
-        "id": "idol-004",
-        "name": "Silver Shiva Idol",
-        "subtitle": "Meditative Craft",
-        "category": "silver-idols",
-        "price": 3199,
-        "oldPrice": 5299,
-        "images": [
-            "https://images.pexels.com/photos/14884668/pexels-photo-14884668.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Handcrafted Shiva idol for spiritual ambiance."
-    },
-    {
-        "id": "idol-005",
-        "name": "Silver Vishnu Idol",
-        "subtitle": "Royal Home Art",
-        "category": "silver-idols",
-        "price": 3599,
-        "oldPrice": 5899,
-        "images": [
-            "https://images.pexels.com/photos/12702809/pexels-photo-12702809.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Vishnu idol for home decoration and divine energy."
-    },
-    {
-        "id": "idol-006",
-        "name": "Silver Buddha Idol",
-        "subtitle": "Tranquil Peace Statue",
-        "category": "silver-idols",
-        "price": 2799,
-        "oldPrice": 4199,
-        "images": [
-            "https://images.pexels.com/photos/12702810/pexels-photo-12702810.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Silver Buddha idol representing peace and enlightenment."
-    },
-    {
-        "id": "idol-007",
-        "name": "Silver Saraswati Idol",
-        "subtitle": "Artistic Musical Statue",
-        "category": "silver-idols",
-        "price": 2999,
-        "oldPrice": 4599,
-        "images": [
-            "https://images.pexels.com/photos/12702811/pexels-photo-12702811.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Saraswati idol with musical elements crafted in silver."
-    },
-    {
-        "id": "idol-008",
-        "name": "Silver Durga Idol",
-        "subtitle": "Powerful Divine Figure",
-        "category": "silver-idols",
-        "price": 4399,
-        "oldPrice": 6799,
-        "images": [
-            "https://images.pexels.com/photos/12702808/pexels-photo-12702808.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Silver Durga idol symbolizing strength and protection."
-    },
-    {
-        "id": "idol-009",
-        "name": "Silver Hanuman Idol",
-        "subtitle": "Protector and Devotion",
-        "category": "silver-idols",
-        "price": 2599,
-        "oldPrice": 3999,
-        "images": [
-            "https://images.pexels.com/photos/12702812/pexels-photo-12702812.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Silver Hanuman idol for devotion and spiritual strength."
-    },
-    {
-        "id": "idol-010",
-        "name": "Silver Radha Krishna Idol",
-        "subtitle": "Eternal Divine Love",
-        "category": "silver-idols",
-        "price": 4799,
-        "oldPrice": 7499,
-        "images": [
-            "https://images.pexels.com/photos/12702807/pexels-photo-12702807.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Radha Krishna idol celebrating divine love and unity."
-    },
-    {
-        "id": "idol-011",
-        "name": "Silver Ganesha with Mouse",
-        "subtitle": "Festive Blessing Statue",
-        "category": "silver-idols",
-        "price": 2299,
-        "oldPrice": 3699,
-        "images": [
-            "https://images.pexels.com/photos/12702813/pexels-photo-12702813.jpeg?auto=format&fit=crop&w=500&q=80"
-        ],
-        "description": "Ganesha idol with his mouse companion crafted in silver."
-    },
-    {
-        "id": "idol-012",
-        "name": "Silver Lakshmi with Lotus",
-        "subtitle": "Graceful Prosperity Statue",
-        "category": "silver-idols",
-        "price": 3499,
-        "oldPrice": 5599,
-        "images": [
-            "https://images.pexels.com/photos/12702814/pexels-photo-12702814.jpeg?auto=format&fit=crop&w=500&q=80"
-        ],
-        "description": "Lakshmi idol adorned with a lotus base in silver."
-    },
-    {
-        "id": "idol-013",
-        "name": "Silver Shiva Nataraja",
-        "subtitle": "Cosmic Dance Statue",
-        "category": "silver-idols",
-        "price": 4999,
-        "oldPrice": 7999,
-        "images": [
-            "https://images.pexels.com/photos/12702815/pexels-photo-12702815.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Shiva Nataraja silver idol symbolizing cosmic dance."
-    },
-    {
-        "id": "idol-014",
-        "name": "Silver Ganesha Blessings",
-        "subtitle": "Blessing and Fortune",
-        "category": "silver-idols",
-        "price": 2899,
-        "oldPrice": 4599,
-        "images": [
-            "https://images.pexels.com/photos/12702816/pexels-photo-12702816.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Ganesha idol for blessings and good fortune."
-    },
-    {
-        "id": "idol-015",
-        "name": "Silver Saraswati Veena Idol",
-        "subtitle": "Music and Learning",
-        "category": "silver-idols",
-        "price": 3199,
-        "oldPrice": 4999,
-        "images": [
-            "https://images.pexels.com/photos/12702817/pexels-photo-12702817.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Silver statue of Saraswati playing the veena."
-    },
-    {
-        "id": "idol-016",
-        "name": "Silver Nandi Idol",
-        "subtitle": "Guard of Shiva",
-        "category": "silver-idols",
-        "price": 2399,
-        "oldPrice": 3799,
-        "images": [
-            "https://images.pexels.com/photos/12702818/pexels-photo-12702818.jpeg?auto=format&fit=crop&w=500&q=80"
-        ],
-        "description": "Silver Nandi idol, keeper and mount of Shiva."
-    },
-    {
-        "id": "idol-017",
-        "name": "Silver Lakshmi Narayan",
-        "subtitle": "Divine Prosperity Couple",
-        "category": "silver-idols",
-        "price": 4599,
-        "oldPrice": 6999,
-        "images": [
-            "https://images.pexels.com/photos/12702819/pexels-photo-12702819.jpeg?auto=format&fit=crop&w=500&q=80"
-        ],
-        "description": "Lakshmi and Narayan pair in silver for divine decor."
-    },
-    {
-        "id": "idol-018",
-        "name": "Silver Hanuman Blessing",
-        "subtitle": "Devotion and Courage",
-        "category": "silver-idols",
-        "price": 2499,
-        "oldPrice": 3999,
-        "images": [
-            "https://images.pexels.com/photos/12702820/pexels-photo-12702820.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Hanuman idol symbolizing courage and protection."
-    },
-    {
-        "id": "Diawli-specials",
-        "name": "Silver Radha Krishna Pair",
-        "subtitle": " Divine Love Statue",
-        "category": "festive",
-        "price": 4999,
-        "oldPrice": 7999,
-        "images": [
-            "https://images.pexels.com/photos/12702821/pexels-photo-12702821.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Radha Krishna pair in silver capturing divine love."
-    },
-    {
-        "id": "idol-020",
-        "name": "Silver Saraswati Idol Small",
-        "subtitle": "Compact Artistic Idol",
-        "category": "silver-idols",
-        "price": 2199,
-        "oldPrice": 3599,
-        "images": [
-            "https://images.pexels.com/photos/12702822/pexels-photo-12702822.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Compact silver Saraswati idol for elegant decor."
-    },
-    {
-        "id": "goldChain-001",
-        "name": "gold chain",
-        "subtitle": "Meditative Silver Statue",
-        "category": "gold-chains",
-        "price": 2799,
-        "oldPrice": 4199,
-        "images": [
-            "https://images.pexels.com/photos/12702823/pexels-photo-12702823.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Calm silver Buddha making serene spiritual decor."
-    },
-    {
-        "id": "idol-022",
-        "name": "Silver Ganesha with Modak",
-        "subtitle": "Festive Delight Idol",
-        "category": "silver-idols",
-        "price": 2699,
-        "oldPrice": 4299,
-        "images": [
-            "https://images.pexels.com/photos/12702824/pexels-photo-12702824.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Ganesha holding modak celebrating festive joy."
-    },
-    {
-        "id": "idol-023",
-        "name": "Silver Shiva Trishul Idol",
-        "subtitle": "Symbolic Divine Idol",
-        "category": "silver-idols",
-        "price": 2999,
-        "oldPrice": 4699,
-        "images": [
-            "https://images.pexels.com/photos/12702825/pexels-photo-12702825.jpeg?auto=format&fit=crop&w=500&q=80"
-        ],
-        "description": "Shiva idol with trishul for powerful spiritual decor."
-    },
-    {
-        "id": "idol-024",
-        "name": "Silver Lakshmi Blessing Idol",
-        "subtitle": "Prosperity and Grace",
-        "category": "silver-idols",
-        "price": 3299,
-        "oldPrice": 4999,
-        "images": [
-            "https://images.pexels.com/photos/12702826/pexels-photo-12702826.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Silver idol of Lakshmi for prosperity and grace."
-    },
-    {
-        "id": "idol-025",
-        "name": "Silver Radha Krishna Blessing",
-        "subtitle": "Divine Harmony Idol",
-        "category": "silver-idols",
-        "price": 5199,
-        "oldPrice": 7999,
-        "images": [
-            "https://images.pexels.com/photos/12702827/pexels-photo-12702827.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Radha Krishna blessing idol symbolizing divine harmony."
-    },
-    {
-        "id": "ring-001",
-        "name": "Golden Modest Leader Ring",
-        "subtitle": "Made With Pure 925 Silver",
-        "category": "rings",
-        "price": 2199,
-        "oldPrice": 4899,
-        "images": [
-            "https://images.pexels.com/photos/1661471/pexels-photo-1661471.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "A bold yet elegant silver ring designed for everyday luxury."
-    },
-    {
-        "id": "ring-002",
-        "name": "Emerald Royal Ring",
-        "subtitle": "Handcrafted Stone Finish",
-        "category": "rings",
-        "price": 3499,
-        "oldPrice": 6999,
-        "images": [
-            "https://images.pexels.com/photos/1661487/pexels-photo-1661487.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Royal emerald stone ring with a premium handcrafted finish."
-    },
-    {
-        "id": "ring-003",
-        "name": "Minimal Gold Band",
-        "subtitle": "Classic Daily Wear",
-        "category": "rings",
-        "price": 1999,
-        "oldPrice": 3599,
-        "images": [
-            "https://images.pexels.com/photos/1799472/pexels-photo-1799472.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Minimal gold band ring perfect for daily styling."
-    },
-    {
-        "id": "ring-004",
-        "name": "Royal Diamond Ring",
-        "subtitle": "Luxury Evening Wear",
-        "category": "rings",
-        "price": 4999,
-        "oldPrice": 8999,
-        "images": [
-            "https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Elegant diamond-studded ring for evening occasions."
-    },
-    {
-        "id": "ring-005",
-        "name": "Antique Gold Ring",
-        "subtitle": "Traditional Design",
-        "category": "rings",
-        "price": 2799,
-        "oldPrice": 4999,
-        "images": [
-            "https://images.pexels.com/photos/1712833/pexels-photo-1712833.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Antique style gold ring with intricate traditional design."
-    },
-    {
-        "id": "ring-006",
-        "name": "Ruby Gemstone Ring",
-        "subtitle": "Classic Festive Wear",
-        "category": "rings",
-        "price": 3999,
-        "oldPrice": 6999,
-        "images": [
-            "https://images.pexels.com/photos/1648739/pexels-photo-1648739.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Ruby gemstone ring with classic festive elegance."
-    },
-    {
-        "id": "ring-007",
-        "name": "Sapphire Gold Ring",
-        "subtitle": "Luxury Party Wear",
-        "category": "rings",
-        "price": 4299,
-        "oldPrice": 7499,
-        "images": [
-            "https://images.pexels.com/photos/1648735/pexels-photo-1648735.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Luxury sapphire gold ring designed for parties."
-    },
-    {
-        "id": "ring-008",
-        "name": "Emerald Leaf Ring",
-        "subtitle": "Nature Inspired",
-        "category": "rings",
-        "price": 3199,
-        "oldPrice": 5799,
-        "images": [
-            "https://images.pexels.com/photos/1809871/pexels-photo-1809871.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Nature inspired emerald ring with leaf design."
-    },
-    {
-        "id": "ring-009",
-        "name": "Classic Solitaire Ring",
-        "subtitle": "Minimalist Design",
-        "category": "rings",
-        "price": 2499,
-        "oldPrice": 3999,
-        "images": [
-            "https://images.pexels.com/photos/237160/pexels-photo-237160.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Classic solitaire ring with minimalist elegance."
-    },
-    {
-        "id": "ring-010",
-        "name": "Diamond Cluster Ring",
-        "subtitle": "Festive Luxury",
-        "category": "rings",
-        "price": 5699,
-        "oldPrice": 8999,
-        "images": [
-            "https://images.pexels.com/photos/1712836/pexels-photo-1712836.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Diamond cluster ring ideal for festive luxury occasions."
-    },
-    {
-        "id": "jhumka-001",
-        "name": "Royal Rajwadi Jhumka",
-        "subtitle": "Traditional Heritage Design",
-        "category": "jhumkas",
-        "price": 5100,
-        "oldPrice": 7800,
-        "images": [
-            "https://images.pexels.com/photos/1661472/pexels-photo-1661472.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Traditional Rajwadi jhumkas with royal craftsmanship."
-    },
-    {
-        "id": "jhumka-002",
-        "name": "Dussehra Special Jhumka",
-        "subtitle": "Festive Wear Collection",
-        "category": "jhumkas",
-        "price": 5100,
-        "oldPrice": 8200,
-        "images": [
-            "https://images.pexels.com/photos/1661473/pexels-photo-1661473.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Festive edition jhumkas designed for grand celebrations."
-    },
-    {
-        "id": "jhumka-003",
-        "name": "Antique Ruby Jhumka",
-        "subtitle": "Ruby Stone Finish",
-        "category": "jhumkas",
-        "price": 1299,
-        "oldPrice": 2499,
-        "images": [
-            "https://images.pexels.com/photos/1661474/pexels-photo-1661474.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Antique gold plated jhumka with ruby stones."
-    },
-    {
-        "id": "jhumka-004",
-        "name": "Temple Style Jhumka",
-        "subtitle": "South Indian Temple Art",
-        "category": "jhumkas",
-        "price": 899,
-        "oldPrice": 1899,
-        "images": [
-            "https://images.pexels.com/photos/1661475/pexels-photo-1661475.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Classic temple design jhumkas for festive wear."
-    },
-    {
-        "id": "jhumka-005",
-        "name": "Silver Oxidised Jhumka",
-        "subtitle": "Lightweight Daily Wear",
-        "category": "jhumkas",
-        "price": 550,
-        "oldPrice": 1299,
-        "images": [
-            "https://images.pexels.com/photos/1661476/pexels-photo-1661476.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Lightweight oxidised silver jhumkas."
-    },
-    {
-        "id": "jhumka-006",
-        "name": "Gold Beaded Jhumka",
-        "subtitle": "Luxury Party Wear",
-        "category": "jhumkas",
-        "price": 2599,
-        "oldPrice": 4999,
-        "images": [
-            "https://images.pexels.com/photos/1661477/pexels-photo-1661477.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Gold beaded jhumkas perfect for luxury parties."
-    },
-    {
-        "id": "jhumka-007",
-        "name": "Pearl Drop Jhumka",
-        "subtitle": "Elegant Festive Design",
-        "category": "jhumkas",
-        "price": 2199,
-        "oldPrice": 3999,
-        "images": [
-            "https://images.pexels.com/photos/1661478/pexels-photo-1661478.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Pearl drop jhumkas with elegant festive look."
-    },
-    {
-        "id": "jhumka-008",
-        "name": "Kundan Work Jhumka",
-        "subtitle": "Royal Handmade Craft",
-        "category": "jhumkas",
-        "price": 3299,
-        "oldPrice": 5999,
-        "images": [
-            "https://images.pexels.com/photos/1661479/pexels-photo-1661479.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Kundan work jhumkas handcrafted for royal occasions."
-    },
-    {
-        "id": "jhumka-009",
-        "name": "Floral Design Jhumka",
-        "subtitle": "Festive Handmade Jewelry",
-        "category": "jhumkas",
-        "price": 1799,
-        "oldPrice": 3299,
-        "images": [
-            "https://images.pexels.com/photos/1661480/pexels-photo-1661480.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Floral design jhumkas perfect for festive wear."
-    },
-    {
-        "id": "jhumka-010",
-        "name": "Classic Golden Jhumka",
-        "subtitle": "Minimal Everyday Wear",
-        "category": "jhumkas",
-        "price": 1599,
-        "oldPrice": 2999,
-        "images": [
-            "https://images.pexels.com/photos/1661481/pexels-photo-1661481.jpeg?auto=compress&cs=tinysrgb&w=500"
-        ],
-        "description": "Classic golden jhumkas suitable for everyday use."
-    }
+    "id": "jhumka-001",
+    "name": "Royal Rajwadi Jhumka",
+    "subtitle": "Traditional Heritage Design",
+    "category": "jhumkas",
+    "price": 5100,
+    "oldPrice": 7800,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Traditional Rajwadi jhumkas with royal craftsmanship."
+  },
+  {
+    "id": "jhumka-002",
+    "name": "Dussehra Special Jhumka",
+    "subtitle": "Festive Wear Collection",
+    "category": "jhumkas",
+    "price": 5100,
+    "oldPrice": 8200,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1",
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Festive edition jhumkas designed for grand celebrations."
+  },
+  {
+    "id": "jhumka-003",
+    "name": "Antique Ruby Jhumka",
+    "subtitle": "Ruby Stone Finish",
+    "category": "jhumkas",
+    "price": 1299,
+    "oldPrice": 2499,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Antique gold plated jhumka with ruby stones."
+  },
+  {
+    "id": "jhumka-004",
+    "name": "Temple Style Jhumka",
+    "subtitle": "South Indian Temple Art",
+    "category": "jhumkas",
+    "price": 899,
+    "oldPrice": 1899,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Classic temple design jhumkas for festive wear."
+  },
+  {
+    "id": "jhumka-005",
+    "name": "Silver Oxidised Jhumka",
+    "subtitle": "Lightweight Daily Wear",
+    "category": "jhumkas",
+    "price": 550,
+    "oldPrice": 1299,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Lightweight oxidised silver jhumkas."
+  },
+  {
+    "id": "jhumka-006",
+    "name": "Gold Beaded Jhumka",
+    "subtitle": "Luxury Party Wear",
+    "category": "jhumkas",
+    "price": 2599,
+    "oldPrice": 4999,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Gold beaded jhumkas perfect for luxury parties."
+  },
+  {
+    "id": "jhumka-007",
+    "name": "Pearl Drop Jhumka",
+    "subtitle": "Elegant Festive Design",
+    "category": "jhumkas",
+    "price": 2199,
+    "oldPrice": 3999,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Pearl drop jhumkas with elegant festive look."
+  },
+  {
+    "id": "jhumka-008",
+    "name": "Kundan Work Jhumka",
+    "subtitle": "Royal Handmade Craft",
+    "category": "jhumkas",
+    "price": 3299,
+    "oldPrice": 5999,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg",
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Kundan work jhumkas handcrafted for royal occasions."
+  },
+  {
+    "id": "jhumka-009",
+    "name": "Floral Design Jhumka",
+    "subtitle": "Festive Handmade Jewelry",
+    "category": "jhumkas",
+    "price": 1799,
+    "oldPrice": 3299,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Floral design jhumkas perfect for festive wear."
+  },
+  {
+    "id": "jhumka-010",
+    "name": "Classic Golden Jhumka",
+    "subtitle": "Minimal Everyday Wear",
+    "category": "jhumkas",
+    "price": 1599,
+    "oldPrice": 2999,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Classic golden jhumkas suitable for everyday use."
+  },
+  {
+    "id": "goldChain-001",
+    "name": "gold chain",
+    "subtitle": "Meditative Silver Statue",
+    "category": "gold-chains",
+    "price": 2799,
+    "oldPrice": 4199,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg",
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Calm silver Buddha making serene spiritual decor."
+  },
+  {
+    "id": "idol-022",
+    "name": "Silver Ganesha with Modak",
+    "subtitle": "Festive Delight Idol",
+    "category": "silver-idols",
+    "price": 2699,
+    "oldPrice": 4299,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8"
+    ],
+    "description": "Ganesha holding modak celebrating festive joy."
+  },
+  {
+    "id": "idol-023",
+    "name": "Silver Shiva Trishul Idol",
+    "subtitle": "Symbolic Divine Idol",
+    "category": "silver-idols",
+    "price": 2999,
+    "oldPrice": 4699,
+    "images": [
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Shiva idol with trishul for powerful spiritual decor."
+  },
+  {
+    "id": "idol-024",
+    "name": "Silver Lakshmi Blessing Idol",
+    "subtitle": "Prosperity and Grace",
+    "category": "gold-chains",
+    "price": 3299,
+    "oldPrice": 4999,
+    "images": [
+      "https://ts3.mm.bing.net/th?id=OIP.2MPn79Nef9icSxtSwvjhVgHaHa&pid=15.1"
+    ],
+    "description": "Silver idol of Lakshmi for prosperity and grace."
+  },
+  {
+    "id": "idol-025",
+    "name": "Silver Radha Krishna Blessing",
+    "subtitle": "Divine Harmony Idol",
+    "category": "gold-chains",
+    "price": 5199,
+    "oldPrice": 7999,
+    "images": [
+      "https://content.api.news/v3/images/bin/54cad961b064711f5bde83f79772e5a8",
+      "https://i.etsystatic.com/11238098/r/il/a4b489/4709946293/il_1080xN.4709946293_qzye.jpg"
+    ],
+    "description": "Radha Krishna blessing idol symbolizing divine harmony."
+  }
+
+
 ]
