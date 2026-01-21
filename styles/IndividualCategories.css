@@ -16,6 +16,9 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent; /* gradient text effect */
 }
+/* .category-page {
+  padding-top: 80px; /* matches navbar height */
+
 
 /* Decorative underline accent */
 .category-title::after {

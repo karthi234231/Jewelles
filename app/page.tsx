@@ -8,7 +8,7 @@ import ReelCarousel from "@/components/home/ReelsCarousel";
 
 export default function HomePage() {
   return (
-    <main className="fade-in pt-80"> {/* pt-20 = 80px top padding */}
+    <main className="fade-in pt-20"> {/* pt-20 = 80px top padding */}
       <Categories />
       <Separator />
       <PromoBanner />
