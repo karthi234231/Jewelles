@@ -4,7 +4,7 @@ import "@/styles/globals.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { CartProvider } from "@/context/CartContext";
-
+import WhatsAppBtn from "@/components/layout/FloatingWhatsAppButton";
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-heading",
@@ -39,6 +39,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <Footer />
+         <WhatsAppBtn />
         </CartProvider>
       </body>
     </html>

@@ -1,6 +1,20 @@
 "use client";
+import styles from "@/styles/product/ProductPage.module.css";
 
+import { useCart } from "@/context/CartContext";
 export default function ProductCard({ product }: { product: any }) {
+     const { addToCart } = useCart();
+  const handleAddToCart = () => {
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      qty: 1,
+      image: product.images[0] || "",
+      subtitle: product.subtitle || "",
+    });
+    alert(`${product.name} added to cart!`);
+  };
   return (
     <a
       href={`/product/${product.id}`}
@@ -98,7 +112,7 @@ export default function ProductCard({ product }: { product: any }) {
         >
           View Details
         </button>
-        <button
+        <button className={styles.cart} onClick={handleAddToCart}
           style={{
             flex: 1,
             padding: "8px 12px",
