@@ -10,7 +10,7 @@ export default function CTAButton({
     onClick,
 }: CTAButtonProps) {
     return (
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "32px" }}>
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "10px" }}>
             <button
                 onClick={onClick}
                 style={{

@@ -7,6 +7,25 @@
   gap: 24px;
   /* ✅ Add margin-top to clear navbar */ margin-top: 80px; /* adjust to your navbar height */
 }
+.notification {
+  position: fixed;
+  top: 60px; /* adjust based on navbar height */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #323232;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 9999;
+}
+
+.notification.show {
+  opacity: 1;
+}
 
 /* Gallery */
 .gallery {

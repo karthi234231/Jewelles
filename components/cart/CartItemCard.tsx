@@ -69,23 +69,16 @@ export default function CartItemCard(item: CartItem) {
             </button> */}
 
             <button
-              className={styles.remove}
-              onClick={() => removeFromCart(item.id)}
-            >
-              🗑️
-            </button>
+  className={styles.remove}
+  onClick={() => removeFromCart(item.id)}
+  aria-label="Remove from cart"
+>
+  ✕
+</button>
+
           </div>
         </div>
 
-        {/* GIFT WRAP */}
-        <label className={styles.gift}>
-          <input
-            type="checkbox"
-            checked={item.giftWrap || false}
-            onChange={() => updateGiftWrap(item.id, !item.giftWrap)}
-          />
-          Add gift wrap & message (+₹50)
-        </label>
       </div>
     </div>
   );

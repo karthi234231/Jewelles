@@ -16,6 +16,41 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent; /* gradient text effect */
 }
+.home-products {
+  padding: 0.5rem 1rem; /* subtle padding for breathing space */
+  margin-top: 10px;
+  font-size: 2rem;             /* larger, commanding presence */
+  font-weight: 700;            /* bold but refined */
+  text-transform: uppercase;   /* luxury brands often use uppercase */
+  letter-spacing: 2px;         /* wide spacing for premium feel */
+  font-family: "Playfair Display", "Times New Roman", serif; /* elegant serif font */
+  color: #1a1a1a;              /* deep neutral for sophistication */
+  text-align: center;
+  position: relative;
+background: linear-gradient(90deg, #3E4F61, #832729); /* subtle gradient accent */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* gradient text effect */
+}
+.notification {
+  position: fixed;
+  top: 60px; /* adjust based on navbar height */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #323232;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 9999;
+}
+
+.notification.show {
+  opacity: 1;
+}
+
 /* .category-page {
   padding-top: 80px; /* matches navbar height */
 

@@ -14,7 +14,7 @@ const CheckoutButton: React.FC<CheckoutButtonProps> = ({ onClick }) => {
                 onClick={onClick}
                 className={styles.button}
             >
-                Checkout
+                Buy Now
             </button>
         </div>
     );

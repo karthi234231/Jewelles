@@ -18,6 +18,7 @@ export default function ProductPage({ product }: { product: Product }) {
   const { addToCart } = useCart();
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [notification, setNotification] = useState<string | null>(null);
 
   const handleScroll = () => {
     if (!containerRef.current) return;
@@ -25,6 +26,13 @@ export default function ProductPage({ product }: { product: Product }) {
     const width = containerRef.current.clientWidth;
     const index = Math.round(scrollLeft / width);
     setCurrentIndex(index);
+  };
+
+  const showNotification = (message: string) => {
+    setNotification(message);
+    setTimeout(() => {
+      setNotification(null);
+    }, 1500); // fade out after 1.5s
   };
 
   const handleAddToCart = () => {
@@ -36,11 +44,18 @@ export default function ProductPage({ product }: { product: Product }) {
       image: product.images[0] || "",
       subtitle: product.subtitle || "",
     });
-    alert(`${product.name} added to cart!`);
+    showNotification(`${product.name} added to cart!`);
   };
 
   return (
     <div className={styles.page}>
+      {/* Notification */}
+      {notification && (
+        <div className={`${styles.notification} ${styles.show}`}>
+          {notification}
+        </div>
+      )}
+
       {/* Gallery */}
       <div className={styles.gallery}>
         <div
@@ -82,7 +97,7 @@ export default function ProductPage({ product }: { product: Product }) {
         </div>
 
         <div className={styles.actions}>
-          <button className={styles.buy} onClick={() => alert("Buy Now")}>
+          <button className={styles.buy} onClick={() => showNotification("Buy Now clicked!")}>
             Buy Now
           </button>
           <button className={styles.cart} onClick={handleAddToCart}>

@@ -1,9 +1,15 @@
 "use client";
 import styles from "@/styles/product/ProductPage.module.css";
-
 import { useCart } from "@/context/CartContext";
-export default function ProductCard({ product }: { product: any }) {
-     const { addToCart } = useCart();
+
+interface ProductCardProps {
+  product: any;
+  onAddToCart?: (message: string) => void; // new optional callback
+}
+
+export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
+  const { addToCart } = useCart();
+
   const handleAddToCart = () => {
     addToCart({
       id: product.id,
@@ -13,8 +19,13 @@ export default function ProductCard({ product }: { product: any }) {
       image: product.images[0] || "",
       subtitle: product.subtitle || "",
     });
-    alert(`${product.name} added to cart!`);
+
+    // trigger notification if parent provided callback
+    if (onAddToCart) {
+      onAddToCart(`${product.name} added to cart!`);
+    }
   };
+
   return (
     <a
       href={`/product/${product.id}`}
@@ -112,7 +123,9 @@ export default function ProductCard({ product }: { product: any }) {
         >
           View Details
         </button>
-        <button className={styles.cart} onClick={handleAddToCart}
+        <button
+          className={styles.cart}
+          onClick={handleAddToCart}
           style={{
             flex: 1,
             padding: "8px 12px",
@@ -129,7 +142,7 @@ export default function ProductCard({ product }: { product: any }) {
             e.currentTarget.style.backgroundColor = "#111827";
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = "#111827";
+            e.currentTarget.style.backgroundColor = "#3E4F61";
           }}
         >
           Add to Cart
