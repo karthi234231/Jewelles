@@ -1,16 +1,45 @@
-export default function Loading() {
+"use client";
+
+import { useState, useEffect } from "react";
+
+export default function SplashProvider({ children }: { children: React.ReactNode }) {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 1500); // 1.5s splash
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    // Show ONLY splash screen
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white dark:bg-[#221016] fade-in">
-            <div className="flex flex-col items-center gap-4">
-                {/* Spinner */}
-                <div className="relative h-14 w-14">
-                    <div className="absolute inset-0 rounded-full border-2 border-[#b89e7f]/40" />
-                    <div className="absolute inset-0 rounded-full border-t-2 border-[#832729] animate-spin" />
-                </div>
-                <p className="text-xs tracking-[0.35em] text-[#832729] font-semibold">
-                    JEWELLES
-                </p>
-            </div>
-        </div>
+      <div
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100vw",
+          height: "100vh",
+          backgroundColor: "#ffffff",
+          zIndex: 9999,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <img
+          src="/icons/icon-192x192.png"
+          alt="Jewelles Logo"
+          style={{
+            width: "60px",
+            height: "60px",
+            display: "block",
+          }}
+        />
+      </div>
     );
+  }
+
+  // After splash ends, show the full app
+  return <>{children}</>;
 }

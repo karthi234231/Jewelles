@@ -5,6 +5,8 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { CartProvider } from "@/context/CartContext";
 import WhatsAppBtn from "@/components/layout/FloatingWhatsAppButton";
+import SplashProvider from "./loading"; // your splash provider
+
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-heading",
@@ -20,27 +22,18 @@ export const metadata: Metadata = {
   description: "Timeless Jewellery Collection",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <head>
-        <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#ffcc00" />
-        <link rel="icon" href="/icons/icon-192x192.png" />
-      </head>
-
       <body>
-        {/* 🔥 CartProvider MUST be the top wrapper */}
-        <CartProvider>
-          <Navbar />
-          {children}
-          <Footer />
-         <WhatsAppBtn />
-        </CartProvider>
+        <SplashProvider>
+          <CartProvider>
+            <Navbar />
+            {children}
+            <Footer />
+            <WhatsAppBtn />
+          </CartProvider>
+        </SplashProvider>
       </body>
     </html>
   );

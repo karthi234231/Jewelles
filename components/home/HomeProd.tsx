@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import products from "@/app/utils/products.json";
 import ProductCard from "@/components/product/ProductCard";
 import "@/styles/IndividualCategories.css";
+import "@/styles/components/HomeProd.css";
 export default function HomeProd() {
   const [notification, setNotification] = useState<string | null>(null);
 
@@ -26,9 +27,8 @@ export default function HomeProd() {
         </div>
       )}
 
-       <h1 className="home-products category-title capitalize text-center text-3xl font-bold mb-6">
-             Featured Products
-           </h1>
+      <h2 className="featured-heading text-2xl font-bold mb-8 text-center">Featured Products</h2>
+
       <main className="flex-1 p-5 bg-gray-100 dark:bg-gray-900">
         <div className="flex flex-wrap gap-6">
           {featuredProducts.map((product) => (

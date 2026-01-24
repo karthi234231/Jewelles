@@ -1,0 +1,22 @@
+.splash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;   /* full width */
+  height: 100vh;  /* full height */
+  background-color: #ffffff; /* light mode background */
+  z-index: 9999;  /* sits above navbar/footer/content */
+}
+
+.dark .splash-overlay {
+  background-color: #221016; /* dark mode background */
+}
+
+.splash-logo {
+  width: 50px;   /* adjust size of logo */
+  height: 50px;
+  position: absolute;
+  top: 50%;      /* move to middle vertically */
+  left: 50%;     /* move to middle horizontally */
+ 
+}

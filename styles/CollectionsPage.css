@@ -1,0 +1,53 @@
+.collections-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 80px; /* push content below navbar (70px + extra spacing) */
+  background-color: var(--background-light);
+  color: var(--text-color);
+  font-family: var(--font-display);
+}
+
+.collection button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+    margin-top: 7px;
+  /* Capsule shape */
+  border-radius: 9999px;
+  padding: 0.8rem 2rem;   /* increased padding for bigger button */
+
+  /* Typography */
+  font-size: 1.05rem;     /* slightly larger text */
+  font-weight: 600;       /* bolder for emphasis */
+  letter-spacing: 0.06em;
+
+  /* Default look */
+  background-color: #f0f0f0;
+  color: #333;
+
+  /* Smooth transitions */
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.collection button:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+/* Active (selected category) */
+.collection button.active {
+  background-color: #3E4F61; /* luxury deep tone */
+  color: #fff;
+  box-shadow: 0 7px 16px rgba(0,0,0,0.2);
+}
+
+/* Optional: subtle focus ring for accessibility */
+.collection button:focus {
+  outline: 2px solid #d6b37c; /* gold accent */
+  outline-offset: 3px;
+}
