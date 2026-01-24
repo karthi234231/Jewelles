@@ -6,7 +6,7 @@ export default function SplashProvider({ children }: { children: React.ReactNode
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false),0); // 1.5s splash
+    const timer = setTimeout(() => setLoading(false),100); // 1.5s splash
     return () => clearTimeout(timer);
   }, []);
 
