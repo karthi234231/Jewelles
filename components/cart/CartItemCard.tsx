@@ -1,14 +1,10 @@
-
-
 "use client";
 
-import { useState } from "react";
 import { useCart, CartItem } from "@/context/CartContext";
 import styles from "@/styles/cart/CartItemCard.module.css";
 
 export default function CartItemCard(item: CartItem) {
-  const [wishlisted, setWishlisted] = useState(false);
-  const { updateQty, removeFromCart, updateGiftWrap } = useCart();
+  const { updateQty, removeFromCart } = useCart();
 
 
 
@@ -58,16 +54,6 @@ export default function CartItemCard(item: CartItem) {
 
           {/* ACTIONS */}
           <div className={styles.actions}>
-            {/* <button
-              className={`${styles.wishlist} ${
-                wishlisted ? styles.active : ""
-              }`}
-              onClick={() => setWishlisted(!wishlisted)}
-              aria-label="Wishlist"
-            >
-              ♥
-            </button> */}
-
             <button
   className={styles.remove}
   onClick={() => removeFromCart(item.id)}

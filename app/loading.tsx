@@ -1,45 +1,60 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import "@/styles/components/loader.css";
 
 export default function SplashProvider({ children }: { children: React.ReactNode }) {
-  const [loading, setLoading] = useState(true);
+  const [phase, setPhase] = useState<"loading" | "fading" | "done">("loading");
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500); // 1.5s splash
-    return () => clearTimeout(timer);
+    // Bar fills in 2.6s (matches CSS animation) — hold for 100ms then fade
+    const fadeTimer = setTimeout(() => setPhase("fading"), 2700);
+    // Remove overlay from DOM after fade transition (550ms)
+    const doneTimer = setTimeout(() => setPhase("done"), 3250);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(doneTimer);
+    };
   }, []);
 
-  if (loading) {
-    // Show ONLY splash screen
-    return (
-      <div
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100vw",
-          height: "100vh",
-          backgroundColor: "#ffffff",
-          zIndex: 9999,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <img
-          src="/icons/icon-192x192.png"
-          alt="Jewelles Logo"
-          style={{
-            width: "60px",
-            height: "60px",
-            display: "block",
-          }}
-        />
-      </div>
-    );
-  }
+  return (
+    <>
+      {/* Overlay — removed from DOM when done */}
+      {phase !== "done" && (
+        <div
+          className={`splash-overlay${phase === "fading" ? " splash-fade-out" : ""}`}
+          aria-hidden="true"
+          role="presentation"
+        >
+          <div className="splash-content">
 
-  // After splash ends, show the full app
-  return <>{children}</>;
+            {/* Decorative diamond ornament */}
+            <div className="splash-ornament">◆ ◇ ◆</div>
+
+            {/* Brand name */}
+            <div className="splash-logo-text" aria-label="JOJEWELLS">
+              JO<span>JEWELLS</span>
+            </div>
+
+            {/* Tagline */}
+            <p className="splash-tagline">Timeless Elegance</p>
+
+            {/* Play Store-style fill bar */}
+            <div className="splash-progress-track" role="progressbar" aria-label="Loading">
+              <div className="splash-progress-bar" />
+            </div>
+
+            {/* Breathing dots */}
+            <div className="splash-dots" aria-hidden="true">
+              <span /><span /><span />
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* App content always renders underneath for faster hydration */}
+      {children}
+    </>
+  );
 }

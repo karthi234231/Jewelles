@@ -1,35 +1,75 @@
+/* CartHeader — Responsive */
+
 .header {
-    margin-top: 70px;
+  position: sticky;
+  top: 72px;
+  z-index: 40;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 24px;
-  background-color: #fff;
-  border-bottom: 1px solid #e5e5e5;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  padding: 14px 16px;
+  background: #fff;
+  border-bottom: 1px solid #f0ece4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .title {
-  font-size: 22px;
-  font-weight: 600;
-  color: #111;
-  letter-spacing: 0.5px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
 }
 
-.back, .clear {
-  background-color: transparent;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-size: 14px;
+.back {
+  background: none;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
   font-weight: 500;
+  color: #555;
   cursor: pointer;
-  transition: all 0.3s ease;
-  color: #333;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.back:hover {
+  border-color: #832729;
+  color: #832729;
 }
 
-.back:hover, .clear:hover {
-  background-color: #111;
-  color: #fff;
-  border-color: #111;
+.clear {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #888;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s;
+}
+.clear:hover {
+  color: #e53e3e;
+}
+
+/* Tablet 640px+ */
+@media (min-width: 640px) {
+  .header {
+    padding: 16px 24px;
+  }
+  .title {
+    font-size: 22px;
+  }
+}
+
+/* Desktop 1024px+ */
+@media (min-width: 1024px) {
+  .header {
+    padding: 18px 32px;
+    top: 72px;
+  }
+  .title {
+    font-size: 24px;
+  }
 }

@@ -1,3 +1,7 @@
+/* =============================================
+   footer.css — Responsive Footer
+   ============================================= */
+
 /* Reset */
 *,
 *::before,
@@ -8,14 +12,86 @@
 
 /* Footer base */
 footer {
-  display: block;
-  margin-top: 3rem;
-    padding: 2rem;
-  background-color: #111827; /* gray-900 */
-  color: #ffffff;            /* text-white */
+  background: #111827;
+  color: #e5e7eb;
+  margin-top: 0;
+  padding-bottom: 72px; /* space for mobile bottom nav */
   font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 768px) {
+  footer { padding-bottom: 0; } /* no bottom nav on desktop */
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 16px 24px;
+}
+
+@media (min-width: 640px) {
+  .footer-container { padding: 44px 24px 28px; }
+}
+@media (min-width: 1024px) {
+  .footer-container { padding: 56px 32px 36px; }
+}
+
+.footer-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #1f2937;
+}
+
+/* GRID — 2 columns on mobile, 4 on desktop */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 20px;
+}
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+}
+
+.footer-grid h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+@media (min-width: 1024px) {
+  .footer-grid h3 { font-size: 16px; }
+}
+
+.footer-grid h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d1d5db;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+.footer-grid p, .footer-grid a {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9ca3af;
+}
+@media (min-width: 1024px) {
+  .footer-grid p, .footer-grid a { font-size: 14px; }
 }
 
 /* Text colors */
@@ -23,37 +99,84 @@ footer {
   color: #9ca3af;
 }
 
-/* Headings */
-h3 {
-  font-size: 1.25rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
-}
-
-h4 {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-.footer-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
-}
-
-/* Contact button */
+/* CONTACT BUTTON (WhatsApp link) */
 .contact-btn {
-  background-color: #556b2f; /* olive-700 */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #25D366;
   color: #fff;
-  font-weight: 300;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  margin-top: 8px;
   letter-spacing: 0.05em;
-  padding: 0.5rem 1.5rem;
-  margin-top: 0.5rem;
-  transition: all 0.3s ease;
+}
+.contact-btn:hover { background: #1da855; transform: translateY(-1px); }
+
+/* TEL LINK */
+.footer-tel-link {
+  color: #C5A059;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.footer-tel-link:hover,
+.footer-tel-link:focus-visible {
+  text-decoration: underline;
+  color: #d4b06a;
 }
 
-.contact-btn:hover {
-  background-color: #3d4f1f; /* olive-800 */
-  transform: scale(1.02);
+/* INSTAGRAM LINK */
+.footer-instagram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.2s;
+  font-size: 13px;
+}
+.footer-instagram-link:hover,
+.footer-instagram-link:focus-visible { color: #e879a0; }
+
+/* QUICK LINKS */
+.footer-quick-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footer-quick-links li a,
+.footer-quick-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+.footer-quick-links li a:hover,
+.footer-quick-links a:hover,
+.footer-quick-links li a:focus-visible,
+.footer-quick-links a:focus-visible {
+  color: #C5A059;
+  text-decoration: underline;
+}
+
+/* BOTTOM BAR */
+.footer-bottom {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
 }
 
 /* Floating WhatsApp button */
@@ -90,13 +213,4 @@ h4 {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* Copyright section */
-.footer-bottom {
-  border-top: 1px solid #1f2937; /* gray-800 */
-  margin-top: 2rem;
-  padding-top: 2rem;
-  text-align: center;
-  color: #9ca3af;
 }

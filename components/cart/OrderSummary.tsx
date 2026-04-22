@@ -3,7 +3,11 @@
 import { useCart } from "@/context/CartContext";
 import styles from "@/styles/cart/OrderSummary.module.css";
 
-export default function OrderSummary() {
+interface OrderSummaryProps {
+  couponDiscount?: number;
+}
+
+export default function OrderSummary({ couponDiscount = 0 }: OrderSummaryProps) {
   const { cartItems } = useCart();
 
   const subtotal = cartItems.reduce(
@@ -18,9 +22,9 @@ export default function OrderSummary() {
   );
 
   const tax = Math.round((subtotal + giftWrapTotal) * 0.05);
-  const shipping = cartItems.length ? 50 : 0;
+  const shipping = subtotal >= 999 ? 0 : cartItems.length ? 50 : 0;
 
-  const total = subtotal + giftWrapTotal + tax + shipping;
+  const total = Math.max(0, subtotal + giftWrapTotal - couponDiscount + tax + shipping);
 
   return (
     <aside className={styles.summary}>
@@ -29,13 +33,20 @@ export default function OrderSummary() {
       <div className={styles.rows}>
         <div className={styles.row}>
           <span>Subtotal</span>
-          <span>₹{subtotal}</span>
+          <span>₹{subtotal.toLocaleString("en-IN")}</span>
         </div>
 
         {giftWrapTotal > 0 && (
           <div className={styles.row}>
             <span>Gift Wrap</span>
             <span>₹{giftWrapTotal}</span>
+          </div>
+        )}
+
+        {couponDiscount > 0 && (
+          <div className={styles.row} style={{ color: "#16a34a" }}>
+            <span>Discount</span>
+            <span>−₹{couponDiscount.toLocaleString("en-IN")}</span>
           </div>
         )}
 
@@ -46,13 +57,13 @@ export default function OrderSummary() {
 
         <div className={styles.row}>
           <span>Shipping</span>
-          <span>₹{shipping}</span>
+          <span>{shipping === 0 ? <span style={{ color: "#16a34a", fontWeight: 600 }}>FREE</span> : `₹${shipping}`}</span>
         </div>
       </div>
 
       <div className={styles.total}>
         <span>Total</span>
-        <span>₹{total}</span>
+        <span>₹{total.toLocaleString("en-IN")}</span>
       </div>
     </aside>
   );

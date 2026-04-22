@@ -1,22 +1,177 @@
+/* =============================================
+   loader.css — Play Store-style Splash Loader
+   JOJEWELLS · Luxury Brand
+   ============================================= */
+
+/* ── OVERLAY ─────────────────────────────────── */
 .splash-overlay {
   position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(155deg, #1c080a 0%, #2d0d10 55%, #1c080a 100%);
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.splash-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── CONTENT BLOCK ───────────────────────────── */
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  animation: splashContentIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes splashContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── DECORATIVE ORNAMENT ─────────────────────── */
+.splash-ornament {
+  font-size: 18px;
+  color: #C5A059;
+  opacity: 0.6;
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+  animation: ornamentPulse 2s ease-in-out infinite;
+}
+
+@keyframes ornamentPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.08); }
+}
+
+/* ── LOGO TEXT ───────────────────────────────── */
+.splash-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+  font-weight: 700;
+  color: #f8f6ed;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.splash-logo-text span {
+  color: #C5A059;
+}
+
+/* ── TAGLINE ─────────────────────────────────── */
+.splash-tagline {
+  font-size: clamp(9px, 2vw, 11px);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(248, 246, 237, 0.35);
+  font-weight: 400;
+  margin: 0 0 32px;
+}
+
+/* ── PROGRESS TRACK ──────────────────────────── */
+.splash-progress-track {
+  width: clamp(180px, 40vw, 260px);
+  height: 2.5px;
+  background: rgba(197, 160, 89, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── PROGRESS BAR (Play Store fill) ─────────── */
+.splash-progress-bar {
+  position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;   /* full width */
-  height: 100vh;  /* full height */
-  background-color: #ffffff; /* light mode background */
-  z-index: 9999;  /* sits above navbar/footer/content */
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    #a07830 0%,
+    #C5A059 25%,
+    #f3d9a4 50%,
+    #C5A059 75%,
+    #a07830 100%
+  );
+  background-size: 300% 100%;
+  /* Fill animation: fast → slows → bursts to 100% */
+  animation:
+    progressFill 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards,
+    progressShimmer 1.4s linear infinite;
 }
 
-.dark .splash-overlay {
-  background-color: #221016; /* dark mode background */
+/* Realistic non-linear fill (mimics real loading) */
+@keyframes progressFill {
+  0%   { width: 0%;   }
+  18%  { width: 38%;  }   /* initial burst */
+  42%  { width: 58%;  }   /* slows — "fetching data" */
+  60%  { width: 70%;  }   /* stalls briefly */
+  76%  { width: 82%;  }   /* picks back up */
+  90%  { width: 93%;  }   /* nearing end */
+  100% { width: 100%; }   /* complete */
 }
 
-.splash-logo {
-  width: 50px;   /* adjust size of logo */
-  height: 50px;
+/* Gold shimmer sweep across the bar */
+@keyframes progressShimmer {
+  0%   { background-position:  200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── DECORATIVE DOTS BELOW BAR ───────────────── */
+.splash-dots {
+  display: flex;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.splash-dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(197, 160, 89, 0.25);
+}
+
+.splash-dots span:nth-child(1) { animation: dotFade 1.4s 0.0s ease-in-out infinite; }
+.splash-dots span:nth-child(2) { animation: dotFade 1.4s 0.2s ease-in-out infinite; }
+.splash-dots span:nth-child(3) { animation: dotFade 1.4s 0.4s ease-in-out infinite; }
+
+@keyframes dotFade {
+  0%, 100% { background: rgba(197, 160, 89, 0.2); transform: scale(1); }
+  50%       { background: rgba(197, 160, 89, 0.8); transform: scale(1.3); }
+}
+
+/* ── DECORATIVE CORNER LINES ─────────────────── */
+.splash-overlay::before,
+.splash-overlay::after {
+  content: '';
   position: absolute;
-  top: 50%;      /* move to middle vertically */
-  left: 50%;     /* move to middle horizontally */
- 
+  width: 60px;
+  height: 60px;
+  border-color: rgba(197, 160, 89, 0.15);
+  border-style: solid;
+}
+
+.splash-overlay::before {
+  top: 24px;
+  left: 24px;
+  border-width: 1px 0 0 1px;
+}
+
+.splash-overlay::after {
+  bottom: 24px;
+  right: 24px;
+  border-width: 0 1px 1px 0;
 }

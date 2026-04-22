@@ -1,76 +1,132 @@
-/* NAVBAR WRAPPER */
+/* =============================================
+   navbar.css — Responsive Navigation
+   ============================================= */
+
 .navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-
-    background: #f8f6ed;
-    height: 76px;
-
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: #f8f6ed;
+  height: 60px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+  transition: height 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.navbar.scrolled {
+  height: 56px;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.12);
+  background: rgba(248, 246, 237, 0.97);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-/* INNER CONTAINER */
 .navbar-inner {
-    max-width: 420px;
-    margin: 0 auto;
-    height: 100%;
-
-    padding: 0 20px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.cart-badge {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    background: #111827;
-    /* red-600 */
-    color: white;
-    font-size: 11px;
-    font-weight: 600;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 5px;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
+/* LOGO */
+.navbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #832729;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s;
+  white-space: nowrap;
 }
+.navbar-logo:hover { opacity: 0.8; }
+.navbar-logo span { color: #C5A059; }
 
-
-/* RIGHT ACTIONS */
+/* ACTIONS */
 .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-/* ICON BUTTON */
 .nav-icon {
-    background: none;
-    border: none;
-    padding: 0;
-
-    color: #111827;
-    /* PRIMARY COLOR */
-
-    cursor: pointer;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+  background: none;
+  border: none;
+  padding: 8px;
+  color: #1a1a1a;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 42px;
+  position: relative;
 }
-
-/* HOVER (LUXURY STYLE) */
 .nav-icon:hover {
-    opacity: 0.75;
-    transform: translateY(-1px);
+  background: rgba(131, 39, 41, 0.07);
+  color: #832729;
+}
+.nav-icon:focus-visible {
+  outline: 2px solid #832729;
+  outline-offset: 2px;
+  border-radius: 8px;
 }
 
-/* REMOVE DEFAULT FOCUS RING */
-.nav-icon:focus {
-    outline: none;
+/* CART BADGE */
+.cart-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #832729;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* PWA DOT */
+.pwa-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: navPulse 2s ease-in-out infinite;
+}
+@keyframes navPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* TABLET 640px+ */
+@media (min-width: 640px) {
+  .navbar { height: 64px; }
+  .navbar.scrolled { height: 58px; }
+  .navbar-inner { padding: 0 20px; }
+  .navbar-logo { font-size: 20px; }
+  .nav-actions { gap: 6px; }
+}
+
+/* DESKTOP 1024px+ */
+@media (min-width: 1024px) {
+  .navbar { height: 72px; }
+  .navbar.scrolled { height: 62px; }
+  .navbar-inner { padding: 0 32px; }
+  .navbar-logo { font-size: 22px; letter-spacing: 0.06em; }
+  .nav-actions { gap: 8px; }
+  .nav-icon { min-width: 44px; min-height: 44px; }
+  .cart-badge { font-size: 10px; min-width: 18px; height: 18px; }
 }

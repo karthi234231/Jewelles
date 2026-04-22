@@ -1,0 +1,454 @@
+/* ================================================
+   SEARCH COMPONENT STYLES
+   Brand color: #832729 (deep maroon)
+   ================================================ */
+
+/* --- Keyframe Animations --- */
+@keyframes search-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes search-slide-down {
+  from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)     scale(1);    }
+}
+
+/* ================================================
+   INPUT WRAPPER
+   ================================================ */
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  border-radius: 24px;
+  padding: 8px 16px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.search-input-wrapper:focus-within {
+  border-color: #832729;
+  box-shadow: 0 2px 12px rgba(131, 39, 41, 0.15);
+}
+
+/* ================================================
+   SEARCH ICON
+   ================================================ */
+.search-icon {
+  color: #888;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================================================
+   INPUT FIELD
+   ================================================ */
+.search-input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 16px;
+  background: transparent;
+  color: #222;
+  min-width: 0;
+}
+
+.search-input::placeholder {
+  color: #aaa;
+}
+
+/* ================================================
+   CLEAR BUTTON
+   ================================================ */
+.search-clear {
+  cursor: pointer;
+  color: #888;
+  padding: 4px;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  line-height: 1;
+}
+
+.search-clear:hover {
+  color: #333;
+  background-color: #f0f0f0;
+}
+
+/* ================================================
+   DROPDOWN RESULTS PANEL
+   ================================================ */
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  max-height: 400px;
+  overflow-y: auto;
+  animation: search-slide-down 0.18s ease both;
+  border: 1px solid #f0f0f0;
+}
+
+/* ================================================
+   RESULT ITEM
+   ================================================ */
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover {
+  background-color: #faf8f5;
+}
+
+/* ================================================
+   RESULT THUMBNAIL
+   ================================================ */
+.search-result-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: #f5f5f5;
+}
+
+/* ================================================
+   RESULT TEXT BLOCK
+   ================================================ */
+.search-result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-result-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-result-cat {
+  font-size: 12px;
+  color: #832729;
+  background-color: #fdf0f0;
+  padding: 2px 8px;
+  border-radius: 99px;
+  display: inline-block;
+  width: fit-content;
+}
+
+/* ================================================
+   RESULT PRICE
+   ================================================ */
+.search-result-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #832729;
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ================================================
+   NO RESULTS STATE
+   ================================================ */
+.search-no-results {
+  padding: 24px;
+  text-align: center;
+  color: #888;
+}
+
+.search-no-results p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.search-browse-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #832729;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.search-browse-link:hover {
+  opacity: 0.75;
+}
+
+/* ================================================
+   RECENT SEARCHES HEADER
+   ================================================ */
+.search-recent-header {
+  padding: 10px 16px 4px;
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+/* ================================================
+   RECENT SEARCH ITEM
+   ================================================ */
+.search-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #444;
+  transition: background-color 0.15s ease;
+}
+
+.search-recent-item:last-child {
+  border-bottom: none;
+}
+
+.search-recent-item:hover {
+  background-color: #faf8f5;
+}
+
+.search-recent-icon {
+  color: #bbb;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+/* ================================================
+   MODAL OVERLAY
+   ================================================ */
+.search-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 16px 16px;
+  animation: search-fade-in 0.2s ease both;
+}
+
+/* ================================================
+   MODAL BOX
+   ================================================ */
+.search-modal-box {
+  background: #fff;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  animation: search-slide-down 0.22s ease both;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================================
+   MODAL CLOSE BUTTON
+   ================================================ */
+.search-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #555;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  line-height: 1;
+}
+
+.search-modal-close:hover {
+  background-color: #ebebeb;
+  color: #111;
+}
+
+/* ================================================
+   SEARCH PAGE LAYOUT
+   ================================================ */
+.search-page {
+  min-height: 100vh;
+  padding-top: 76px;
+  background: #faf8f5;
+}
+
+.search-page-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.search-page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.search-back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: #444;
+  font-size: 20px;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.search-back-btn:hover {
+  background-color: #f5f0ee;
+  border-color: #832729;
+  color: #832729;
+}
+
+.search-page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+  font-family: "Playfair Display", serif;
+  margin: 0;
+}
+
+.search-bar-wrap {
+  margin-bottom: 24px;
+}
+
+.search-results-meta {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.search-results-meta strong {
+  color: #222;
+}
+
+/* ================================================
+   RESULTS GRID
+   ================================================ */
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .search-results-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ================================================
+   EMPTY STATE
+   ================================================ */
+.search-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.search-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.35;
+}
+
+.search-empty-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.search-empty-subtitle {
+  font-size: 15px;
+  color: #888;
+  margin-bottom: 32px;
+}
+
+.search-suggestions-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.search-suggestions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.search-suggestion-pill {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 99px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+  color: #444;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.search-suggestion-pill:hover {
+  background-color: #832729;
+  border-color: #832729;
+  color: #fff;
+}

@@ -3,7 +3,9 @@ import { Playfair_Display, Inter } from "next/font/google";
 import "@/styles/globals.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import BottomNav from "@/components/layout/BottomNav";
 import { CartProvider } from "@/context/CartContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 import WhatsAppBtn from "@/components/layout/FloatingWhatsAppButton";
 import SplashProvider from "./loading"; // your splash provider
 
@@ -27,12 +29,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body>
         <SplashProvider>
-          <CartProvider>
-            <Navbar />
-            {children}
-            <Footer />
-            <WhatsAppBtn />
-          </CartProvider>
+          <WishlistProvider>
+            <CartProvider>
+              <Navbar />
+              {children}
+              <Footer />
+              <WhatsAppBtn />
+              <BottomNav />
+            </CartProvider>
+          </WishlistProvider>
         </SplashProvider>
       </body>
     </html>

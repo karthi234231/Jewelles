@@ -1,53 +1,36 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import products from "@/app/utils/products.json";
 import ProductCard from "@/components/product/ProductCard";
-import "@/styles/IndividualCategories.css";
 import "@/styles/components/HomeProd.css";
+
 export default function HomeProd() {
   const [notification, setNotification] = useState<string | null>(null);
 
-  // Pick exactly 4 products
-  const featuredProducts = products.slice(0, 4);
+  const featuredProducts = products.slice(0, 8);
 
   const showNotification = (message: string) => {
     setNotification(message);
     setTimeout(() => {
       setNotification(null);
-    }, 1500); // auto fade-out after 1.5s
+    }, 1500);
   };
 
   return (
-    <section className="home-products flex flex-col min-h-screen max-w-[1200px] mx-auto px-6 py-10 bg-background-light dark:bg-background-dark text-gray-900 dark:text-white font-display">
-      {/* Notification */}
-      {notification && (
-        <div className="notification show">
-          {notification}
-        </div>
-      )}
-
-      <h2 className="featured-heading text-2xl font-bold mb-8 text-center">Featured Products</h2>
-
-      <main className="flex-1 p-5 bg-gray-100 dark:bg-gray-900">
-        <div className="flex flex-wrap gap-6">
-          {featuredProducts.map((product) => (
-            <div
-              key={product.id}
-              className="
-                w-1/2        /* Always 2 cards per row */
-              "
-            >
-              <ProductCard
-                product={product}
-                onAddToCart={() =>
-                  showNotification(`${product.name} added to cart!`)
-                }
-              />
-            </div>
-          ))}
-        </div>
-      </main>
+    <section className="home-products-section">
+      {notification && <div className="notification">{notification}</div>}
+      <h2 className="featured-heading">Featured Products</h2>
+      <p className="featured-subheading">Handpicked jewelry for every occasion</p>
+      <div className="home-products-grid">
+        {featuredProducts.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            onAddToCart={showNotification}
+          />
+        ))}
+      </div>
     </section>
   );
 }

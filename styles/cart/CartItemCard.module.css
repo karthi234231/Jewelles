@@ -1,26 +1,29 @@
+/* CartItemCard — Responsive */
+
 .card {
   display: flex;
-  gap: 16px;
-  padding: 16px;
-  margin-bottom: 16px;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
   border-radius: 10px;
-  background-color: #ffffff; /* bright background */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); /* stronger shadow */
-  border: 1px solid #e0e0e0; /* subtle border for separation */
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0ece4;
+  transition: box-shadow 0.2s;
 }
-
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
 
 .image {
-  width: 120px;
-  height: 120px;
+  width: 90px;
+  height: 90px;
   object-fit: cover;
   border-radius: 8px;
-  border: 1px solid #ddd;
+  flex-shrink: 0;
+  background: #f8f4ef;
+  display: block;
+  border: 1px solid #ede8e0;
 }
 
 .content {
@@ -28,76 +31,183 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
 }
 
 .title {
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
-  color: #222; /* darker text */
-  margin-bottom: 4px;
+  color: #1a1a1a;
+  line-height: 1.35;
+  font-family: 'Playfair Display', serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 2px;
 }
 
 .subtitle {
-  font-size: 14px;
-  color: #555;
-  margin-bottom: 6px;
+  font-size: 12px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
 }
 
 .price {
-  font-size: 16px;
-  font-weight: 700;
-  color: #007b5e; /* accent color */
-  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #832729;
+  margin-bottom: 4px;
 }
 
 .urgency {
-  font-size: 14px;
-  color: #d32f2f; /* red for urgency */
+  font-size: 11px;
+  color: #c05621;
   font-weight: 600;
 }
 
+/* FOOTER row: qty on left, actions on right */
 .footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 12px;
+  margin-top: 8px;
+  gap: 8px;
+}
+
+/* Quantity controls */
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
 }
 
 .qty button {
-  background-color: #f5f5f5;
-  border: 1px solid #ccc;
-  padding: 4px 8px;
+  width: 30px;
+  height: 30px;
+  background: #faf8f5;
+  border: none;
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  transition: background 0.15s;
+  padding: 0;
+  line-height: 1;
 }
-
 .qty button:hover {
-  background-color: #e0e0e0;
+  background: #f0ece4;
 }
 
 .qty span {
-  margin: 0 8px;
+  min-width: 32px;
+  text-align: center;
+  font-size: 14px;
   font-weight: 600;
+  color: #1a1a1a;
+  border-left: 1px solid #e0e0e0;
+  border-right: 1px solid #e0e0e0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* Actions (remove button) */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .remove {
-  background-color: #f44336; /* red button */
-  color: #fff;
-  border: none;
-  padding: 6px 10px;
+  background: none;
+  border: 1px solid #e0dbd5;
   border-radius: 6px;
+  color: #aaa;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.remove:hover {
-  background-color: #d32f2f;
-}
-
-.gift {
-  margin-top: 12px;
+  padding: 5px 10px;
   font-size: 14px;
-  color: #333;
+  line-height: 1;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.remove:hover {
+  color: #e53e3e;
+  border-color: #e53e3e;
+  background: #fff5f5;
+}
+
+/* Tablet 640px+ */
+@media (min-width: 640px) {
+  .card {
+    gap: 16px;
+    padding: 16px;
+  }
+  .image {
+    width: 110px;
+    height: 110px;
+    border-radius: 10px;
+  }
+  .title {
+    font-size: 15px;
+  }
+  .subtitle {
+    font-size: 13px;
+  }
+  .price {
+    font-size: 16px;
+  }
+  .qty button {
+    width: 32px;
+    height: 32px;
+  }
+  .qty span {
+    min-width: 36px;
+    height: 32px;
+  }
+}
+
+/* Desktop 1024px+ */
+@media (min-width: 1024px) {
+  .card {
+    gap: 20px;
+    padding: 18px;
+    border-radius: 12px;
+  }
+  .image {
+    width: 120px;
+    height: 120px;
+  }
+  .title {
+    font-size: 16px;
+  }
+  .subtitle {
+    font-size: 13px;
+  }
+  .price {
+    font-size: 18px;
+  }
+  .urgency {
+    font-size: 12px;
+  }
+  .qty button {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  .qty span {
+    min-width: 40px;
+    height: 34px;
+    font-size: 15px;
+  }
 }

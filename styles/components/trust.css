@@ -1,0 +1,28 @@
+.trust-strip {
+  background: #faf8f2;
+  border-top: 1px solid #ede8dc;
+  border-bottom: 1px solid #ede8dc;
+  padding: 16px 24px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.trust-strip::-webkit-scrollbar { display: none; }
+.trust-inner {
+  display: flex;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-width: max-content;
+}
+@media (min-width: 768px) {
+  .trust-inner { min-width: auto; justify-content: space-around; }
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.trust-icon { font-size: 22px; flex-shrink: 0; }
+.trust-text strong { display: block; font-size: 13px; font-weight: 700; color: #1a1a1a; }
+.trust-text span { font-size: 11px; color: #666; }

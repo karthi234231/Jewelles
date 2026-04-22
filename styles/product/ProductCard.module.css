@@ -1,0 +1,318 @@
+/* ===================================================
+   ProductCard.module.css — Full Responsive Design
+   Inspired by CaratLane / Tanishq / Kalyan Jewellers
+   =================================================== */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07), 0 2px 12px rgba(0,0,0,0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  border: 1px solid #f0ece4;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+}
+.card:focus-visible {
+  outline: 2px solid #832729;
+  outline-offset: 2px;
+}
+
+/* ===== IMAGE ===== */
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f8f4ef;
+  flex-shrink: 0;
+}
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+  display: block;
+}
+.card:hover .image {
+  transform: scale(1.06);
+}
+
+/* ===== BADGES ===== */
+.discountBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #832729;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.wishlistBtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(255,255,255,0.88);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s, transform 0.2s;
+  font-size: 16px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.wishlistBtn:hover {
+  background: #fff;
+  transform: scale(1.12);
+}
+
+/* ===== BODY ===== */
+.body {
+  padding: 10px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 3px;
+  min-height: 0;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: #999;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 800;
+  color: #832729;
+  white-space: nowrap;
+}
+
+.oldPrice {
+  font-size: 11px;
+  color: #bbb;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.savings {
+  font-size: 10px;
+  color: #22863a;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== ACTIONS ===== */
+.actions {
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px 10px;
+}
+
+.btnView {
+  flex: 1;
+  padding: 8px 4px;
+  border: 1.5px solid #832729;
+  border-radius: 6px;
+  background: #fff;
+  color: #832729;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 36px;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.btnView:hover {
+  background: #832729;
+  color: #fff;
+}
+
+.btnCart {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 6px;
+  background: #832729;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-height: 36px;
+  white-space: nowrap;
+}
+.btnCart:hover {
+  background: #6b1f21;
+}
+
+/* ===================================================
+   TABLET — 640px+
+   =================================================== */
+@media (min-width: 640px) {
+  .discountBadge {
+    font-size: 11px;
+    padding: 3px 8px;
+    top: 10px;
+    left: 10px;
+  }
+  .wishlistBtn {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+    top: 8px;
+    right: 8px;
+  }
+  .body {
+    padding: 12px 12px 8px;
+    gap: 4px;
+  }
+  .name {
+    font-size: 14px;
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+  .price {
+    font-size: 15px;
+  }
+  .oldPrice {
+    font-size: 12px;
+  }
+  .savings {
+    font-size: 11px;
+  }
+  .actions {
+    gap: 7px;
+    padding: 7px 12px 12px;
+  }
+  .btnView,
+  .btnCart {
+    font-size: 12px;
+    min-height: 38px;
+    padding: 9px 6px;
+  }
+}
+
+/* ===================================================
+   DESKTOP — 1024px+
+   =================================================== */
+@media (min-width: 1024px) {
+  .card {
+    border-radius: 14px;
+  }
+  .discountBadge {
+    font-size: 11px;
+    top: 12px;
+    left: 12px;
+  }
+  .wishlistBtn {
+    width: 36px;
+    height: 36px;
+    top: 10px;
+    right: 10px;
+  }
+  .body {
+    padding: 14px 14px 8px;
+    gap: 5px;
+  }
+  .name {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+  .priceRow {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .price {
+    font-size: 16px;
+  }
+  .oldPrice {
+    font-size: 13px;
+  }
+  .savings {
+    font-size: 11px;
+  }
+  .actions {
+    gap: 8px;
+    padding: 8px 14px 14px;
+  }
+  .btnView,
+  .btnCart {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 10px 8px;
+    border-radius: 8px;
+  }
+}
+
+/* ===================================================
+   LARGE DESKTOP — 1280px+
+   =================================================== */
+@media (min-width: 1280px) {
+  .body {
+    padding: 16px 16px 10px;
+  }
+  .name {
+    font-size: 15px;
+  }
+  .price {
+    font-size: 17px;
+  }
+  .actions {
+    padding: 8px 16px 14px;
+  }
+}
