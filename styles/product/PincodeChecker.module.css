@@ -1,0 +1,210 @@
+/* =============================================
+   PincodeChecker.module.css — Mobile-first
+   ============================================= */
+
+:root {
+  --primary: #832729;
+  --gold: #C5A059;
+}
+
+.wrapper {
+  padding: 14px 0 8px;
+  border-top: 1px solid #f0ece6;
+  border-bottom: 1px solid #f0ece6;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.labelIcon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid #e0d8cc;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.06em;
+  -moz-appearance: textfield;
+}
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input:focus-visible {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(131, 39, 41, 0.12);
+}
+.input.hasError {
+  border-color: #d9534f;
+  box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.1);
+}
+.input.hasSuccess {
+  border-color: #22863a;
+  box-shadow: 0 0 0 3px rgba(34, 134, 58, 0.1);
+}
+
+.checkBtn {
+  padding: 10px 16px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, opacity 0.2s;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.checkBtn:hover:not(:disabled) {
+  background: #6b1f21;
+}
+.checkBtn:focus-visible {
+  outline: 3px solid rgba(131, 39, 41, 0.4);
+  outline-offset: 2px;
+}
+.checkBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Result area */
+.result {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: slideDown 0.2s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.resultSuccess {
+  background: #f0fff4;
+  border: 1px solid #a8e6c3;
+  color: #166534;
+}
+
+.resultLocal {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.resultError {
+  background: #fff5f5;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+}
+
+.resultDays {
+  font-weight: 700;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.resultMessage {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.resultIcon {
+  margin-right: 6px;
+}
+
+.changeLink {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s;
+}
+.changeLink:hover {
+  color: #6b1f21;
+}
+.changeLink:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Tablet 640px ── */
+@media (min-width: 640px) {
+  .input {
+    font-size: 16px;
+  }
+  .checkBtn {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+}
+
+/* ── Desktop 1024px ── */
+@media (min-width: 1024px) {
+  .wrapper {
+    padding: 16px 0 10px;
+  }
+  .label {
+    font-size: 14px;
+  }
+  .result {
+    font-size: 14px;
+  }
+  .resultDays {
+    font-size: 15px;
+  }
+}

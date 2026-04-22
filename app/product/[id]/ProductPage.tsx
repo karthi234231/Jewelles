@@ -6,6 +6,9 @@ import { useRef, useState } from "react";
 import styles from "@/styles/product/ProductPage.module.css";
 import ProductCard from "@/components/product/ProductCard";
 import ReviewSection from "@/components/product/ReviewSection";
+import AuthenticityBadges from "@/components/product/AuthenticityBadges";
+import StockUrgency from "@/components/product/StockUrgency";
+import PincodeChecker from "@/components/product/PincodeChecker";
 
 interface Product {
   id: string;
@@ -127,8 +130,12 @@ export default function ProductPage({ product, relatedProducts }: ProductPagePro
         // user cancelled or error — silent
       }
     } else {
-      navigator.clipboard.writeText(window.location.href);
-      showNotification("Link copied!");
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showNotification("Link copied!");
+      } catch {
+        showNotification("Could not copy — please copy the URL manually.");
+      }
     }
   };
 
@@ -231,6 +238,9 @@ export default function ProductPage({ product, relatedProducts }: ProductPagePro
             <span className={styles.stockBadge}>Only 4 left!</span>
           </div>
 
+          {/* Social proof & stock urgency */}
+          <StockUrgency productId={product.id} price={product.price} />
+
           {/* Price */}
           <div className={styles.priceRow}>
             {hasDiscount && product.oldPrice && (
@@ -248,6 +258,9 @@ export default function ProductPage({ product, relatedProducts }: ProductPagePro
             )}
           </div>
           <p className={styles.tax}>MRP incl. of all taxes</p>
+
+          {/* Trust & authenticity badges */}
+          <AuthenticityBadges category={product.category} price={product.price} />
 
           {/* Title + Wishlist */}
           <div className={styles.titleRow}>
@@ -289,6 +302,9 @@ export default function ProductPage({ product, relatedProducts }: ProductPagePro
               Add To Cart
             </button>
           </div>
+
+          {/* Delivery pincode checker */}
+          <PincodeChecker productId={product.id} />
 
           {/* Accordion */}
           <div className={styles.accordion}>

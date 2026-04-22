@@ -1,0 +1,106 @@
+/* ===================================================
+   for-you.css — For You / Recommendations Section
+   Brand: #832729 burgundy | #C5A059 gold
+   =================================================== */
+
+.fy-section {
+  padding: 32px 16px;
+  background: #faf8f2;
+  border-top: 8px solid #f0ece4;
+}
+
+/* ─── Header ─────────────────────────────────────── */
+.fy-header {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.fy-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.fy-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.fy-badge {
+  display: inline-block;
+  background: #C5A059;
+  color: #1a1a1a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-left: 10px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fy-subtitle {
+  color: #888;
+  font-size: 13px;
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.fy-refresh {
+  background: none;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: #888;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: border-color 0.2s, color 0.2s;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fy-refresh:hover {
+  border-color: #832729;
+  color: #832729;
+}
+
+/* ─── Grid ───────────────────────────────────────── */
+.fy-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* ─── Desktop ────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .fy-section {
+    padding: 48px 32px;
+  }
+
+  .fy-header {
+    margin-bottom: 32px;
+  }
+
+  .fy-title {
+    font-size: 28px;
+  }
+
+  .fy-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}

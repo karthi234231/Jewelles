@@ -1,0 +1,12 @@
+.gfb-section { padding: 0 16px; margin: 24px 0; }
+.gfb-card { background: linear-gradient(135deg, #832729 0%, #5a1a1c 100%); border-radius: 16px; padding: 28px 24px; display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; gap: 16px; overflow: hidden; position: relative; }
+.gfb-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C5A059; margin-bottom: 8px; }
+.gfb-heading { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; color: #f8f6ed; line-height: 1.2; margin-bottom: 10px; }
+.gfb-sub { font-size: 13px; color: rgba(248,246,237,0.75); line-height: 1.6; max-width: 380px; margin-bottom: 20px; }
+.gfb-cta { display: inline-flex; align-items: center; gap: 8px; background: #C5A059; color: #1a1a1a; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+.gfb-cta:hover { background: #d4b06a; transform: translateY(-2px); }
+.gfb-secondary-link { display: block; margin-top: 12px; font-size: 12px; color: rgba(248,246,237,0.5); text-decoration: underline; cursor: pointer; }
+.gfb-deco { font-size: 72px; flex-shrink: 0; opacity: 0.9; animation: gfbFloat 3s ease-in-out infinite; }
+@keyframes gfbFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+@media (min-width: 640px) { .gfb-card { padding: 36px 40px; } .gfb-heading { font-size: 1.8rem; } }
+@media (max-width: 480px) { .gfb-deco { display: none; } }

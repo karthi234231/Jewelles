@@ -1,0 +1,126 @@
+/* =============================================
+   AuthenticityBadges.module.css — Mobile-first
+   ============================================= */
+
+:root {
+  --primary: #832729;
+  --gold: #C5A059;
+}
+
+.section {
+  padding: 10px 0 14px;
+  border-bottom: 1px solid #f0ece6;
+  margin-bottom: 10px;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+/* Horizontal scroll on mobile */
+.list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1.5px solid #e8dbc9;
+  background: #fffbf5;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a3a1a;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.badge:hover {
+  border-color: var(--gold);
+  background: #fff8ee;
+  box-shadow: 0 2px 8px rgba(197, 160, 89, 0.18);
+}
+
+.badgeIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hallmark variant — gold accent */
+.badgeHallmark {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #fff8ee 0%, #fffbf5 100%);
+  color: #7a5200;
+}
+
+/* Certified variant — burgundy accent */
+.badgeCertified {
+  border-color: rgba(131, 39, 41, 0.35);
+  background: linear-gradient(135deg, #fff5f5 0%, #fffbf5 100%);
+  color: var(--primary);
+}
+
+/* Returns — green tint */
+.badgeReturns {
+  border-color: #a8e6c3;
+  background: #f0fff4;
+  color: #166534;
+}
+
+/* Gift box — gold */
+.badgeGift {
+  border-color: var(--gold);
+  background: #fffbeb;
+  color: #92400e;
+}
+
+/* Secure packaging — neutral */
+.badgeSecure {
+  border-color: #d1d5db;
+  background: #f9fafb;
+  color: #374151;
+}
+
+/* ── Tablet 640px ── */
+@media (min-width: 640px) {
+  .badge {
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+}
+
+/* ── Desktop 1024px: wrap instead of scroll ── */
+@media (min-width: 1024px) {
+  .list {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 13px;
+    padding: 7px 14px;
+  }
+}

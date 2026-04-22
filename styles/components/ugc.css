@@ -1,0 +1,253 @@
+/* =============================================
+   ugc.css — User Generated Content Section
+   ============================================= */
+
+.ugc-section {
+  padding: 40px 16px;
+  background: #fff;
+}
+
+.ugc-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.ugc-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ugc-instagram-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.ugc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ugc-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin-top: 6px;
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+/* Masonry grid — CSS columns for true masonry */
+.ugc-masonry {
+  columns: 2;
+  column-gap: 10px;
+}
+
+/* Card */
+.ugc-card {
+  break-inside: avoid;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+  /* ensure stacking context for overlay */
+  isolation: isolate;
+}
+
+.ugc-card:focus {
+  outline: none;
+}
+
+.ugc-card:focus-visible {
+  outline: 3px solid #C5A059;
+  outline-offset: 2px;
+}
+
+.ugc-img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+  border-radius: 12px;
+  /* prevent gap at bottom */
+  vertical-align: bottom;
+}
+
+.ugc-card:hover .ugc-img,
+.ugc-card:focus-within .ugc-img {
+  transform: scale(1.04);
+}
+
+/* Overlay */
+.ugc-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.ugc-card:hover .ugc-overlay,
+.ugc-card:focus-within .ugc-overlay {
+  opacity: 1;
+}
+
+.ugc-caption {
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  /* clamp to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ugc-handle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  line-height: 1.3;
+  margin-bottom: 0;
+}
+
+.ugc-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.ugc-likes {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ugc-likes-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ugc-shop-link {
+  color: #C5A059;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.ugc-shop-link:hover {
+  color: #d4b06a;
+  text-decoration: underline;
+}
+
+.ugc-shop-link:focus-visible {
+  outline: 2px solid #C5A059;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* CTA */
+.ugc-cta {
+  display: block;
+  text-align: center;
+  margin-top: 28px;
+}
+
+.ugc-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: 2px solid #832729;
+  color: #832729;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  background: transparent;
+}
+
+.ugc-cta-btn:hover {
+  background: #832729;
+  color: #fff;
+}
+
+.ugc-cta-btn:focus-visible {
+  outline: 3px solid #832729;
+  outline-offset: 3px;
+}
+
+.ugc-cta-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Tablet 640px+ */
+@media (min-width: 640px) {
+  .ugc-masonry {
+    columns: 3;
+    column-gap: 14px;
+  }
+
+  .ugc-title {
+    font-size: 26px;
+  }
+}
+
+/* Desktop 1024px+ */
+@media (min-width: 1024px) {
+  .ugc-section {
+    padding: 60px 32px;
+  }
+
+  .ugc-header {
+    margin-bottom: 32px;
+  }
+
+  .ugc-title {
+    font-size: 28px;
+  }
+
+  .ugc-subtitle {
+    font-size: 14px;
+  }
+
+  .ugc-masonry {
+    columns: 3;
+    column-gap: 14px;
+  }
+
+  .ugc-caption {
+    font-size: 13px;
+  }
+
+  .ugc-handle {
+    font-size: 12px;
+  }
+
+  .ugc-shop-link {
+    font-size: 12px;
+  }
+
+  .ugc-likes {
+    font-size: 12px;
+  }
+}

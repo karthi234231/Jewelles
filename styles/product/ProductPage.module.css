@@ -370,6 +370,16 @@
 }
 .askBtn:hover { background: #1da354; }
 
+/* NEW FEATURE COMPONENTS — integration spacing */
+/* AuthenticityBadges, StockUrgency, PincodeChecker each manage their own
+   borders and padding internally. These rules just ensure consistent
+   outer context when they are injected into the .info column. */
+.info > :global(.authenticityBadgesSection),
+.info > :global(.stockUrgencyWrapper),
+.info > :global(.pincodeWrapper) {
+  /* components self-contain their spacing */
+}
+
 /* ACCORDION */
 .accordion {
   border-top: 1px solid #f0ece6;

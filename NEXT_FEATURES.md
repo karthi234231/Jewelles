@@ -4,6 +4,63 @@
 
 ---
 
+## SPRINT PROGRESS TRACKER
+> Last updated: April 2026 · Sprint 1 complete
+
+### ✅ DONE — Sprint 1 (Implemented)
+| # | Feature | Section |
+|---|---------|---------|
+| ✅ | Dynamic Meta Tags + Open Graph per Product | SEO 5.1 |
+| ✅ | Structured Data / JSON-LD Schema (Product, Breadcrumb, Website) | SEO 5.2 |
+| ✅ | Sitemap.xml + Robots.txt | SEO 5.3 |
+| ✅ | Product Image Zoom (desktop lens + mobile pinch) | Images 2.3 |
+| ✅ | Pincode-Based Delivery Checker | UX 3.1 |
+| ✅ | BIS Hallmark & Authenticity Badges | Trust 4.2 |
+| ✅ | Live Visitor Counter & Stock Urgency | Trust 4.4 |
+| ✅ | Dynamic Review System (Supabase-ready + localStorage fallback) | Trust 4.1 |
+| ✅ | "As Seen On Instagram" UGC Section | Trust 4.3 |
+| ✅ | Size Guide Modal with Interactive Ring Sizer | UX 3.2 |
+| ✅ | Gift Finder Quiz (/gift-finder, 5-step wizard) | UX 3.3 |
+| ✅ | Recently Viewed Products (hook + component) | UX 3.4 |
+| ✅ | AI Recommendation Engine (ForYou, behavior tracking) | AI 1.2 |
+| ✅ | Visual Search UI + API route | AI 1.1 |
+| ✅ | Wishlist Sharing (base64 URL + /wishlist/share page) | UX 3.6 |
+| ✅ | Home Page Integration (GiftFinderBanner, ForYou, UGC, VisualSearch) | Home |
+
+---
+
+### 🔲 TODO — Remaining Features
+
+#### 🔴 Critical (implement next)
+| # | Feature | Effort | Impact |
+|---|---------|--------|--------|
+| 🔲 | **Image Optimization** — Replace raw URLs with Next.js `<Image>` + Cloudinary CDN | Medium | Performance + SEO |
+| 🔲 | **AI-Generated Product Descriptions** — One-time Claude API script to enrich products.json | Low | SEO + Conversion |
+
+#### 🟡 High Priority
+| # | Feature | Effort | Impact |
+|---|---------|--------|--------|
+| 🔲 | **Product Video per Product** — add `videoUrl` to products.json, inline player on product page | Low | Conversion |
+| 🔲 | **360° Product View** — image sequence player (requires product photo shoot) | Low (code) | Trust |
+| 🔲 | **Lifestyle / Model Photography Section** — `lifestyleImages[]` in products.json + "How to Style" section | Low (code) | Revenue + Brand |
+| 🔲 | **Blog / Jewelry Care & Style Guide** — MDX blog at /blog, "Shop the Look" sections | Medium | SEO (long-term) |
+| 🔲 | **Coupon Dashboard (Supabase)** — `/admin/coupons` to manage coupon codes without code changes | Medium | Operations |
+| 🔲 | **WhatsApp Order Automation** — log orders to Supabase, auto-reply via WA Business Cloud API | High | Operations + Trust |
+| 🔲 | **Analytics Dashboard** — Vercel Analytics + custom events (view, cart, wishlist, order) | Low | Business Intelligence |
+| 🔲 | **WCAG 2.1 Accessibility Audit** — skip-to-content, heading hierarchy, full screen reader pass | Medium | Legal + UX |
+
+#### 🟢 Innovation (future sprints)
+| # | Feature | Effort | Impact |
+|---|---------|--------|--------|
+| 🔲 | **AI Chatbot / Stylist** — Claude Haiku API, in-app floating chat, product recommendation cards | Medium | Revenue |
+| 🔲 | **Virtual Try-On (2D)** — face-api.js earring/necklace overlay, photo capture | High | Revenue + Trust |
+| 🔲 | **Push Notifications** — price drop / restock alerts via Web Push API | Medium | Retention |
+| 🔲 | **Loyalty Points (JoRewards)** — points per order, Supabase tracking, WhatsApp redemption | High | Retention |
+| 🔲 | **Telugu / Hindi Language Support** — next-intl i18n routing, translated UI | Medium | Market Expansion |
+| 🔲 | **Offline Browsing (PWA)** — service worker cache for previously viewed products | Low | UX |
+
+---
+
 ## Priority Legend
 | Symbol | Meaning |
 |--------|---------|

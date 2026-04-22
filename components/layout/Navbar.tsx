@@ -8,6 +8,11 @@ import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import "@/styles/navbar.css";
 import { useCart } from "@/context/CartContext";
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt(): Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
 const SearchModal = dynamic(() => import("@/components/common/SearchModal"), {
     ssr: false,
 });
@@ -15,16 +20,16 @@ const SearchModal = dynamic(() => import("@/components/common/SearchModal"), {
 export default function Navbar() {
     const { cartCount } = useCart();
 
-    const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+    const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
     const [ready, setReady] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
 
     // PWA install prompt
     useEffect(() => {
-        const handler = (e: any) => {
+        const handler = (e: Event) => {
             e.preventDefault();
-            setDeferredPrompt(e);
+            setDeferredPrompt(e as BeforeInstallPromptEvent);
             setReady(true);
         };
         window.addEventListener("beforeinstallprompt", handler);

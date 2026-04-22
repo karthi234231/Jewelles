@@ -1,0 +1,304 @@
+/* ===========================
+   Wishlist Share Page Styles
+   JOJEWELLS — Timeless Elegance
+   =========================== */
+
+.ws-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* --- Hero Banner --- */
+.ws-hero {
+  background: linear-gradient(135deg, #832729 0%, #5c1b1d 60%, #3a1012 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 56px 24px 48px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ws-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 30%, rgba(197, 160, 89, 0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.ws-hero-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #C5A059;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.ws-hero-title {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.ws-hero-subtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  max-width: 480px;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+/* --- Products Section --- */
+.ws-section-heading {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 24px;
+}
+
+/* --- Grid --- */
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+@media (min-width: 640px) {
+  .ws-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ws-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --- Card --- */
+.ws-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.ws-card-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f5f0eb;
+  flex-shrink: 0;
+}
+
+.ws-card-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ws-card:hover .ws-card-image-wrap img {
+  transform: scale(1.04);
+}
+
+.ws-card-info {
+  padding: 12px 12px 4px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ws-card-category {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #832729;
+  font-weight: 600;
+}
+
+.ws-card-name {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ws-card-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-top: 4px;
+}
+
+.ws-card-actions {
+  padding: 8px 12px 14px;
+}
+
+/* Gift / WhatsApp CTA Button */
+.btn-gift-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  background: #25d366;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.btn-gift-whatsapp:hover {
+  background: #1da851;
+  transform: scale(1.02);
+}
+
+.btn-gift-whatsapp svg {
+  flex-shrink: 0;
+}
+
+/* --- CTA Section --- */
+.ws-cta-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid #e5e0d8;
+}
+
+.ws-cta-label {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.ws-cta-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-ws-primary {
+  display: inline-block;
+  background: #832729;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+}
+
+.btn-ws-primary:hover {
+  background: #6b1f21;
+  transform: translateY(-1px);
+}
+
+.btn-ws-outline {
+  display: inline-block;
+  background: transparent;
+  color: #C5A059;
+  border: 1.5px solid #C5A059;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 11px 28px;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+}
+
+.btn-ws-outline:hover {
+  background: #C5A059;
+  color: #1a1a1a;
+  transform: translateY(-1px);
+}
+
+/* --- Error State --- */
+.ws-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  text-align: center;
+  gap: 16px;
+  color: #6b7280;
+}
+
+.ws-error-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.ws-error-heading {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.ws-error-text {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  margin: 0;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.ws-error-link {
+  display: inline-block;
+  margin-top: 8px;
+  background: #832729;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.ws-error-link:hover {
+  background: #6b1f21;
+}

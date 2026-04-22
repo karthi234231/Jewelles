@@ -313,3 +313,52 @@
   background: #6b1f21;
   transform: translateY(-1px);
 }
+
+/* --- Share Wishlist Button --- */
+.wishlist-share-btn {
+  border: 1.5px solid #C5A059;
+  color: #C5A059;
+  background: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+}
+
+.wishlist-share-btn:hover {
+  background: #C5A059;
+  color: #1a1a1a;
+  transform: translateY(-1px);
+}
+
+/* --- Share Toast --- */
+.wishlist-share-toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1a1a;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  z-index: 9999;
+  animation: toastIn 0.3s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

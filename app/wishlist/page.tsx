@@ -1,13 +1,48 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/CartContext";
 import "@/styles/pages/wishlist.css";
 
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+interface WishlistShareItem {
+  id: string;
+  name: string;
+  price: number;
+}
+
+function generateShareUrl(items: WishlistShareItem[]): string {
+  const data = items.map((i) => ({ id: i.id, name: i.name, price: i.price }));
+  const encoded = btoa(encodeURIComponent(JSON.stringify(data)));
+  return `${window.location.origin}/wishlist/share?items=${encoded}`;
+}
+
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
+
 export default function WishlistPage() {
   const { wishlistItems, wishlistCount, removeFromWishlist, clearWishlist } = useWishlist();
   const { addToCart } = useCart();
+  const [shareToastVisible, setShareToastVisible] = useState(false);
+
+  const handleShareWishlist = async () => {
+    const url = generateShareUrl(
+      wishlistItems.map((i) => ({ id: i.id, name: i.name, price: i.price }))
+    );
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // Clipboard write failed silently — link is still generated
+    }
+    setShareToastVisible(true);
+    setTimeout(() => setShareToastVisible(false), 2000);
+  };
 
   const handleAddToCart = (itemId: string) => {
     const item = wishlistItems.find((w) => w.id === itemId);
@@ -42,6 +77,15 @@ export default function WishlistPage() {
           {wishlistCount > 0 && (
             <button className="btn-clear-all" onClick={clearWishlist}>
               Clear All
+            </button>
+          )}
+          {wishlistCount > 0 && (
+            <button
+              className="wishlist-share-btn"
+              onClick={handleShareWishlist}
+              aria-label="Share wishlist — copies link to clipboard"
+            >
+              Share Wishlist 🔗
             </button>
           )}
           <Link href="/collections" className="btn-continue-shopping">
@@ -143,6 +187,13 @@ export default function WishlistPage() {
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Share toast */}
+      {shareToastVisible && (
+        <div className="wishlist-share-toast" role="status" aria-live="polite">
+          Link copied! Share with friends 💛
         </div>
       )}
     </main>

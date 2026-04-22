@@ -1,7 +1,7 @@
 "use client";
 
+import { memo, useContext } from "react";
 import Link from "next/link";
-import { useContext } from "react";
 import { useCart } from "@/context/CartContext";
 import { WishlistContext } from "@/context/WishlistContext";
 import styles from "@/styles/product/ProductCard.module.css";
@@ -21,7 +21,7 @@ interface ProductCardProps {
   onAddToCart?: (message: string) => void;
 }
 
-export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
+function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const { addToCart } = useCart();
 
   // Safely consume WishlistContext — useContext returns null when provider is absent,
@@ -147,3 +147,5 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
     </Link>
   );
 }
+
+export default memo(ProductCard);
