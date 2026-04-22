@@ -7,6 +7,7 @@ export default function SplashProvider({ children }: { children: React.ReactNode
   const [phase, setPhase] = useState<"loading" | "fading" | "done">("loading");
 
   useEffect(() => {
+
     // Bar fills in 2.6s (matches CSS animation) — hold for 100ms then fade
     const fadeTimer = setTimeout(() => setPhase("fading"), 2700);
     // Remove overlay from DOM after fade transition (550ms)
