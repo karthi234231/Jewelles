@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import "@/styles/fab.css";
 
 const WhatsAppBtn = () => {
   const phoneNumber = "9553627999"; // Replace with your actual number (include country code, no + or spaces)
@@ -13,21 +14,22 @@ const WhatsAppBtn = () => {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      className="whatsapp-fab"
       style={{
         position: "fixed",
-        bottom: "25px",
-        right: "25px",
-        backgroundColor: "#1a1a1a", // Elegant Matte Black/Charcoal
-        color: "#d4af37",           // Metallic Gold
-        width: "50px",              // Slightly smaller for elegance
+        bottom: "var(--fab-bottom, 90px)", // 56px bottom-nav + 16px gap + 18px buffer
+        right: "16px",
+        backgroundColor: "#1a1a1a",
+        color: "#d4af37",
+        width: "50px",
         height: "50px",
         borderRadius: "50%",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         boxShadow: "0 4px 15px rgba(0,0,0,0.15)",
-        zIndex: 9999,
-        border: "1px solid #d4af37", // Thin gold border
+        zIndex: 200,
+        border: "1px solid #d4af37",
         transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
         cursor: "pointer",
       }}

@@ -1,1 +1,14 @@
-/* removed — FloatingWhatsAppButton uses inline styles */
+/* WhatsApp FAB — responsive positioning */
+
+/* Mobile: sits above the 56px bottom nav (56 + 16 gap + 18 buffer = 90px) */
+.whatsapp-fab {
+  --fab-bottom: 90px;
+}
+
+/* Desktop: no bottom nav, return to normal position */
+@media (min-width: 768px) {
+  .whatsapp-fab {
+    --fab-bottom: 24px;
+    right: 24px !important;
+  }
+}

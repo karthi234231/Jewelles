@@ -59,7 +59,7 @@ export default function CartPage() {
     const freeShippingGap = 999 - subtotal;
 
     return (
-        <div style={{ minHeight: "100vh", background: "#faf8f5", paddingBottom: "120px" }}>
+        <div style={{ minHeight: "100vh", background: "#faf8f5", paddingTop: "60px", paddingBottom: "200px" }}>
             <CartHeader />
 
             <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "16px 16px 0" }}>

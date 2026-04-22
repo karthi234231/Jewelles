@@ -2,7 +2,7 @@
 
 .header {
   position: sticky;
-  top: 72px;
+  top: 60px; /* matches mobile navbar height */
   z-index: 40;
   display: flex;
   justify-content: space-between;
@@ -57,6 +57,7 @@
 @media (min-width: 640px) {
   .header {
     padding: 16px 24px;
+    top: 64px; /* matches tablet navbar height */
   }
   .title {
     font-size: 22px;
@@ -67,7 +68,7 @@
 @media (min-width: 1024px) {
   .header {
     padding: 18px 32px;
-    top: 72px;
+    top: 72px; /* matches desktop navbar height */
   }
   .title {
     font-size: 24px;
