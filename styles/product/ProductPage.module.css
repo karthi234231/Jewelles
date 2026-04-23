@@ -6,9 +6,15 @@
 .page {
   max-width: 1200px;
   margin: 0 auto;
-  padding-top: 72px; /* navbar height */
-  padding-bottom: 120px; /* space for fixed bar on mobile */
+  padding-top: 60px; /* mobile navbar */
+  padding-bottom: 120px;
   background: #fff;
+}
+@media (min-width: 640px) {
+  .page { padding-top: 64px; }
+}
+@media (min-width: 1024px) {
+  .page { padding-top: 72px; }
 }
 
 /* NOTIFICATIONS */

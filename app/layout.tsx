@@ -59,24 +59,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Footer />
                 <WhatsAppBtn />
                 <BottomNav />
-                {/* Floating language switcher — bottom-right, above BottomNav */}
-                <div
-                  style={{
-                    position: "fixed",
-                    bottom: "72px",
-                    right: "16px",
-                    zIndex: 1200,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-end",
-                    gap: "4px",
-                    background: "rgba(248,246,237,0.92)",
-                    borderRadius: "999px",
-                    padding: "5px 8px",
-                    boxShadow: "0 2px 12px rgba(131,39,41,0.18)",
-                    backdropFilter: "blur(6px)",
-                  }}
-                >
+                {/* Floating language switcher — bottom-right, above BottomNav on mobile */}
+                <div className="lang-switcher-float">
                   <LanguageSwitcher />
                 </div>
               </CartProvider>

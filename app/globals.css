@@ -55,3 +55,38 @@ a {
 .fade-in {
   animation: fadeIn 0.45s ease-out forwards;
 }
+
+/* ── Cart page wrapper — responsive navbar offset ── */
+.cart-page-wrapper {
+  padding-top: 60px;
+  padding-bottom: 140px; /* above bottom nav on mobile */
+}
+@media (min-width: 640px) {
+  .cart-page-wrapper { padding-top: 64px; padding-bottom: 80px; }
+}
+@media (min-width: 768px) {
+  .cart-page-wrapper { padding-bottom: 40px; } /* bottom nav hidden */
+}
+@media (min-width: 1024px) {
+  .cart-page-wrapper { padding-top: 72px; }
+}
+
+/* ── Language switcher — responsive float position ── */
+.lang-switcher-float {
+  position: fixed;
+  bottom: 72px; /* above bottom nav on mobile */
+  right: 16px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  background: rgba(248,246,237,0.92);
+  border-radius: 999px;
+  padding: 5px 8px;
+  box-shadow: 0 2px 12px rgba(131,39,41,0.18);
+  backdrop-filter: blur(6px);
+}
+@media (min-width: 768px) {
+  .lang-switcher-float { bottom: 16px; } /* bottom nav hidden above 768px */
+}
