@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import "@/styles/categories.css";
 
 const CATEGORIES = [
@@ -36,7 +37,7 @@ export default function Categories() {
         {CATEGORIES.map((cat) => (
           <Link key={cat.name} href={`/categories/${cat.slug}`} className="category">
             <div className={`circle${cat.spin ? ' spin' : ''}`}>
-              <img src={cat.image} alt={cat.name} />
+              <Image src={cat.image} alt={cat.name} width={110} height={110} />
             </div>
             <span className="catName">{cat.name}</span>
           </Link>

@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import products from "@/app/utils/products.json";
 import "@/styles/pages/wishlist-share.css";
@@ -137,10 +138,12 @@ function SharedWishlistContent() {
           <article key={product.id} className="ws-card">
             {/* Image */}
             <div className="ws-card-image-wrap">
-              <img
+              <Image
                 src={product.images[0] ?? ""}
                 alt={product.name}
                 loading="lazy"
+                fill
+                style={{ objectFit: "cover" }}
               />
             </div>
 

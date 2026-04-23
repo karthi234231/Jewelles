@@ -6,7 +6,19 @@
 .ws-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px 80px;
+  padding: 60px 20px 80px; /* offset fixed navbar (60px mobile) */
+}
+
+@media (min-width: 640px) {
+  .ws-page {
+    padding-top: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ws-page {
+    padding-top: 72px;
+  }
 }
 
 /* --- Hero Banner --- */

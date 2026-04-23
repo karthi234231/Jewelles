@@ -6,6 +6,8 @@ import Navbar from "@/components/layout/Navbar";
 import BottomNav from "@/components/layout/BottomNav";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import { LanguageProvider } from "@/context/LanguageContext";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import WhatsAppBtn from "@/components/layout/FloatingWhatsAppButton";
 import SplashProvider from "./loading"; // your splash provider
 
@@ -48,17 +50,39 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <SplashProvider>
-          <WishlistProvider>
-            <CartProvider>
-              <Navbar />
-              <div id="main-content">{children}</div>
-              <Footer />
-              <WhatsAppBtn />
-              <BottomNav />
-            </CartProvider>
-          </WishlistProvider>
-        </SplashProvider>
+        <LanguageProvider>
+          <SplashProvider>
+            <WishlistProvider>
+              <CartProvider>
+                <Navbar />
+                <div id="main-content">{children}</div>
+                <Footer />
+                <WhatsAppBtn />
+                <BottomNav />
+                {/* Floating language switcher — bottom-right, above BottomNav */}
+                <div
+                  style={{
+                    position: "fixed",
+                    bottom: "72px",
+                    right: "16px",
+                    zIndex: 1200,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "flex-end",
+                    gap: "4px",
+                    background: "rgba(248,246,237,0.92)",
+                    borderRadius: "999px",
+                    padding: "5px 8px",
+                    boxShadow: "0 2px 12px rgba(131,39,41,0.18)",
+                    backdropFilter: "blur(6px)",
+                  }}
+                >
+                  <LanguageSwitcher />
+                </div>
+              </CartProvider>
+            </WishlistProvider>
+          </SplashProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -1,20 +1,24 @@
 {
-    "name": "Jojewells",
-    "short_name": "Jojewells",
+    "name": "JOJEWELLS",
+    "short_name": "JOJEWELLS",
+    "description": "Discover exquisite jewellery collections at JOJEWELLS",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#ffcc00",
+    "orientation": "portrait",
+    "background_color": "#f8f6ed",
+    "theme_color": "#832729",
     "icons": [
         {
             "src": "/icons/icon-192x192.png",
             "sizes": "192x192",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any maskable"
         },
         {
             "src": "/icons/icon-512x512.png",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any maskable"
         }
     ]
 }

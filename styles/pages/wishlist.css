@@ -5,7 +5,19 @@
 .wishlist-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px 80px;
+  padding: 100px 20px 80px; /* 60px navbar + 40px breathing room */
+}
+
+@media (min-width: 640px) {
+  .wishlist-page {
+    padding-top: 104px; /* 64px navbar + 40px */
+  }
+}
+
+@media (min-width: 1024px) {
+  .wishlist-page {
+    padding-top: 112px; /* 72px navbar + 40px */
+  }
 }
 
 /* --- Header --- */

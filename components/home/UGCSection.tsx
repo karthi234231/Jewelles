@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import "@/styles/components/ugc.css";
 
 interface UGCPost {
@@ -142,8 +143,7 @@ function UGCCard({ post }: UGCCardProps) {
       aria-label={`${post.handle}: ${post.caption}`}
       tabIndex={0}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={post.imageUrl}
         alt={`${post.productName} — customer photo by ${post.handle}`}
         className="ugc-img"

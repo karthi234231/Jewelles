@@ -1,9 +1,12 @@
 "use client";
 
 import FontSizeToggle from '@/components/common/FontSizeToggle';
+import { useLanguage } from '@/context/LanguageContext';
 import '../../styles/components/footer.css';
 
 const Footer = () => {
+  const { t } = useLanguage();
+
   return (
     <footer>
       <div className="footer-container">
@@ -51,11 +54,12 @@ const Footer = () => {
             <h3>Quick Links</h3>
             <nav aria-label="Footer quick links">
               <ul className="footer-quick-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/collections">Collections</a></li>
-                <li><a href="/cart">Cart</a></li>
-                <li><a href="/wishlist">Wishlist</a></li>
+                <li><a href="/">{t('home')}</a></li>
+                <li><a href="/collections">{t('collections')}</a></li>
+                <li><a href="/cart">{t('cart')}</a></li>
+                <li><a href="/wishlist">{t('wishlist')}</a></li>
                 <li><a href="/how-to-order">How to Order</a></li>
+                <li><a href="/blog">Blog</a></li>
               </ul>
             </nav>
           </div>

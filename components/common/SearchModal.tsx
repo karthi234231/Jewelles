@@ -9,9 +9,14 @@ interface SearchModalProps {
   onClose: () => void;
 }
 
+/** Selectors for all naturally focusable elements. */
+const FOCUSABLE_SELECTORS =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<Element | null>(null);
 
   /* Prevent body scroll while modal is open */
   useEffect(() => {
@@ -25,13 +30,60 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     };
   }, [isOpen]);
 
-  /* Close on Escape key */
+  /* On open: capture trigger element, move focus to first focusable element inside modal */
+  useEffect(() => {
+    if (isOpen) {
+      triggerRef.current = document.activeElement;
+      const timer = setTimeout(() => {
+        const first = boxRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTORS);
+        first?.focus();
+      }, 50);
+      return () => clearTimeout(timer);
+    } else {
+      // Restore focus to the element that triggered the modal
+      if (triggerRef.current instanceof HTMLElement) {
+        triggerRef.current.focus();
+      }
+    }
+  }, [isOpen]);
+
+  /* Close on Escape key + focus trap */
   useEffect(() => {
     if (!isOpen) return;
 
     function handleKey(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        e.preventDefault();
         onClose();
+        return;
+      }
+
+      if (e.key !== "Tab") return;
+
+      const box = boxRef.current;
+      if (!box) return;
+
+      const focusable = Array.from(
+        box.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS)
+      ).filter(
+        (el) => !el.closest("[aria-hidden='true']") && el.offsetParent !== null
+      );
+
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     }
 

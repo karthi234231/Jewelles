@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import "@/styles/components/filter.css";
 
 interface FilterPanelProps {
@@ -27,6 +27,8 @@ export default function FilterPanel({
   onReset,
 }: FilterPanelProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const categoryGroupId = useId();
+  const priceGroupId = useId();
 
   const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = Number(e.target.value);
@@ -49,19 +51,30 @@ export default function FilterPanel({
         className="filter-toggle-btn"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
+        aria-controls="filter-panel-body"
+        type="button"
       >
         Filters {isOpen ? "▲" : "▼"}
       </button>
 
       {/* Panel body — always visible on md+, toggled on mobile */}
-      <div className={`filter-panel-body${isOpen ? " open" : ""}`}>
+      <div
+        id="filter-panel-body"
+        className={`filter-panel-body${isOpen ? " open" : ""}`}
+      >
         {/* Category section */}
-        <div className="filter-section">
-          <p className="filter-label">Category</p>
+        <div
+          className="filter-section"
+          role="group"
+          aria-labelledby={categoryGroupId}
+        >
+          <p className="filter-label" id={categoryGroupId}>Category</p>
           <div className="filter-cats">
             <button
               className={`filter-cat-btn${activeCategory === null ? " active" : ""}`}
               onClick={() => onCategoryChange(null)}
+              aria-pressed={activeCategory === null}
+              type="button"
             >
               All
             </button>
@@ -70,6 +83,8 @@ export default function FilterPanel({
                 key={cat}
                 className={`filter-cat-btn${activeCategory === cat ? " active" : ""}`}
                 onClick={() => onCategoryChange(cat)}
+                aria-pressed={activeCategory === cat}
+                type="button"
               >
                 {formatCategoryLabel(cat)}
               </button>
@@ -78,8 +93,12 @@ export default function FilterPanel({
         </div>
 
         {/* Price range section */}
-        <div className="filter-section">
-          <p className="filter-label">Price Range</p>
+        <div
+          className="filter-section"
+          role="group"
+          aria-labelledby={priceGroupId}
+        >
+          <p className="filter-label" id={priceGroupId}>Price Range</p>
           <p style={{ fontSize: 13, color: "#555", marginBottom: 10 }}>
             &#8377;{priceRange[0].toLocaleString("en-IN")} &mdash; &#8377;{priceRange[1].toLocaleString("en-IN")}
           </p>
@@ -91,8 +110,9 @@ export default function FilterPanel({
               min={0}
               placeholder="Min ₹"
               onChange={handleMinChange}
+              aria-label="Minimum price in rupees"
             />
-            <span className="price-sep">—</span>
+            <span className="price-sep" aria-hidden="true">—</span>
             <input
               type="number"
               className="price-input"
@@ -100,13 +120,19 @@ export default function FilterPanel({
               min={0}
               placeholder="Max ₹"
               onChange={handleMaxChange}
+              aria-label="Maximum price in rupees"
             />
           </div>
         </div>
 
         {/* Reset */}
         <div className="filter-section">
-          <button className="btn-reset" onClick={onReset}>
+          <button
+            className="btn-reset"
+            onClick={onReset}
+            type="button"
+            aria-label="Reset all filters"
+          >
             Reset Filters
           </button>
         </div>

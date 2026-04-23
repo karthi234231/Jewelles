@@ -409,3 +409,44 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Custom accessible listbox for SortDropdown */
+.sort-dropdown-listbox {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 100;
+  background: #fff;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 4px 0;
+  margin: 0;
+  list-style: none;
+  min-width: 180px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+
+.sort-dropdown-option {
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  outline: none;
+}
+
+.sort-dropdown-option:hover,
+.sort-dropdown-option.focused {
+  background: #fdf0f0;
+  color: #832729;
+}
+
+.sort-dropdown-option.selected {
+  font-weight: 600;
+  color: #832729;
+}
+
+.sort-dropdown-option:focus {
+  background: #fdf0f0;
+  color: #832729;
+}

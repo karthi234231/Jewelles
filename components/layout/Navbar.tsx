@@ -54,7 +54,7 @@ export default function Navbar() {
 
     return (
         <>
-            <header className={`navbar${scrolled ? " scrolled" : ""}`}>
+            <header role="banner" className={`navbar${scrolled ? " scrolled" : ""}`}>
                 <div className="navbar-inner">
 
                     {/* Left — Brand Logo */}
@@ -63,40 +63,46 @@ export default function Navbar() {
                     </Link>
 
                     {/* Right — Actions */}
-                    <div className="nav-actions">
+                    <nav aria-label="Main navigation">
+                        <div className="nav-actions">
 
-                        {/* PWA install dot (subtle, only shown when available) */}
-                        {ready && (
+                            {/* PWA install dot (subtle, only shown when available) */}
+                            {ready && (
+                                <button
+                                    className="nav-icon"
+                                    onClick={handleAddToHome}
+                                    aria-label="Install JOJEWELLS app to home screen"
+                                    title="Install app"
+                                    type="button"
+                                >
+                                    <span className="pwa-dot" aria-hidden="true" />
+                                </button>
+                            )}
+
+                            {/* Search */}
                             <button
                                 className="nav-icon"
-                                onClick={handleAddToHome}
-                                aria-label="Add app to home screen"
-                                title="Install app"
+                                onClick={() => setIsSearchOpen(true)}
+                                aria-label="Open search"
+                                type="button"
                             >
-                                <span className="pwa-dot" />
+                                <SearchIcon fontSize="medium" aria-hidden="true" />
                             </button>
-                        )}
 
-                        {/* Search */}
-                        <button
-                            className="nav-icon"
-                            onClick={() => setIsSearchOpen(true)}
-                            aria-label="Open search"
-                        >
-                            <SearchIcon fontSize="medium" />
-                        </button>
-
-                        {/* Cart */}
-                        <Link href="/cart" aria-label={`Go to Cart${cartCount > 0 ? `, ${cartCount} item${cartCount > 1 ? "s" : ""}` : ""}`}>
-                            <button className="nav-icon" aria-label="Cart">
-                                <ShoppingBagOutlinedIcon fontSize="medium" />
+                            {/* Cart */}
+                            <Link
+                                href="/cart"
+                                className="nav-icon"
+                                aria-label={`Go to Cart${cartCount > 0 ? `, ${cartCount} item${cartCount > 1 ? "s" : ""}` : ""}`}
+                            >
+                                <ShoppingBagOutlinedIcon fontSize="medium" aria-hidden="true" />
                                 {cartCount > 0 && (
-                                    <span className="cart-badge">{cartCount}</span>
+                                    <span className="cart-badge" aria-hidden="true">{cartCount}</span>
                                 )}
-                            </button>
-                        </Link>
+                            </Link>
 
-                    </div>
+                        </div>
+                    </nav>
                 </div>
             </header>
 

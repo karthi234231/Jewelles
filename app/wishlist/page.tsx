@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/CartContext";
@@ -132,10 +133,11 @@ export default function WishlistPage() {
 
                 {/* Product Image */}
                 <div className="wishlist-card-image">
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    fill
+                    style={{ objectFit: "cover" }}
                   />
                 </div>
 

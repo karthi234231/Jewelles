@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useContext } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { WishlistContext } from "@/context/WishlistContext";
@@ -80,28 +81,30 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
     : product.name;
 
   return (
-    <Link href={`/product/${product.id}`} className={styles.card}>
+    <Link href={`/product/${product.id}`} className={styles.card} aria-label={product.name}>
       {/* Image section */}
       <div className={styles.imageWrapper}>
-        <img
+        <Image
           src={product.images[0] || ""}
           alt={altText}
           className={styles.image}
+          fill
         />
 
         {/* Discount badge */}
         {hasDiscount && discountPercent > 0 && (
-          <span className={styles.discountBadge}>{discountPercent}% OFF</span>
+          <span className={styles.discountBadge} aria-hidden="true">{discountPercent}% OFF</span>
         )}
 
         {/* Wishlist heart button */}
         <button
           className={styles.wishlistBtn}
           onClick={handleWishlist}
-          aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-          title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+          aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+          title={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+          type="button"
         >
-          {isWishlisted ? "❤️" : "🤍"}
+          <span aria-hidden="true">{isWishlisted ? "❤️" : "🤍"}</span>
         </button>
       </div>
 
@@ -134,12 +137,15 @@ function ProductCard({ product, onAddToCart }: ProductCardProps) {
           href={`/product/${product.id}`}
           className={styles.btnView}
           onClick={(e) => e.stopPropagation()}
+          aria-label={`View details for ${product.name}`}
         >
           View Details
         </Link>
         <button
           className={styles.btnCart}
           onClick={handleAddToCart}
+          type="button"
+          aria-label={`Add ${product.name} to cart`}
         >
           Add to Cart
         </button>
