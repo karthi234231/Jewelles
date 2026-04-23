@@ -6,7 +6,9 @@
       "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(f'Total: {len\\(d\\)} products'\\); print\\('Keys:', list\\(d[0].keys\\(\\)\\)\\)\")",
       "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(f'Total: {len\\(d\\)} products'\\); print\\('Keys:', list\\(d[0].keys\\(\\)\\)\\); print\\('Sample:', json.dumps\\(d[0], indent=2\\)\\)\")",
       "Bash(grep -v \"^$\")",
-      "Bash(xargs ls:*)"
+      "Bash(xargs ls:*)",
+      "Bash(dir \"C:\\\\Users\\\\2395568\\\\OneDrive - Cognizant\\\\Documents\\\\GitHub\\\\Jewelles\\\\frontend\" /b)",
+      "Bash(git ls-tree:*)"
     ]
   }
 }

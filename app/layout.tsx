@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "@/styles/globals.css";
 import Footer from "@/components/layout/Footer";
@@ -10,6 +10,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import WhatsAppBtn from "@/components/layout/FloatingWhatsAppButton";
 import SplashProvider from "./loading"; // your splash provider
+import SkipLink from "@/components/common/SkipLink";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -24,32 +25,24 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "JOJEWELLS",
   description: "Timeless Jewellery Collection",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "JOJEWELLS",
+  },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#832729",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body>
-        <a
-          href="#main-content"
-          style={{
-            position: "absolute",
-            top: "-100%",
-            left: "8px",
-            zIndex: 9999,
-            background: "#832729",
-            color: "#fff",
-            padding: "8px 16px",
-            borderRadius: "0 0 8px 8px",
-            fontWeight: 700,
-            fontSize: "14px",
-            transition: "top 0.2s",
-          }}
-          onFocus={(e) => { e.currentTarget.style.top = "0"; }}
-          onBlur={(e) => { e.currentTarget.style.top = "-100%"; }}
-        >
-          Skip to main content
-        </a>
+        <SkipLink />
         <LanguageProvider>
           <SplashProvider>
             <WishlistProvider>
