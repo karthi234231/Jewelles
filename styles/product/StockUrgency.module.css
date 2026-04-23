@@ -2,11 +2,6 @@
    StockUrgency.module.css — Mobile-first
    ============================================= */
 
-:root {
-  --primary: #832729;
-  --gold: #C5A059;
-}
-
 .wrapper {
   display: flex;
   flex-direction: column;
