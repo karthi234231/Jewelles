@@ -2,13 +2,15 @@
 
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import styles from "@/styles/product/ProductPage.module.css";
 import ProductCard from "@/components/product/ProductCard";
 import ReviewSection from "@/components/product/ReviewSection";
 import AuthenticityBadges from "@/components/product/AuthenticityBadges";
 import StockUrgency from "@/components/product/StockUrgency";
 import PincodeChecker from "@/components/product/PincodeChecker";
+import RecentlyViewedBar from "@/components/product/RecentlyViewedBar";
+import useRecentlyViewed from "@/hooks/useRecentlyViewed";
 
 interface Product {
   id: string;
@@ -37,9 +39,16 @@ type AccordionKey = (typeof ACCORDION_ITEMS)[number]["key"];
 export default function ProductPage({ product, relatedProducts }: ProductPageProps) {
   const { addToCart } = useCart();
   const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
+  const { addToRecentlyViewed } = useRecentlyViewed();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Track this product as viewed
+  useEffect(() => {
+    addToRecentlyViewed(product.id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
   const [notification, setNotification] = useState<string | null>(null);
   const [giftWrap, setGiftWrap] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<AccordionKey | null>(null);
@@ -351,6 +360,7 @@ export default function ProductPage({ product, relatedProducts }: ProductPagePro
         </section>
       )}
 
+      <RecentlyViewedBar excludeId={product.id} />
       <ReviewSection productId={product.id} productName={product.name} />
 
       {/* Mobile-only fixed bottom bar (hidden on desktop via CSS) */}

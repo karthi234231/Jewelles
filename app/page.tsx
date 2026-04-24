@@ -20,8 +20,8 @@ import UGCSection from "@/components/home/UGCSection";
 const ForYou = dynamic(() => import("@/components/home/ForYou"), {
   ssr: false,
 });
-const RecentlyViewed = dynamic(
-  () => import("@/components/common/RecentlyViewed"),
+const RecentlyViewedBar = dynamic(
+  () => import("@/components/product/RecentlyViewedBar"),
   { ssr: false }
 );
 const VisualSearch = dynamic(
@@ -78,7 +78,7 @@ export default function HomePage() {
         <ReelCarousel />
       </div>
       <Testimonials />
-      <RecentlyViewed maxItems={6} title="Continue Browsing" />
+      <RecentlyViewedBar />
 
       <VisualSearch isOpen={isVsOpen} onClose={() => setIsVsOpen(false)} />
     </main>

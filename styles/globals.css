@@ -156,6 +156,17 @@ button:focus-visible {
   width: 100%;
 }
 
+/* ===== CART PAGE — responsive navbar offset ===== */
+.cart-page-wrapper {
+  padding-top: 60px; /* mobile navbar */
+}
+@media (min-width: 640px) {
+  .cart-page-wrapper { padding-top: 64px; }
+}
+@media (min-width: 1024px) {
+  .cart-page-wrapper { padding-top: 72px; }
+}
+
 /* ===== SELECTION COLOR ===== */
 ::selection {
   background: rgba(131, 39, 41, 0.15);

@@ -333,32 +333,44 @@ export default function VisualSearch({ isOpen, onClose }: VisualSearchProps) {
           </button>
         </div>
 
-        {/* Hidden file inputs */}
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          className="vs-file-input"
-          aria-hidden="true"
-          tabIndex={-1}
-          onChange={handleInputChange}
-        />
-        {/* Camera input — capture="environment" opens rear camera on mobile */}
-        <input
-          ref={cameraInputRef}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          capture="environment"
-          className="vs-file-input"
-          aria-hidden="true"
-          tabIndex={-1}
-          onChange={handleInputChange}
-        />
+        {/* Coming Soon */}
+        <div
+          style={{
+            padding: "48px 24px 40px",
+            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "16px",
+          }}
+        >
+          <div style={{ fontSize: "48px", lineHeight: 1 }}>🔬</div>
+          <h3 style={{ fontFamily: "Playfair Display, serif", fontSize: "20px", color: "#1a1a1a", fontWeight: 700 }}>
+            Coming Soon
+          </h3>
+          <p style={{ fontSize: "14px", color: "#777", maxWidth: "280px", lineHeight: 1.6 }}>
+            Search by photo is under development. You&apos;ll soon be able to upload a jewellery photo and find similar pieces instantly.
+          </p>
+          <span
+            style={{
+              display: "inline-block",
+              background: "#fef3c7",
+              color: "#92400e",
+              fontSize: "11px",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              padding: "4px 12px",
+              borderRadius: "99px",
+              textTransform: "uppercase",
+            }}
+          >
+            In Development
+          </span>
+        </div>
 
-        {/* ------------------------------------------------------------------ */}
-        {/* IDLE STATE — Drop Zone                                              */}
-        {/* ------------------------------------------------------------------ */}
-        {uiState === "idle" && (
+
+        {/* Preserved for future implementation — not rendered */}
+        {false && uiState === "idle" && (
           <>
             <div
               className={`vs-drop-zone${isDragging ? " is-dragging" : ""}`}
@@ -424,10 +436,7 @@ export default function VisualSearch({ isOpen, onClose }: VisualSearchProps) {
           </>
         )}
 
-        {/* ------------------------------------------------------------------ */}
-        {/* PREVIEW STATE (shown briefly while search is loading)               */}
-        {/* ------------------------------------------------------------------ */}
-        {(uiState === "preview" || uiState === "loading") && previewUrl && (
+        {false && (uiState === "preview" || uiState === "loading") && previewUrl && (
           <div className="vs-preview-section">
             <div className="vs-preview-thumb" aria-hidden="true">
               <img src={previewUrl} alt="Your uploaded photo" />
@@ -449,10 +458,7 @@ export default function VisualSearch({ isOpen, onClose }: VisualSearchProps) {
           </div>
         )}
 
-        {/* ------------------------------------------------------------------ */}
-        {/* RESULTS STATE                                                        */}
-        {/* ------------------------------------------------------------------ */}
-        {uiState === "results" && (
+        {false && uiState === "results" && (
           <>
             {previewUrl && (
               <div className="vs-preview-section">
@@ -512,10 +518,7 @@ export default function VisualSearch({ isOpen, onClose }: VisualSearchProps) {
           </>
         )}
 
-        {/* ------------------------------------------------------------------ */}
-        {/* NO MATCHES STATE                                                     */}
-        {/* ------------------------------------------------------------------ */}
-        {uiState === "no-matches" && (
+        {false && uiState === "no-matches" && (
           <div className="vs-no-matches" aria-live="polite">
             <div className="vs-no-matches-icon" aria-hidden="true">🔍</div>
             <p className="vs-no-matches-text">
@@ -532,10 +535,7 @@ export default function VisualSearch({ isOpen, onClose }: VisualSearchProps) {
           </div>
         )}
 
-        {/* ------------------------------------------------------------------ */}
-        {/* ERROR STATE                                                          */}
-        {/* ------------------------------------------------------------------ */}
-        {uiState === "error" && (
+        {false && uiState === "error" && (
           <div className="vs-no-matches" role="alert" aria-live="assertive">
             <div className="vs-no-matches-icon" aria-hidden="true">⚠️</div>
             <p className="vs-no-matches-text">
