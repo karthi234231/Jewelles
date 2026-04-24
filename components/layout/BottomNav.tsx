@@ -80,6 +80,9 @@ export default function BottomNav() {
         },
     ];
 
+    // Product detail pages have their own Buy Now / Add to Cart bar
+    if (pathname.startsWith("/product/")) return null;
+
     return (
         <nav className="bottom-nav" aria-label="Bottom navigation">
             {navItems.map((item) => {
