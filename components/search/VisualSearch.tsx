@@ -439,7 +439,7 @@ export default function VisualSearch({ isOpen, onClose }: VisualSearchProps) {
         {false && (uiState === "preview" || uiState === "loading") && previewUrl && (
           <div className="vs-preview-section">
             <div className="vs-preview-thumb" aria-hidden="true">
-              <img src={previewUrl} alt="Your uploaded photo" />
+              <img src={previewUrl ?? undefined} alt="Your uploaded photo" />
             </div>
             <div className="vs-preview-info">
               <p className="vs-preview-label">Photo uploaded</p>
@@ -463,7 +463,7 @@ export default function VisualSearch({ isOpen, onClose }: VisualSearchProps) {
             {previewUrl && (
               <div className="vs-preview-section">
                 <div className="vs-preview-thumb" aria-hidden="true">
-                  <img src={previewUrl} alt="Your uploaded photo" />
+                  <img src={previewUrl ?? undefined} alt="Your uploaded photo" />
                 </div>
                 <div className="vs-preview-info">
                   <p className="vs-preview-label">Your photo</p>
