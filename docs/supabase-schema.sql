@@ -46,13 +46,16 @@ CREATE POLICY "Public read tryon assets" ON storage.objects
 CREATE POLICY "Service role upload tryon assets" ON storage.objects
   FOR INSERT WITH CHECK (bucket_id = 'tryon-assets' AND auth.role() = 'service_role');
 
--- ── SEED DATA (sample assets using public image URLs) ────────
+-- ── SEED DATA (matches SVG assets in public/tryon/) ─────────
 INSERT INTO tryon_assets (name, type, image_url, price, metal, sort_order) VALUES
-  ('Gold Jhumka', 'earring', '/tryon/earrings/jhumka-gold.png', 4500.00, 'gold', 1),
-  ('Diamond Drops', 'earring', '/tryon/earrings/drops-diamond.png', 8900.00, 'gold', 2),
-  ('Gold Studs', 'earring', '/tryon/earrings/studs-gold.png', 2200.00, 'gold', 3),
-  ('Gold Solitaire Ring', 'ring', '/tryon/rings/solitaire-gold.png', 12000.00, 'gold', 1),
-  ('Diamond Band', 'ring', '/tryon/rings/band-diamond.png', 18500.00, 'gold', 2),
-  ('Gold Chain Necklace', 'necklace', '/tryon/necklaces/chain-gold.png', 6800.00, 'gold', 1),
-  ('Pendant Necklace', 'necklace', '/tryon/necklaces/pendant-gold.png', 9200.00, 'gold', 2)
+  ('Chandelier Earrings', 'earring',  '/tryon/earrings/chandelier-gold.svg', 4500.00,  'gold', 1),
+  ('Diamond Drops',       'earring',  '/tryon/earrings/drops-diamond.svg',   8900.00,  'gold', 2),
+  ('Diamond Studs',       'earring',  '/tryon/earrings/studs-diamond.svg',   2200.00,  'gold', 3),
+  ('Gold Hoops',          'earring',  '/tryon/earrings/hoops-gold.svg',      3400.00,  'gold', 4),
+  ('Solitaire Ring',      'ring',     '/tryon/rings/solitaire-gold.svg',     12000.00, 'gold', 1),
+  ('Gold Band',           'ring',     '/tryon/rings/band-gold.svg',          6800.00,  'gold', 2),
+  ('Diamond Ring',        'ring',     '/tryon/rings/diamond-ring.svg',       18500.00, 'gold', 3),
+  ('Gold Pendant',        'necklace', '/tryon/necklaces/pendant-gold.svg',   9200.00,  'gold', 1),
+  ('Gold Chain',          'necklace', '/tryon/necklaces/chain-gold.svg',     6800.00,  'gold', 2),
+  ('Statement Pendant',   'necklace', '/tryon/necklaces/pendant-large.svg',  14500.00, 'gold', 3)
 ON CONFLICT DO NOTHING;

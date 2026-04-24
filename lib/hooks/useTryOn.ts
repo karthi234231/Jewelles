@@ -15,8 +15,8 @@ type Engines = typeof import('@/lib/tryon/earringEngine') &
   typeof import('@/lib/tryon/renderer');
 
 export interface UseTryOnReturn extends TryOnState {
-  videoRef: React.RefObject<HTMLVideoElement>;
-  canvasRef: React.RefObject<HTMLCanvasElement>;
+  videoRef: React.RefObject<HTMLVideoElement | null>;
+  canvasRef: React.RefObject<HTMLCanvasElement | null>;
   startCamera: () => Promise<void>;
   stopCamera: () => void;
   setAsset: (asset: TryOnAsset | null) => void;
