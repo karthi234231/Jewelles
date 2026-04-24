@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="40%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+  </defs>
+  <!-- Necklace chain — catenary curve from left shoulder to right shoulder -->
+  <!-- Main chain path -->
+  <path d="M20 30 Q80 80 160 96 Q240 80 300 30" fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Chain links effect (repeating ovals along the path) -->
+  <!-- Left section links -->
+  <ellipse cx="40" cy="43" rx="7" ry="4" fill="url(#g1)" transform="rotate(-40,40,43)"/>
+  <ellipse cx="60" cy="58" rx="7" ry="4" fill="url(#g1)" transform="rotate(-30,60,58)"/>
+  <ellipse cx="82" cy="72" rx="7" ry="4" fill="url(#g1)" transform="rotate(-18,82,72)"/>
+  <ellipse cx="106" cy="83" rx="7" ry="4" fill="url(#g1)" transform="rotate(-8,106,83)"/>
+  <ellipse cx="130" cy="91" rx="7" ry="4" fill="url(#g1)" transform="rotate(-2,130,91)"/>
+  <!-- Center links -->
+  <ellipse cx="160" cy="96" rx="7" ry="4" fill="url(#g1)"/>
+  <!-- Right section links -->
+  <ellipse cx="190" cy="91" rx="7" ry="4" fill="url(#g1)" transform="rotate(2,190,91)"/>
+  <ellipse cx="214" cy="83" rx="7" ry="4" fill="url(#g1)" transform="rotate(8,214,83)"/>
+  <ellipse cx="238" cy="72" rx="7" ry="4" fill="url(#g1)" transform="rotate(18,238,72)"/>
+  <ellipse cx="260" cy="58" rx="7" ry="4" fill="url(#g1)" transform="rotate(30,260,58)"/>
+  <ellipse cx="280" cy="43" rx="7" ry="4" fill="url(#g1)" transform="rotate(40,280,43)"/>
+  <!-- End clasps -->
+  <circle cx="20" cy="30" r="6" fill="url(#g1)"/>
+  <circle cx="300" cy="30" r="6" fill="url(#g1)"/>
+</svg>

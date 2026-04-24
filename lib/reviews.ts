@@ -4,7 +4,7 @@
 //   1. Supabase mode — when getSupabaseClient() returns a client (package + env vars configured)
 //   2. localStorage fallback — for demo / development with zero external services
 
-import { getSupabaseClient, REVIEWS_TABLE, type ReviewRow, type ReviewInsert } from './supabase';
+import { supabase, SUPABASE_CONFIGURED, REVIEWS_TABLE, type ReviewRow, type ReviewInsert } from './supabase';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -179,28 +179,16 @@ function validateInput(input: CreateReviewInput): void {
  */
 export async function getReviews(productId: string): Promise<Review[]> {
   // ── Supabase path ──────────────────────────────────────────────────────────
-  const client = getSupabaseClient();
-  if (client) {
+  if (SUPABASE_CONFIGURED) {
     try {
-      // The Supabase client type is `null` in our stub, so this branch is
-      // unreachable at runtime right now.  It will become active once the
-      // real client is wired up.
-      const { data, error } = await (client as unknown as {
-        from: (table: string) => {
-          select: (cols: string) => {
-            eq: (col: string, val: string) => {
-              order: (col: string, opts: object) => Promise<{ data: ReviewRow[] | null; error: unknown }>;
-            };
-          };
-        };
-      })
+      const { data, error } = await supabase
         .from(REVIEWS_TABLE)
         .select('*')
         .eq('product_id', productId)
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-      return (data ?? []).map(rowToReview);
+      return ((data ?? []) as ReviewRow[]).map(rowToReview);
     } catch (err) {
       console.error('[reviews] Supabase fetch error:', err);
       // Fall through to localStorage.
@@ -241,8 +229,7 @@ export async function createReview(input: CreateReviewInput): Promise<Review> {
   };
 
   // ── Supabase path ──────────────────────────────────────────────────────────
-  const client = getSupabaseClient();
-  if (client) {
+  if (SUPABASE_CONFIGURED) {
     try {
       const insertRow: ReviewInsert = {
         product_id: review.productId,
@@ -253,22 +240,14 @@ export async function createReview(input: CreateReviewInput): Promise<Review> {
         image_urls: [],
       };
 
-      const { data, error } = await (client as unknown as {
-        from: (table: string) => {
-          insert: (row: ReviewInsert) => {
-            select: () => {
-              single: () => Promise<{ data: ReviewRow | null; error: unknown }>;
-            };
-          };
-        };
-      })
+      const { data, error } = await supabase
         .from(REVIEWS_TABLE)
         .insert(insertRow)
         .select()
         .single();
 
       if (error) throw error;
-      if (data) return rowToReview(data);
+      if (data) return rowToReview(data as ReviewRow);
     } catch (err) {
       console.error('[reviews] Supabase insert error:', err);
       // Fall through to localStorage.

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="40%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#d0eeff"/>
+      <stop offset="100%" stop-color="#4a90d9"/>
+    </linearGradient>
+    <filter id="s"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.3)"/></filter>
+  </defs>
+  <!-- Chain -->
+  <path d="M20 30 Q80 90 160 110 Q240 90 300 30" fill="none" stroke="url(#g1)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Chain links -->
+  <ellipse cx="45" cy="48" rx="6" ry="3.5" fill="url(#g1)" transform="rotate(-38,45,48)"/>
+  <ellipse cx="68" cy="68" rx="6" ry="3.5" fill="url(#g1)" transform="rotate(-26,68,68)"/>
+  <ellipse cx="94" cy="84" rx="6" ry="3.5" fill="url(#g1)" transform="rotate(-14,94,84)"/>
+  <ellipse cx="122" cy="96" rx="6" ry="3.5" fill="url(#g1)" transform="rotate(-5,122,96)"/>
+  <ellipse cx="160" cy="110" rx="6" ry="3.5" fill="url(#g1)"/>
+  <ellipse cx="198" cy="96" rx="6" ry="3.5" fill="url(#g1)" transform="rotate(5,198,96)"/>
+  <ellipse cx="226" cy="84" rx="6" ry="3.5" fill="url(#g1)" transform="rotate(14,226,84)"/>
+  <ellipse cx="252" cy="68" rx="6" ry="3.5" fill="url(#g1)" transform="rotate(26,252,68)"/>
+  <ellipse cx="275" cy="48" rx="6" ry="3.5" fill="url(#g1)" transform="rotate(38,275,48)"/>
+  <!-- Pendant bail -->
+  <path d="M157 110 L157 122 L163 122 L163 110" fill="url(#g1)"/>
+  <ellipse cx="160" cy="110" rx="5" ry="3" fill="url(#g1)"/>
+  <!-- Pendant frame (teardrop) -->
+  <path d="M160,125 C140,125 128,138 128,154 C128,172 144,188 160,192 C176,188 192,172 192,154 C192,138 180,125 160,125 Z" fill="url(#g1)" filter="url(#s)"/>
+  <!-- Gem inside -->
+  <path d="M160,132 C145,132 136,142 136,154 C136,168 147,180 160,182 C173,180 184,168 184,154 C184,142 175,132 160,132 Z" fill="url(#g2)"/>
+  <!-- Gem facets -->
+  <line x1="160" y1="132" x2="160" y2="182" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+  <line x1="136" y1="154" x2="184" y2="154" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/>
+  <polygon points="160,132 184,154 160,148" fill="rgba(255,255,255,0.45)"/>
+  <ellipse cx="152" cy="142" rx="8" ry="5" fill="rgba(255,255,255,0.5)" transform="rotate(-20,152,142)"/>
+  <!-- Clasps -->
+  <circle cx="20" cy="30" r="5" fill="url(#g1)"/>
+  <circle cx="300" cy="30" r="5" fill="url(#g1)"/>
+</svg>

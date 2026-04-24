@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#d0eeff"/>
+      <stop offset="100%" stop-color="#6ab8f7"/>
+    </linearGradient>
+    <filter id="s"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.35)"/></filter>
+  </defs>
+  <!-- Gold bezel -->
+  <circle cx="40" cy="40" r="32" fill="url(#g1)" filter="url(#s)"/>
+  <!-- Prong top-right -->
+  <path d="M61 19 L68 12 L66 24 Z" fill="url(#g1)"/>
+  <!-- Prong top-left -->
+  <path d="M19 19 L12 12 L24 14 Z" fill="url(#g1)"/>
+  <!-- Prong bottom-right -->
+  <path d="M61 61 L68 68 L56 66 Z" fill="url(#g1)"/>
+  <!-- Prong bottom-left -->
+  <path d="M19 61 L12 68 L24 66 Z" fill="url(#g1)"/>
+  <!-- Inner diamond gem -->
+  <circle cx="40" cy="40" r="24" fill="url(#g2)"/>
+  <!-- Facets -->
+  <polygon points="40,16 60,40 40,64 20,40" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+  <polygon points="40,16 60,40 40,30" fill="rgba(255,255,255,0.4)"/>
+  <line x1="40" y1="16" x2="40" y2="64" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/>
+  <line x1="20" y1="40" x2="60" y2="40" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"/>
+  <!-- Center highlight -->
+  <ellipse cx="34" cy="30" rx="8" ry="6" fill="rgba(255,255,255,0.55)" transform="rotate(-25,34,30)"/>
+  <!-- Post (earring back) -->
+  <line x1="40" y1="72" x2="40" y2="78" stroke="url(#g1)" stroke-width="4"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="35%" stop-color="#C5A059"/>
+      <stop offset="65%" stop-color="#e8c97a"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+    <filter id="s"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/></filter>
+  </defs>
+  <!-- Band shape — top ellipse (hole) -->
+  <ellipse cx="80" cy="30" rx="45" ry="18" fill="#C5A059"/>
+  <!-- Band body -->
+  <rect x="35" y="30" width="90" height="55" fill="url(#g1)" filter="url(#s)"/>
+  <!-- Bottom ellipse -->
+  <ellipse cx="80" cy="85" rx="45" ry="18" fill="#8b6914"/>
+  <!-- Top ellipse highlight -->
+  <ellipse cx="80" cy="30" rx="45" ry="18" fill="none" stroke="#f3d9a4" stroke-width="2.5"/>
+  <!-- Inner hole -->
+  <ellipse cx="80" cy="30" rx="28" ry="10" fill="rgba(0,0,0,0)"/>
+  <!-- Side sheen lines -->
+  <line x1="40" y1="30" x2="40" y2="85" stroke="rgba(255,255,255,0.2)" stroke-width="4"/>
+  <line x1="50" y1="28" x2="50" y2="86" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+  <line x1="120" y1="30" x2="120" y2="85" stroke="rgba(0,0,0,0.15)" stroke-width="4"/>
+  <!-- Top sheen on top edge -->
+  <ellipse cx="65" cy="28" rx="18" ry="5" fill="rgba(255,255,255,0.35)"/>
+</svg>

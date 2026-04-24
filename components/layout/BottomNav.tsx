@@ -11,8 +11,6 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
-import ArticleIcon from "@mui/icons-material/Article";
-import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import "@/styles/components/bottomnav.css";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
@@ -72,11 +70,22 @@ export default function BottomNav() {
             badge: cartCount > 0 ? cartCount : undefined,
         },
         {
-            href: "/blog",
-            label: "Blog",
-            ariaLabel: "Go to Blog",
-            activeIcon: <ArticleIcon fontSize="small" />,
-            inactiveIcon: <ArticleOutlinedIcon fontSize="small" />,
+            href: "/try-on",
+            label: "Try On",
+            ariaLabel: "Virtual Try-On — see jewellery on you",
+            activeIcon: (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2zm0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4z" opacity="0.3"/>
+                    <circle cx="12" cy="7" r="3"/>
+                    <path d="M20 17c0-1.33-2.67-4-8-4s-8 2.67-8 4v1h16v-1z"/>
+                </svg>
+            ),
+            inactiveIcon: (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                </svg>
+            ),
         },
     ];
 

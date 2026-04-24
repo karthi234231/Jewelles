@@ -1,6 +1,27 @@
 // lib/supabase.ts
-// Supabase client stub — configure when @supabase/supabase-js is installed
-// and NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY env vars are set.
+import { createClient } from '@supabase/supabase-js';
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+// Browser/client-side client (uses anon key + RLS)
+export const supabase = createClient(url, anonKey);
+
+// Server-side client (bypasses RLS) — only use in API routes / server components
+export function getServiceClient() {
+  if (!serviceKey) throw new Error('SUPABASE_SERVICE_ROLE_KEY not set');
+  return createClient(url, serviceKey);
+}
+
+export const SUPABASE_CONFIGURED = !!(url && anonKey);
+export const REVIEWS_TABLE = 'reviews' as const;
+export const TRYON_ASSETS_TABLE = 'tryon_assets' as const;
+export const TRYON_BUCKET = 'tryon-assets' as const;
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
 
 export interface ReviewRow {
   id: string;           // UUID
@@ -16,26 +37,17 @@ export interface ReviewRow {
 
 export type ReviewInsert = Omit<ReviewRow, 'id' | 'created_at' | 'helpful_count'>;
 
-/**
- * Returns null always in stub mode.
- * When @supabase/supabase-js is installed and env vars are configured,
- * replace this body with:
- *   import { createClient } from '@supabase/supabase-js';
- *   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
- *   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!;
- *   return createClient(url, key);
- */
-export function getSupabaseClient(): null {
-  return null;
+export interface TryOnAssetRow {
+  id: string;
+  name: string;
+  type: 'earring' | 'ring' | 'necklace' | 'bangle' | 'bracelet';
+  image_url: string;
+  thumbnail_url: string | null;
+  price: number | null;
+  product_id: string | null;
+  weight_grams: number | null;
+  metal: string | null;
+  is_active: boolean;
+  sort_order: number;
+  created_at: string;
 }
-
-/**
- * True when Supabase env vars are both present.
- * When the package is installed, replace getSupabaseClient() stub above
- * and flip this to:
- *   export const SUPABASE_CONFIGURED =
- *     !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
- */
-export const SUPABASE_CONFIGURED = false as const;
-
-export const REVIEWS_TABLE = 'reviews' as const;
