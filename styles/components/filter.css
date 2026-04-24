@@ -6,7 +6,13 @@
 .collections-page {
   min-height: 100vh;
   background: #faf8f5;
-  padding-top: 72px; /* navbar height */
+  padding-top: 60px; /* mobile navbar */
+}
+@media (min-width: 640px) {
+  .collections-page { padding-top: 64px; }
+}
+@media (min-width: 1024px) {
+  .collections-page { padding-top: 72px; }
 }
 
 .collections-container {

@@ -2,12 +2,12 @@
    footer.css — Responsive Footer
    ============================================= */
 
-/* Reset */
-*,
-*::before,
-*::after {
+/* Box-sizing reset scoped to footer only */
+footer,
+footer *,
+footer *::before,
+footer *::after {
   box-sizing: border-box;
-  border: 0 solid #e5e7eb;
 }
 
 /* Footer base */
@@ -189,7 +189,7 @@ footer {
 }
 
 .whatsapp-button button {
-  background-color: #556b2f;
+  background-color: #25d366;
   color: #fff;
   border-radius: 9999px;
   padding: 1rem;
@@ -198,7 +198,7 @@ footer {
 }
 
 .whatsapp-button button:hover {
-  background-color: #3d4f1f;
+  background-color: #1da855;
   transform: scale(1.02);
   box-shadow: 0 6px 10px rgba(0,0,0,0.3);
 }

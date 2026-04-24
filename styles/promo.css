@@ -1,3 +1,15 @@
+/* Luxury fade-in animation for brand text */
+@keyframes fadeLuxury {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 0.98;
+        transform: translateY(0);
+    }
+}
+
 .promo-banner {
     position: relative;
     width: 100%;

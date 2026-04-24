@@ -46,6 +46,11 @@
   color: inherit;
   cursor: pointer;
 }
+.category:focus-visible .circle {
+  outline: 2px solid #832729;
+  outline-offset: 3px;
+  border-color: #832729;
+}
 
 /* CIRCLE IMAGE */
 .circle {
@@ -77,14 +82,16 @@
   border-style: dashed;
   border-color: #c5a059;
   animation: catSpin 40s linear infinite;
+  will-change: transform;
 }
 @keyframes catSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+/* Note: don't add scale here — transform from animation overrides hover transform */
 .circle.spin:hover {
   animation-play-state: paused;
-  transform: scale(1.06);
+  border-color: #832729;
 }
 
 /* CATEGORY NAME */

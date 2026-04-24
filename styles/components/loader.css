@@ -27,6 +27,7 @@
   align-items: center;
   gap: 0;
   animation: splashContentIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
 }
 
 @keyframes splashContentIn {

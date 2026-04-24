@@ -12,7 +12,7 @@
   text-align: center;
   position: relative;
   
-  background: linear-gradient(90deg, #3E4F61, #832729); /* subtle gradient accent */
+  background: linear-gradient(90deg, #832729, #c5a059); /* brand gradient accent */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent; /* gradient text effect */
 }
@@ -47,7 +47,7 @@
   display: block;
   width: 80px;
   height: 4px;
-  background: #3E4F61; /* brand accent color */
+  background: #c5a059; /* brand gold accent */
   margin: 16px auto 0;
   border-radius: 2px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);

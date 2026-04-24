@@ -89,11 +89,11 @@
 }
 
 .qty button {
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
   background: #faf8f5;
   border: none;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -107,16 +107,20 @@
 .qty button:hover {
   background: #f0ece4;
 }
+.qty button:focus-visible {
+  outline: 2px solid #832729;
+  outline-offset: -2px;
+}
 
 .qty span {
-  min-width: 32px;
+  min-width: 36px;
   text-align: center;
   font-size: 14px;
   font-weight: 600;
   color: #1a1a1a;
   border-left: 1px solid #e0e0e0;
   border-right: 1px solid #e0e0e0;
-  height: 30px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -168,12 +172,12 @@
     font-size: 16px;
   }
   .qty button {
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
   }
   .qty span {
     min-width: 36px;
-    height: 32px;
+    height: 44px;
   }
 }
 
@@ -201,13 +205,13 @@
     font-size: 12px;
   }
   .qty button {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
     font-size: 17px;
   }
   .qty span {
     min-width: 40px;
-    height: 34px;
+    height: 44px;
     font-size: 15px;
   }
 }

@@ -67,8 +67,8 @@
   right: 6px;
   background: rgba(255,255,255,0.88);
   border: none;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -80,10 +80,15 @@
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  will-change: transform;
 }
 .wishlistBtn:hover {
   background: #fff;
   transform: scale(1.12);
+}
+.wishlistBtn:focus-visible {
+  outline: 2px solid #832729;
+  outline-offset: 2px;
 }
 
 /* ===== BODY ===== */
@@ -207,11 +212,11 @@
     left: 10px;
   }
   .wishlistBtn {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
     font-size: 17px;
-    top: 8px;
-    right: 8px;
+    top: 4px;
+    right: 4px;
   }
   .body {
     padding: 12px 12px 8px;
@@ -257,10 +262,10 @@
     left: 12px;
   }
   .wishlistBtn {
-    width: 36px;
-    height: 36px;
-    top: 10px;
-    right: 10px;
+    width: 44px;
+    height: 44px;
+    top: 6px;
+    right: 6px;
   }
   .body {
     padding: 14px 14px 8px;

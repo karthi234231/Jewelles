@@ -87,12 +87,12 @@
   overflow: hidden;
 }
 
-/* Shimmer effect on total */
+/* Shimmer effect on total — uses transform (GPU-composited, no layout reflow) */
 .total::after {
   content: '';
   position: absolute;
   top: 0;
-  left: -60%;
+  left: 0;
   width: 60%;
   height: 100%;
   background: linear-gradient(
@@ -102,12 +102,13 @@
     transparent
   );
   animation: shimmer 3.8s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes shimmer {
-  0%   { left: -60%; }
-  45%  { left: 120%; }
-  100% { left: 120%; }
+  0%   { transform: translateX(-100%); }
+  45%  { transform: translateX(200%); }
+  100% { transform: translateX(200%); }
 }
 
 /* "Includes all taxes" micro text */
