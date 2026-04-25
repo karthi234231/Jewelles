@@ -72,9 +72,14 @@ export function useTryOn(): UseTryOnReturn {
 
     setState(s => ({ ...s, isLoading: true, mode: { type: asset.type, asset } }));
     try {
-      const response = await fetch(asset.imageUrl);
-      const blob = await response.blob();
-      jewelryImgRef.current = await createImageBitmap(blob);
+      // Use HTMLImageElement — createImageBitmap(blob) has poor SVG support cross-browser
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error(`Failed to load: ${asset.imageUrl}`));
+        img.src = asset.imageUrl;
+      });
+      jewelryImgRef.current = await createImageBitmap(img);
       setState(s => ({ ...s, isLoading: false }));
     } catch (err) {
       console.error('[useTryOn] Failed to load jewelry image:', err);
