@@ -44,13 +44,17 @@ export type ReviewInsert = Omit<ReviewRow, 'id' | 'created_at' | 'helpful_count'
 export interface TryOnAssetRow {
   id: string;
   name: string;
-  type: 'earring' | 'ring' | 'necklace' | 'bangle' | 'bracelet';
+  type: 'earring' | 'ring' | 'necklace' | 'bangle';
   image_url: string;
   thumbnail_url: string | null;
   price: number | null;
   product_id: string | null;
   weight_grams: number | null;
-  metal: string | null;
+  metal: 'gold' | 'silver' | 'rose-gold' | null;
+  /** Activates PBR gem sparkle + MeshPhysicalMaterial transmission in renderer. */
+  gem_type: 'diamond' | 'ruby' | 'emerald' | 'sapphire' | 'pearl' | null;
+  /** Real-world height in mm — enables iris-depth absolute scaling for earrings. */
+  physical_height_mm: number | null;
   is_active: boolean;
   sort_order: number;
   created_at: string;

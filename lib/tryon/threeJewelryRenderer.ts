@@ -441,12 +441,20 @@ export class ThreeJewelryRenderer {
    * Execute the Three.js render pass and composite the result onto the main
    * 2D canvas context.  Uses drawImage for a GPU→GPU blit (no CPU readback).
    *
-   * @param ctx2d  The main try-on canvas rendering context.
+   * @param ctx2d      The main try-on canvas rendering context.
+   * @param withBloom  Run full EffectComposer (bloom) when true; bare renderer
+   *                   only when false.  Bloom is expensive — throttle to every
+   *                   3rd frame for a major perf gain with no visible quality loss.
    */
-  render(ctx2d: CanvasRenderingContext2D): void {
+  render(ctx2d: CanvasRenderingContext2D, withBloom = true): void {
     if (this.meshMap.size === 0) return;
 
-    this.composer.render();
+    if (withBloom) {
+      this.composer.render();
+    } else {
+      // Bare render — skips UnrealBloomPass (5 ping-pong passes) + OutputPass.
+      this.renderer.render(this.scene, this.camera);
+    }
 
     // drawImage from WebGL canvas to 2D canvas: fast GPU blit.
     // Use 'screen' blend to merge specular highlights additively with the video.

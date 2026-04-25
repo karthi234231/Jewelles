@@ -14,21 +14,92 @@ const CATEGORY_LABELS: Record<JewelryType, string> = {
   bangle: 'Bangles',
 };
 
-// Static fallback assets — used when Supabase is not configured
+// Static fallback assets — transparent PNG product shots from pngimg.com (CC0).
+// Transparent background = no white rectangle on AR camera overlay.
+// thumbnailUrl = Wikimedia photo for a nicer selector grid preview.
+// imageUrl     = pngimg.com transparent PNG for the actual AR canvas.
+// Spot-check each pngimg URL at https://pngimg.com/image/{ID} before swapping
+// for a different piece — replace imageUrl with your own Supabase-hosted PNG
+// once you've processed assets locally.
 const STATIC_ASSETS: TryOnAsset[] = [
-  { id: 's1', name: 'Chandelier Earrings', type: 'earring', imageUrl: '/tryon/earrings/chandelier-gold.svg', price: 4500, metal: 'gold' },
-  { id: 's2', name: 'Diamond Drops', type: 'earring', imageUrl: '/tryon/earrings/drops-diamond.svg', price: 8900, metal: 'gold' },
-  { id: 's3', name: 'Diamond Studs', type: 'earring', imageUrl: '/tryon/earrings/studs-diamond.svg', price: 2200, metal: 'gold' },
-  { id: 's4', name: 'Gold Hoops', type: 'earring', imageUrl: '/tryon/earrings/hoops-gold.svg', price: 3400, metal: 'gold' },
-  { id: 's5', name: 'Solitaire Ring', type: 'ring', imageUrl: '/tryon/rings/solitaire-gold.svg', price: 12000, metal: 'gold' },
-  { id: 's6', name: 'Gold Band', type: 'ring', imageUrl: '/tryon/rings/band-gold.svg', price: 6800, metal: 'gold' },
-  { id: 's7', name: 'Diamond Ring', type: 'ring', imageUrl: '/tryon/rings/diamond-ring.svg', price: 18500, metal: 'gold' },
-  { id: 's8', name: 'Gold Pendant', type: 'necklace', imageUrl: '/tryon/necklaces/pendant-gold.svg', price: 9200, metal: 'gold' },
-  { id: 's9', name: 'Gold Chain', type: 'necklace', imageUrl: '/tryon/necklaces/chain-gold.svg', price: 6800, metal: 'gold' },
-  { id: 's10', name: 'Statement Pendant', type: 'necklace', imageUrl: '/tryon/necklaces/pendant-large.svg', price: 14500, metal: 'gold' },
-  { id: 's11', name: 'Gold Bangle', type: 'bangle', imageUrl: '/tryon/bangles/bangle-gold.svg', price: 5500, metal: 'gold' },
-  { id: 's12', name: 'Diamond Bangle', type: 'bangle', imageUrl: '/tryon/bangles/bangle-diamond.svg', price: 12000, metal: 'gold' },
-  { id: 's13', name: 'Beaded Bangle', type: 'bangle', imageUrl: '/tryon/bangles/bangle-beaded.svg', price: 3800, metal: 'gold' },
+  {
+    id: 's1', name: 'Chandelier Earrings', type: 'earring',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6708.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Chandbali_Earrings.jpg/300px-Chandbali_Earrings.jpg',
+    price: 4500, metal: 'gold',
+  },
+  {
+    id: 's2', name: 'Diamond Drops', type: 'earring',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6729.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/BeadSetting.jpg/300px-BeadSetting.jpg',
+    price: 8900, metal: 'gold', gemType: 'diamond',
+  },
+  {
+    id: 's3', name: 'Diamond Studs', type: 'earring',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6823.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/White_gold_earrings.jpg/300px-White_gold_earrings.jpg',
+    price: 2200, metal: 'gold', gemType: 'diamond',
+  },
+  {
+    id: 's4', name: 'Gold Hoops', type: 'earring',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6759.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Pair_of_gold_hoop_earrings_with_Erotes_riding_doves_MET_262372.jpg/300px-Pair_of_gold_hoop_earrings_with_Erotes_riding_doves_MET_262372.jpg',
+    price: 3400, metal: 'gold',
+  },
+  {
+    id: 's5', name: 'Solitaire Ring', type: 'ring',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6793.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Anita-bespoke-custom_made-salt_and_pepper_diamond-engagement_ring-rose-gold-Sydney-jeweller-Lizunova_Fine_Jewels-Chifley-Square.jpg/300px-Anita-bespoke-custom_made-salt_and_pepper_diamond-engagement_ring-rose-gold-Sydney-jeweller-Lizunova_Fine_Jewels-Chifley-Square.jpg',
+    price: 12000, metal: 'gold', gemType: 'diamond',
+  },
+  {
+    id: 's6', name: 'Gold Band', type: 'ring',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6712.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Polaris_-_gold_ring.jpg/300px-Polaris_-_gold_ring.jpg',
+    price: 6800, metal: 'gold',
+  },
+  {
+    id: 's7', name: 'Diamond Ring', type: 'ring',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6770.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/3_diamond_rings.JPG/300px-3_diamond_rings.JPG',
+    price: 18500, metal: 'gold', gemType: 'diamond',
+  },
+  {
+    id: 's8', name: 'Gold Pendant', type: 'necklace',
+    imageUrl:      'https://pngimg.com/uploads/necklace/necklace_PNG69.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Indian_traditional_necklace.jpg/300px-Indian_traditional_necklace.jpg',
+    price: 9200, metal: 'gold',
+  },
+  {
+    id: 's9', name: 'Gold Chain', type: 'necklace',
+    imageUrl:      'https://pngimg.com/uploads/necklace/necklace_PNG43.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Locket_and_Chain_MET_269017.jpg/300px-Locket_and_Chain_MET_269017.jpg',
+    price: 6800, metal: 'gold',
+  },
+  {
+    id: 's10', name: 'Statement Necklace', type: 'necklace',
+    imageUrl:      'https://pngimg.com/uploads/necklace/necklace_PNG79.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Necklace_LACMA_M.85.286.6.jpg/300px-Necklace_LACMA_M.85.286.6.jpg',
+    price: 14500, metal: 'gold',
+  },
+  {
+    id: 's11', name: 'Gold Bangle', type: 'bangle',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6775.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Roman_Solid_Gold_Medallion_Bracelet.jpg/300px-Roman_Solid_Gold_Medallion_Bracelet.jpg',
+    price: 5500, metal: 'gold',
+  },
+  {
+    id: 's12', name: 'Diamond Bangle', type: 'bangle',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6820.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/A_platinum_bangle_with_diamonds.jpg/300px-A_platinum_bangle_with_diamonds.jpg',
+    price: 12000, metal: 'gold', gemType: 'diamond',
+  },
+  {
+    id: 's13', name: 'Decorative Bangle', type: 'bangle',
+    imageUrl:      'https://pngimg.com/uploads/jewelry/jewelry_PNG6839.png',
+    thumbnailUrl:  'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/ACM-Bangles-Elephant_head_bangles-03558.jpg/300px-ACM-Bangles-Elephant_head_bangles-03558.jpg',
+    price: 3800, metal: 'gold',
+  },
 ];
 
 const CATEGORIES: JewelryType[] = ['earring', 'ring', 'necklace', 'bangle'];
@@ -59,14 +130,16 @@ export default function TryOnSelector({ activeItems, onSelect }: Props) {
         if (data?.length) {
           setAssets(
             data.map(r => ({
-              id: r.id,
-              name: r.name,
-              type: r.type as JewelryType,
-              imageUrl: r.image_url,
-              thumbnailUrl: r.thumbnail_url,
-              price: r.price,
-              productId: r.product_id,
-              metal: r.metal,
+              id:               r.id,
+              name:             r.name,
+              type:             r.type as JewelryType,
+              imageUrl:         r.image_url,
+              thumbnailUrl:     r.thumbnail_url,
+              price:            r.price,
+              productId:        r.product_id,
+              metal:            r.metal,
+              gemType:          r.gem_type  ?? undefined,
+              physicalHeightMM: r.physical_height_mm ?? undefined,
             }))
           );
         }

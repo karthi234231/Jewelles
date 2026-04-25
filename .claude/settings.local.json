@@ -51,7 +51,15 @@
       "WebFetch(domain:discourse.threejs.org)",
       "WebFetch(domain:openreview.net)",
       "Bash(node -e \"console.log\\(require\\('./node_modules/three/package.json'\\).version\\)\")",
-      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['version']\\)\")"
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['version']\\)\")",
+      "Bash(dir /s /b \"C:\\\\Users\\\\2395568\\\\OneDrive - Cognizant\\\\Documents\\\\GitHub\\\\Jewelles\\\\*.json\")",
+      "Bash(findstr /v \"node_modules\")",
+      "Bash(findstr /v \".next\")",
+      "WebFetch(domain:www.amazon.com)",
+      "WebFetch(domain:commons.wikimedia.org)",
+      "WebFetch(domain:upload.wikimedia.org)",
+      "WebFetch(domain:pngtree.com)",
+      "WebFetch(domain:collectionapi.metmuseum.org)"
     ]
   }
 }

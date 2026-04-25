@@ -71,6 +71,17 @@ const LIGHT_ANGLE_EMA_ALPHA = 0.35;
 /** Sparkle phase increment per frame (≈ 1.65 Hz pulse at 30 fps). */
 const SPARKLE_PHASE_DELTA = 0.055;
 
+// ── Performance throttle constants ────────────────────────────────────────────
+
+/** Hard cap: skip frames fired faster than 30 fps (120 Hz displays, etc.). */
+const FRAME_MS = 1000 / 30; // ~33.3 ms
+
+/** Run hair segmenter every N frames. Hair barely changes frame-to-frame. */
+const SEG_THROTTLE = 5;
+
+/** Run Three.js UnrealBloom every N frames. Specular highlights change slowly. */
+const BLOOM_THROTTLE = 3;
+
 // ─── Hair-mask compositor ─────────────────────────────────────────────────────
 
 /**
@@ -167,6 +178,10 @@ export function useTryOn(): UseTryOnReturn {
   const fpsTimerRef    = useRef(Date.now());
   const offscreenRef   = useRef<OffscreenCanvas | null>(null);
   const maskCanvasRef  = useRef<OffscreenCanvas | null>(null);
+  /** Cached 2D context — acquired once with willReadFrequently hint. */
+  const ctxRef         = useRef<CanvasRenderingContext2D | null>(null);
+  /** Last computed hair mask — reused across SEG_THROTTLE frames. */
+  const cachedHairMask = useRef<Float32Array | null>(null);
 
   // ── Phase F: Three.js WebGL PBR renderer ─────────────────────────────────
   // Lazily initialised on first frame (requires browser APIs — not SSR safe).
@@ -262,10 +277,17 @@ export function useTryOn(): UseTryOnReturn {
     };
   }, []);
 
-  // Dispose Three.js renderer on unmount.
+  // Initialise Three.js renderer once on mount (browser-only, avoids SSR issues).
+  // Dynamic import keeps the ~1 MB Three.js bundle out of the initial page load.
   useEffect(() => {
+    let cancelled = false;
+    import('@/lib/tryon/threeJewelryRenderer').then(({ ThreeJewelryRenderer }) => {
+      if (!cancelled) threeRef.current = new ThreeJewelryRenderer();
+    });
     return () => {
+      cancelled = true;
       threeRef.current?.dispose();
+      threeRef.current = null;
     };
   }, []);
 
@@ -331,18 +353,31 @@ export function useTryOn(): UseTryOnReturn {
       return;
     }
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
     const { videoWidth: w, videoHeight: h } = video;
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width  = w;
       canvas.height = h;
+      ctxRef.current = null; // canvas resize invalidates existing context
     }
+
+    // ── Fix 5: cache ctx with willReadFrequently (avoids GPU stall on getImageData) ──
+    if (!ctxRef.current) {
+      ctxRef.current = canvas.getContext('2d', { willReadFrequently: true });
+    }
+    const ctx = ctxRef.current;
+    if (!ctx) return;
 
     const now    = performance.now();
     const nowSec = now / 1000;
     const ts     = Math.floor(now);
+
+    // ── Fix 1: hard 30 fps cap — skip frame if fired too soon ────────────
+    // requestAnimationFrame fires at display refresh rate (up to 120 Hz).
+    // All ML models + WebGL are too heavy for more than 30 fps.
+    if (prevFrameTimeRef.current !== null && (now - prevFrameTimeRef.current) < FRAME_MS) {
+      rafIdRef.current = requestAnimationFrame(renderFrame);
+      return;
+    }
 
     // ── Phase F: frame delta time for pendulum physics ────────────────────
     const dt = prevFrameTimeRef.current !== null
@@ -350,13 +385,6 @@ export function useTryOn(): UseTryOnReturn {
       : 0.033;
     prevFrameTimeRef.current = now;
 
-    // ── Phase F: lazy-init Three.js renderer (browser only) ──────────────
-    if (!threeRef.current && typeof window !== 'undefined') {
-      import('@/lib/tryon/threeJewelryRenderer').then(({ ThreeJewelryRenderer }) => {
-        threeRef.current = new ThreeJewelryRenderer();
-        threeRef.current.resize(w, h);
-      });
-    }
     const three = threeRef.current;
 
     // ── Draw mirrored video frame ─────────────────────────────────────────
@@ -439,19 +467,24 @@ export function useTryOn(): UseTryOnReturn {
     }
 
     // ── Segmentation — hoisted; shared by earring + necklace ─────────────
-    // getAsFloat32Array() returns a copy, so we can safely close the masks
-    // after all jewelry types have consumed the data.
-    const needsSeg   = activeItemsRef.current.has('earring') || activeItemsRef.current.has('necklace');
-    let   hairMaskData: Float32Array | null = null;
+    // Fix 2: throttle to every SEG_THROTTLE frames — hair barely moves
+    // frame-to-frame. Cached mask is reused on off-frames.
+    const needsSeg = activeItemsRef.current.has('earring') || activeItemsRef.current.has('necklace');
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let   segResult: any = null;
+    let segResult: any = null;
 
-    if (needsSeg && segIsLoaded.current) {
+    if (needsSeg && segIsLoaded.current && frameCountRef.current % SEG_THROTTLE === 0) {
       segResult = segment(video, ts);
       if (segResult?.confidenceMasks?.[1]) {
-        hairMaskData = segResult.confidenceMasks[1].getAsFloat32Array();
+        cachedHairMask.current = segResult.confidenceMasks[1].getAsFloat32Array();
+      } else {
+        cachedHairMask.current = null;
       }
+    } else if (!needsSeg) {
+      cachedHairMask.current = null;
     }
+
+    const hairMaskData = cachedHairMask.current;
 
     // ── Ensure shared offscreen canvas exists and matches video dimensions ─
     if (
@@ -687,8 +720,9 @@ export function useTryOn(): UseTryOnReturn {
       if (!activeTypes.has('necklace')) three.removeJewelry('necklace');
       // Ring and bangle slots auto-removed inside their branches when invisible.
 
-      // Composite Three.js WebGL PBR layer onto the main canvas.
-      three.render(ctx);
+      // Fix 4: throttle Three.js bloom — run full EffectComposer every
+      // BLOOM_THROTTLE frames, renderer-only on off-frames (no bloom passes).
+      three.render(ctx, frameCountRef.current % BLOOM_THROTTLE === 0);
     }
 
     // ── Close segmentation masks to free GPU memory ───────────────────────
