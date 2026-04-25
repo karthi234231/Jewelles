@@ -13,6 +13,13 @@ import { useHandLandmarks } from './useHandLandmarks';
 import { usePoseLandmarks } from './usePoseLandmarks';
 import { useCamera } from './useCamera';
 import { useSegmenter } from './useSegmenter';
+import { useOneEuroFilter } from './useOneEuroFilter';
+import { assessQuality } from '@/lib/tryon/snapshotQuality';
+import type { QualityResult } from '@/lib/tryon/snapshotQuality';
+
+// Re-export for consumers
+export type { QualityResult };
+export type SnapState = 'idle' | 'countdown' | 'done';
 
 type Engines = typeof import('@/lib/tryon/earringEngine') &
   typeof import('@/lib/tryon/ringEngine') &
@@ -30,6 +37,18 @@ export interface UseTryOnReturn extends TryOnState {
   clearItems: () => void;
   downloadSnapshot: () => void;
   shareSnapshot: () => Promise<void>;
+  // ── Phase D: snapshot quality gate ───────────────────────────────────────
+  /** Most recent quality assessment — null before first assessment. */
+  quality: QualityResult | null;
+  /** Countdown UI state: idle = normal, countdown = 3-2-1, done = flash. */
+  snapState: SnapState;
+  /** Remaining seconds (3/2/1) during countdown phase, 0 otherwise. */
+  countdown: number;
+  /**
+   * Start a 3-2-1 countdown.  At zero the current frame is watermarked and
+   * downloaded automatically.  Resets to 'idle' after a short flash.
+   */
+  startCountdown: () => void;
 }
 
 // ─── Hair mask helper (module-level) ──────────────────────────────────────────
@@ -49,7 +68,7 @@ function applyHairMask(
   for (let row = 0; row < MASK_H; row++) {
     for (let col = 0; col < MASK_W; col++) {
       const srcIdx = row * MASK_W + col;
-      const mirroredCol = MASK_W - 1 - col; // mirror X to match flipped canvas
+      const mirroredCol = MASK_W - 1 - col;
       const dstIdx = (row * MASK_W + mirroredCol) * 4;
       pixels[dstIdx + 3] = Math.min(255, maskData[srcIdx] * 255 * 2.5);
     }
@@ -96,10 +115,30 @@ export function useTryOn(): UseTryOnReturn {
   const offscreenRef = useRef<OffscreenCanvas | null>(null);
   const maskCanvasRef = useRef<OffscreenCanvas | null>(null);
 
-  // EMA smoothing for earring anchors (reduces landmark jitter)
-  const EMA_ALPHA = 0.35;
-  const emaLeft  = useRef({ x: 0, y: 0, init: false });
-  const emaRight = useRef({ x: 0, y: 0, init: false });
+  // ── Phase A advanced: One-Euro filters for earring anchor smoothing ─────────
+  const earLX = useOneEuroFilter(1.0, 0.007);
+  const earLY = useOneEuroFilter(1.0, 0.007);
+  const earRX = useOneEuroFilter(1.0, 0.007);
+  const earRY = useOneEuroFilter(1.0, 0.007);
+
+  // ── Phase B advanced: One-Euro filters for necklace shoulder smoothing ──────
+  const neckLX = useOneEuroFilter(0.8, 0.005);
+  const neckLY = useOneEuroFilter(0.8, 0.005);
+  const neckRX = useOneEuroFilter(0.8, 0.005);
+  const neckRY = useOneEuroFilter(0.8, 0.005);
+
+  // Bundle filter handles in a ref — avoids including them in useCallback deps
+  const filtersRef = useRef({ earLX, earLY, earRX, earRY, neckLX, neckLY, neckRX, neckRY });
+  filtersRef.current = { earLX, earLY, earRX, earRY, neckLX, neckLY, neckRX, neckRY };
+
+  // ── Phase D: snapshot quality gate ──────────────────────────────────────────
+  const snapStateRef = useRef<SnapState>('idle');
+  const countdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [quality, setQuality] = useState<QualityResult | null>(null);
+  const [snapUi, setSnapUi] = useState<{ state: SnapState; count: number }>({
+    state: 'idle',
+    count: 0,
+  });
 
   // Multi-item: ref holds assets + loaded images; state holds just assets for UI
   const activeItemsRef = useRef<Map<JewelryType, { asset: TryOnAsset; img: ImageBitmap }>>(new Map());
@@ -127,8 +166,14 @@ export function useTryOn(): UseTryOnReturn {
     loadEngines();
   }, []);
 
+  // Cleanup countdown timer on unmount
+  useEffect(() => {
+    return () => {
+      if (countdownTimerRef.current !== null) clearTimeout(countdownTimerRef.current);
+    };
+  }, []);
+
   const setItem = useCallback(async (asset: TryOnAsset) => {
-    // Toggle off if same item is already active for that type
     const existing = activeItemsRef.current.get(asset.type);
     if (existing && existing.asset.id === asset.id) {
       activeItemsRef.current.delete(asset.type);
@@ -149,9 +194,7 @@ export function useTryOn(): UseTryOnReturn {
         img.src = asset.imageUrl;
       });
       const bitmap = await createImageBitmap(img);
-
       activeItemsRef.current.set(asset.type, { asset, img: bitmap });
-
       setState(s => {
         const next = new Map(s.activeItems);
         next.set(asset.type, asset);
@@ -197,6 +240,7 @@ export function useTryOn(): UseTryOnReturn {
     }
 
     const now = performance.now();
+    const nowSec = now / 1000;
 
     // Draw mirrored video frame
     ctx.save();
@@ -204,14 +248,37 @@ export function useTryOn(): UseTryOnReturn {
     ctx.drawImage(video, -w, 0, w, h);
     ctx.restore();
 
+    frameCountRef.current++;
+
+    // ── Quality frame: face detection for quality + FPS update ────────────────
+    // Runs every 30 frames (~1 s at 30 fps).  Face detected here even for
+    // ring-only sessions so the quality indicator always has centering data.
+    const isQualityFrame = frameCountRef.current % 30 === 0;
+    let qualityFace: FaceLandmarkerResult | null = null;
+
+    if (isQualityFrame) {
+      if (faceLoaded.current) {
+        qualityFace = detectFace(video, Math.floor(now));
+      }
+      // FPS counter
+      const elapsed = (Date.now() - fpsTimerRef.current) / 1000;
+      const fps = Math.round(30 / elapsed);
+      fpsTimerRef.current = Date.now();
+      setState(s => (s.fps !== fps ? { ...s, fps } : s));
+    }
+
     if (activeItemsRef.current.size > 0) {
       const ts = Math.floor(now);
 
-      // Detect face once if any face-based types are active
+      // Detect face every frame for face-based jewelry types
       const needsFace = activeItemsRef.current.has('earring') || activeItemsRef.current.has('necklace');
-      let faceResult: FaceLandmarkerResult | null = null;
-      if (needsFace && faceLoaded.current) {
+      let faceResult: FaceLandmarkerResult | null = isQualityFrame ? qualityFace : null;
+      if (needsFace && faceLoaded.current && !isQualityFrame) {
+        // Not a quality frame — detect normally
         faceResult = detectFace(video, ts);
+      } else if (needsFace && isQualityFrame) {
+        // Already detected above — reuse qualityFace
+        faceResult = qualityFace;
       }
 
       // Detect pose for necklace shoulder landmarks
@@ -220,7 +287,7 @@ export function useTryOn(): UseTryOnReturn {
         poseResult = detectPose(video, ts);
       }
 
-      // Detect hand once if any hand-based types are active
+      // Detect hand for ring / bangle
       const needsHand = activeItemsRef.current.has('ring') || activeItemsRef.current.has('bangle');
       let handResult: HandLandmarkerResult | null = null;
       if (needsHand && handLoaded.current) {
@@ -231,32 +298,22 @@ export function useTryOn(): UseTryOnReturn {
         if (type === 'earring') {
           const lm = faceResult?.faceLandmarks?.[0];
           if (lm) {
-            // Extract 4×4 transform matrix for yaw-based alpha
             const rawMatrix = faceResult?.facialTransformationMatrixes?.[0]?.data;
             const matrix = rawMatrix ? new Float32Array(rawMatrix) : null;
             const transform = engines.computeEarringTransform(lm, w, h, matrix);
 
-            // EMA smoothing — eliminates landmark jitter
+            // Phase A: One-Euro filter smoothing
+            const f = filtersRef.current;
             if (transform.left.visible) {
-              if (!emaLeft.current.init) { emaLeft.current = { x: transform.left.x, y: transform.left.y, init: true }; }
-              else {
-                emaLeft.current.x = EMA_ALPHA * transform.left.x + (1 - EMA_ALPHA) * emaLeft.current.x;
-                emaLeft.current.y = EMA_ALPHA * transform.left.y + (1 - EMA_ALPHA) * emaLeft.current.y;
-              }
-              transform.left.x = emaLeft.current.x;
-              transform.left.y = emaLeft.current.y;
+              transform.left.x = f.earLX.filter(transform.left.x, nowSec);
+              transform.left.y = f.earLY.filter(transform.left.y, nowSec);
             }
             if (transform.right.visible) {
-              if (!emaRight.current.init) { emaRight.current = { x: transform.right.x, y: transform.right.y, init: true }; }
-              else {
-                emaRight.current.x = EMA_ALPHA * transform.right.x + (1 - EMA_ALPHA) * emaRight.current.x;
-                emaRight.current.y = EMA_ALPHA * transform.right.y + (1 - EMA_ALPHA) * emaRight.current.y;
-              }
-              transform.right.x = emaRight.current.x;
-              transform.right.y = emaRight.current.y;
+              transform.right.x = f.earRX.filter(transform.right.x, nowSec);
+              transform.right.y = f.earRY.filter(transform.right.y, nowSec);
             }
 
-            // Draw earrings on an offscreen canvas so we can apply hair mask
+            // Draw on offscreen canvas then apply hair occlusion mask
             if (!offscreenRef.current || offscreenRef.current.width !== w || offscreenRef.current.height !== h) {
               offscreenRef.current = new OffscreenCanvas(w, h);
             }
@@ -264,58 +321,66 @@ export function useTryOn(): UseTryOnReturn {
             offCtx.clearRect(0, 0, w, h);
             engines.drawEarring(offCtx as unknown as CanvasRenderingContext2D, img, transform);
 
-            // Apply hair occlusion mask if segmenter is ready
             if (segIsLoaded.current) {
               const segResult = segment(video, ts);
               if (segResult?.confidenceMasks?.[1]) {
-                const hairMask = segResult.confidenceMasks[1];
-                const maskData = hairMask.getAsFloat32Array();
+                const maskData = segResult.confidenceMasks[1].getAsFloat32Array();
                 applyHairMask(offCtx, maskData, maskCanvasRef, w, h);
                 for (const mask of segResult.confidenceMasks) {
                   try { mask.close(); } catch {}
                 }
               }
             }
-
-            // Composite earring layer onto main canvas
             ctx.drawImage(offscreenRef.current, 0, 0);
           }
         } else if (type === 'necklace') {
           const lm = faceResult?.faceLandmarks?.[0];
           if (lm) {
-            const poseLm = poseResult?.landmarks?.[0] ?? null;
+            const rawPoseLm = poseResult?.landmarks?.[0] ?? null;
+
+            // Phase B: smooth shoulder landmarks in normalised space
+            let poseLm = rawPoseLm;
+            if (rawPoseLm && rawPoseLm.length >= 13) {
+              const f = filtersRef.current;
+              poseLm = rawPoseLm.map((landmark, i) => {
+                if (i === 11) return { ...landmark, x: f.neckLX.filter(landmark.x, nowSec), y: f.neckLY.filter(landmark.y, nowSec) };
+                if (i === 12) return { ...landmark, x: f.neckRX.filter(landmark.x, nowSec), y: f.neckRY.filter(landmark.y, nowSec) };
+                return landmark;
+              });
+            }
+
             const transform = engines.computeNecklaceTransform(lm, w, h, poseLm);
             engines.drawNecklace(ctx, img, transform);
           }
         } else if (type === 'ring') {
+          // Phase C: pass world landmarks for metric sizing + foreshortening
           if (handResult?.landmarks?.length) {
-            for (const hand of handResult.landmarks) {
-              const transform = engines.computeRingTransform(hand, w, h);
-              if (transform.visible) {
-                engines.drawRing(ctx, img, transform);
-              }
+            for (let hi = 0; hi < handResult.landmarks.length; hi++) {
+              const hand      = handResult.landmarks[hi];
+              const worldHand = handResult.worldLandmarks?.[hi] ?? null;
+              const transform = engines.computeRingTransform(hand, w, h, worldHand);
+              if (transform.visible) engines.drawRing(ctx, img, transform);
             }
           }
         } else if (type === 'bangle') {
           if (handResult?.landmarks?.length) {
             for (const hand of handResult.landmarks) {
               const transform = engines.computeBangleTransform(hand, w, h);
-              if (transform.visible) {
-                engines.drawBangle(ctx, img, transform);
-              }
+              if (transform.visible) engines.drawBangle(ctx, img, transform);
             }
           }
         }
       }
     }
 
-    // FPS counter (update every 30 frames)
-    frameCountRef.current++;
-    if (frameCountRef.current % 30 === 0) {
-      const elapsed = (Date.now() - fpsTimerRef.current) / 1000;
-      const fps = Math.round(30 / elapsed);
-      fpsTimerRef.current = Date.now();
-      setState(s => (s.fps !== fps ? { ...s, fps } : s));
+    // ── Phase D: quality assessment (every 30 frames, during idle/countdown) ──
+    // getImageData triggers a GPU→CPU readback; throttled to prevent jank.
+    if (isQualityFrame && snapStateRef.current !== 'done') {
+      const lm0 = qualityFace?.faceLandmarks?.[0] ?? null;
+      const rawMtx = qualityFace?.facialTransformationMatrixes?.[0]?.data;
+      const mtx = rawMtx ? new Float32Array(rawMtx) : null;
+      const q = assessQuality(canvas, lm0, mtx);
+      setQuality(q);
     }
 
     rafIdRef.current = requestAnimationFrame(renderFrame);
@@ -334,10 +399,15 @@ export function useTryOn(): UseTryOnReturn {
   const stopCamera = useCallback(() => {
     stop();
     if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+    if (countdownTimerRef.current !== null) {
+      clearTimeout(countdownTimerRef.current);
+      countdownTimerRef.current = null;
+    }
+    snapStateRef.current = 'idle';
+    setSnapUi({ state: 'idle', count: 0 });
     setState(s => ({ ...s, isActive: false, fps: 0 }));
   }, [stop]);
 
-  // Start/stop render loop when camera becomes ready
   useEffect(() => {
     if (isReady && state.isActive) {
       rafIdRef.current = requestAnimationFrame(renderFrame);
@@ -347,7 +417,9 @@ export function useTryOn(): UseTryOnReturn {
     };
   }, [isReady, state.isActive, renderFrame]);
 
-  const downloadSnapshot = useCallback(() => {
+  // ── Snapshot helpers ───────────────────────────────────────────────────────
+
+  const captureToFile = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const copy = createWatermarkedCanvas(canvas);
@@ -356,6 +428,10 @@ export function useTryOn(): UseTryOnReturn {
     link.href = copy.toDataURL('image/png');
     link.click();
   }, []);
+
+  const downloadSnapshot = useCallback(() => {
+    captureToFile();
+  }, [captureToFile]);
 
   const shareSnapshot = useCallback(async () => {
     const canvas = canvasRef.current;
@@ -377,11 +453,44 @@ export function useTryOn(): UseTryOnReturn {
     }, 'image/png');
   }, []);
 
+  // ── Phase D: 3-2-1 countdown + auto-capture ───────────────────────────────
+
+  const startCountdown = useCallback(() => {
+    if (!state.isActive) return;
+    if (snapStateRef.current !== 'idle') return;
+
+    snapStateRef.current = 'countdown';
+    setSnapUi({ state: 'countdown', count: 3 });
+
+    let remaining = 3;
+
+    const tick = () => {
+      remaining -= 1;
+
+      if (remaining <= 0) {
+        // ── Capture ──────────────────────────────────────────────────────────
+        snapStateRef.current = 'done';
+        setSnapUi({ state: 'done', count: 0 });
+        captureToFile();
+
+        // Auto-reset after flash animation completes (2.5 s)
+        countdownTimerRef.current = setTimeout(() => {
+          snapStateRef.current = 'idle';
+          setSnapUi({ state: 'idle', count: 0 });
+        }, 2500);
+      } else {
+        setSnapUi({ state: 'countdown', count: remaining });
+        countdownTimerRef.current = setTimeout(tick, 1000);
+      }
+    };
+
+    countdownTimerRef.current = setTimeout(tick, 1000);
+  }, [state.isActive, captureToFile]);
+
   useEffect(() => {
     if (camError) setState(s => ({ ...s, error: camError }));
   }, [camError]);
 
-  // suppress unused warning for dimensions (kept for potential future use)
   void dimensions;
 
   return {
@@ -395,5 +504,9 @@ export function useTryOn(): UseTryOnReturn {
     clearItems,
     downloadSnapshot,
     shareSnapshot,
+    quality,
+    snapState: snapUi.state,
+    countdown: snapUi.count,
+    startCountdown,
   };
 }

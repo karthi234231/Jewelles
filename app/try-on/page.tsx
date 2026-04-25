@@ -23,8 +23,11 @@ export default function TryOnPage() {
     startCamera,
     stopCamera,
     setItem,
-    downloadSnapshot,
     shareSnapshot,
+    quality,
+    snapState,
+    countdown,
+    startCountdown,
   } = useTryOn();
 
   const { addToCart } = useCart();
@@ -34,7 +37,7 @@ export default function TryOnPage() {
       setItem(asset);
       if (!isActive) startCamera();
     },
-    [isActive, setItem, startCamera]
+    [isActive, setItem, startCamera],
   );
 
   const handleAddToCart = useCallback(() => {
@@ -63,7 +66,7 @@ export default function TryOnPage() {
 
       {/* Main content */}
       <main className={styles.tryonContent}>
-        {/* Camera feed */}
+        {/* Camera feed with quality indicator + countdown */}
         <TryOnCamera
           videoRef={videoRef}
           canvasRef={canvasRef}
@@ -72,6 +75,9 @@ export default function TryOnPage() {
           error={error}
           fps={fps}
           onStart={startCamera}
+          quality={quality}
+          snapState={snapState}
+          countdown={countdown}
         />
 
         {/* Jewelry selector */}
@@ -85,15 +91,16 @@ export default function TryOnPage() {
       <TryOnControls
         isActive={isActive}
         onStop={stopCamera}
-        onDownload={downloadSnapshot}
+        onCapture={startCountdown}
         onShare={shareSnapshot}
         onAddToCart={handleAddToCart}
         activeItems={activeItems}
+        snapState={snapState}
       />
 
       {/* Tip */}
       <p className={styles.tryonTip}>
-        For best results: good lighting, face camera straight-on, keep hand steady for rings and bangles
+        For best results: good lighting · face camera straight-on · keep hand steady for rings and bangles
       </p>
     </div>
   );

@@ -54,11 +54,21 @@ export interface RingTransform {
   x: number;
   /** Canvas pixel Y of the ring centre */
   y: number;
-  /** Pixel width the ring image should be rendered at */
+  /** Pixel width the ring image should be rendered at (pre-foreshortening) */
   width: number;
   /** Rotation of the finger segment in radians */
   rotation: number;
   visible: boolean;
+  /**
+   * Foreshortening factor ∈ [0, 1]:
+   *   1.0 = finger lies in image plane (ring appears as expected oval)
+   *   0.0 = finger points directly at camera (ring would appear circular)
+   * Computed from the 3D world-space MCP→PIP vector via cos(θ).
+   * Falls back to 1.0 when world landmarks are unavailable.
+   */
+  foreshortening: number;
+  /** True = palm faces camera; false = back-of-hand faces camera. */
+  palmFacing: boolean;
 }
 
 export interface NecklaceTransform {

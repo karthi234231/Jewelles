@@ -388,3 +388,161 @@
   justify-content: center;
   z-index: 1;
 }
+
+/* ── PHASE D: QUALITY INDICATOR ──────────────── */
+.qualityBar {
+  position: absolute;
+  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  border-radius: 10px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.4s;
+}
+
+.qualityDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.4s;
+}
+
+.qualityLabel {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qualityHint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.qualityTrack {
+  width: 52px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.qualityFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease, background 0.4s;
+}
+
+/* ── PHASE D: COUNTDOWN OVERLAY ──────────────── */
+.countdownOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 20px;
+}
+
+.countdownRing {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.countdownSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Rotate so arc starts at the top (12 o'clock) */
+  transform: rotate(-90deg);
+}
+
+.countdownTrack {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 5;
+}
+
+.countdownProgress {
+  fill: none;
+  stroke: #C5A059;
+  stroke-width: 5;
+  stroke-linecap: round;
+  /* 2π × 45 ≈ 283 — full circumference */
+  stroke-dasharray: 283;
+  stroke-dashoffset: 0;
+  /* Animate over slightly under 1 s so the UI never lags behind the tick */
+  transition: stroke-dashoffset 0.9s linear;
+}
+
+.countdownNumber {
+  position: relative;
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+  /* Pop-in animation each tick */
+  animation: cdPop 0.25s ease-out;
+}
+
+@keyframes cdPop {
+  from { transform: scale(1.3); opacity: 0.4; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.countdownHint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* ── PHASE D: CAPTURE FLASH ──────────────────── */
+.captureFlash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 20;
+  animation: flashFade 0.6s ease-out forwards;
+}
+
+@keyframes flashFade {
+  0%   { opacity: 0.92; }
+  30%  { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+/* ── BUSY STATE FOR CAPTURE BUTTON ───────────── */
+.controlBtnBusy {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

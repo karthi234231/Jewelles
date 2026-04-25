@@ -1,40 +1,49 @@
 'use client';
 // components/tryon/TryOnControls.tsx
-// Bottom action bar — stop, download, share, add-to-cart buttons.
+// Bottom action bar — stop, capture (countdown), share, add-to-cart buttons.
+// Phase D: "Save" replaced with "Capture" button that triggers 3-2-1 countdown.
 
 import styles from '@/styles/tryon/tryon.module.css';
 import type { TryOnAsset, JewelryType } from '@/lib/tryon/types';
+import type { SnapState } from '@/lib/hooks/useTryOn';
 
 interface Props {
   isActive: boolean;
   onStop: () => void;
-  onDownload: () => void;
+  onCapture: () => void;  // triggers 3-2-1 countdown → auto-download
   onShare: () => void;
   onAddToCart: () => void;
   activeItems: Map<JewelryType, TryOnAsset>;
+  snapState: SnapState;
 }
 
-export default function TryOnControls({ isActive, onStop, onDownload, onShare, onAddToCart, activeItems }: Props) {
+export default function TryOnControls({
+  isActive,
+  onStop,
+  onCapture,
+  onShare,
+  onAddToCart,
+  activeItems,
+  snapState,
+}: Props) {
   if (!isActive) return null;
 
   const itemsArray = Array.from(activeItems.values());
   const count = itemsArray.length;
   const hasProductId = itemsArray.some(a => a.productId);
   const firstWithProduct = itemsArray.find(a => a.productId);
+  const isBusy = snapState !== 'idle';
 
   let wearingLabel: string | null = null;
-  if (count === 1) {
-    wearingLabel = `Wearing: ${itemsArray[0].name}`;
-  } else if (count > 1) {
-    wearingLabel = `Wearing: ${count} items`;
-  }
+  if (count === 1) wearingLabel = `Wearing: ${itemsArray[0].name}`;
+  else if (count > 1) wearingLabel = `Wearing: ${count} items`;
 
   return (
     <div className={styles.controls}>
-      {wearingLabel && (
-        <span className={styles.controlsLabel}>{wearingLabel}</span>
-      )}
+      {wearingLabel && <span className={styles.controlsLabel}>{wearingLabel}</span>}
+
       <div className={styles.controlsBtns}>
+        {/* Shop this product */}
         {firstWithProduct && (
           <a
             href={`/product/${firstWithProduct.productId}`}
@@ -50,6 +59,7 @@ export default function TryOnControls({ isActive, onStop, onDownload, onShare, o
           </a>
         )}
 
+        {/* Add to cart */}
         {hasProductId && (
           <button
             className={`${styles.controlBtn} ${styles.controlBtnCart}`}
@@ -65,20 +75,24 @@ export default function TryOnControls({ isActive, onStop, onDownload, onShare, o
           </button>
         )}
 
+        {/* Capture (countdown → download) */}
         <button
-          className={styles.controlBtn}
-          onClick={onDownload}
-          aria-label="Download snapshot"
-          title="Save photo"
+          className={`${styles.controlBtn} ${isBusy ? styles.controlBtnBusy : ''}`}
+          onClick={onCapture}
+          disabled={isBusy}
+          aria-label={isBusy ? 'Capturing…' : 'Capture photo (3-2-1 countdown)'}
+          title="3-2-1 capture"
         >
+          {/* Camera shutter icon */}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M20.39 6.6A9 9 0 1 0 21 12M3.61 17.4"/>
+            <path d="M9 3H5a2 2 0 0 0-2 2v4m0 6v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4m0-6V5a2 2 0 0 0-2-2h-4"/>
           </svg>
-          Save
+          {snapState === 'countdown' ? 'Capturing…' : 'Capture'}
         </button>
 
+        {/* Share */}
         <button
           className={styles.controlBtn}
           onClick={onShare}
@@ -86,15 +100,16 @@ export default function TryOnControls({ isActive, onStop, onDownload, onShare, o
           title="Share photo"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="18" cy="5" r="3" />
-            <circle cx="6" cy="12" r="3" />
-            <circle cx="18" cy="19" r="3" />
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
           </svg>
           Share
         </button>
 
+        {/* Stop */}
         <button
           className={`${styles.controlBtn} ${styles.controlBtnStop}`}
           onClick={onStop}
@@ -102,7 +117,7 @@ export default function TryOnControls({ isActive, onStop, onDownload, onShare, o
           title="Stop try-on"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
           </svg>
           Stop
         </button>
