@@ -47,7 +47,7 @@ function toPixel(
   w: number,
   h: number,
 ): { x: number; y: number } {
-  return { x: lm.x * w, y: lm.y * h };
+  return { x: (1 - lm.x) * w, y: lm.y * h }; // mirror X — canvas is drawn flipped
 }
 
 /** Linear interpolation between two points. */

@@ -110,14 +110,17 @@ export function computeEarringTransform(
 
   const baseScale = canvasHeight * BASE_SCALE_FACTOR * depthScale;
 
-  // ── Pixel coordinates ─────────────────────────────────────────────────────
+  // ── Pixel coordinates (mirror X — canvas is drawn flipped) ──────────────
   const toPixel = (nx: number, ny: number) => ({
-    px: nx * canvasWidth,
+    px: (1 - nx) * canvasWidth,
     py: ny * canvasHeight,
   });
 
   const { px: lx, py: ly } = toPixel(leftLobe.x, leftLobe.y);
   const { px: rx, py: ry } = toPixel(rightLobe.x, rightLobe.y);
+
+  // Negate headTilt X component for mirrored canvas
+  const mirroredTilt = Math.atan2(rightEye.y - leftEye.y, leftEye.x - rightEye.x);
 
   // ── Per-side visibility: hide if lobe is near the face-edge (turned head) ─
   const leftVisible  = leftLobe.x  > leftEdgeX  + 0.01;
@@ -128,14 +131,14 @@ export function computeEarringTransform(
       x: lx,
       y: ly,
       scale: baseScale,
-      rotation: headTilt,
+      rotation: mirroredTilt,
       visible: leftVisible,
     },
     right: {
       x: rx,
       y: ry,
       scale: baseScale,
-      rotation: headTilt,
+      rotation: mirroredTilt,
       visible: rightVisible,
     },
   };

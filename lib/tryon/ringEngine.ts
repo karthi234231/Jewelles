@@ -82,17 +82,20 @@ export function computeRingTransform(
   const pinkyMcp = handLandmarks[17]; // PINKY_MCP
   const wrist    = handLandmarks[0];  // WRIST (depth reference)
 
-  // ── Ring centre: lerp between MCP and PIP ────────────────────────────────
+  // ── Ring centre: lerp between MCP and PIP (mirror X) ────────────────────
   const t  = PLACEMENT_BIAS;
-  const cx = (mcp.x + t * (pip.x - mcp.x)) * canvasWidth;
+  const cx = (1 - (mcp.x + t * (pip.x - mcp.x))) * canvasWidth;
   const cy = (mcp.y + t * (pip.y - mcp.y)) * canvasHeight;
 
   // ── Ring width from MCP–pinkyMCP span ────────────────────────────────────
   const fingerSpanPx = dist(mcp, pinkyMcp, canvasWidth, canvasHeight);
   const ringWidthPx  = fingerSpanPx * WIDTH_MULTIPLIER;
 
-  // ── Finger segment rotation ───────────────────────────────────────────────
-  const rotation = angle2D(mcp, pip);
+  // ── Finger rotation — negate dx to account for mirrored canvas ───────────
+  const rotation = Math.atan2(
+    (pip.y - mcp.y) * canvasHeight,
+    (mcp.x - pip.x) * canvasWidth, // reversed X for mirror
+  );
 
   // ── Depth-based scale using ring-finger MCP z ─────────────────────────────
   // z is relative to wrist; we use mcp.z directly as a proxy.
