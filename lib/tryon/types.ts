@@ -12,6 +12,19 @@ export interface TryOnAsset {
   price?: number;
   productId?: string;
   metal?: 'gold' | 'silver' | 'rose-gold';
+  /**
+   * Gem type — enables animated sparkle overlay in the renderer.
+   * Set on assets that contain a visible gemstone (diamond, ruby, etc.).
+   */
+  gemType?: 'diamond' | 'ruby' | 'emerald' | 'sapphire' | 'pearl';
+  /**
+   * Real-world height of the jewelry piece in millimetres.
+   * When provided, the earring engine uses iris-depth estimation to derive a
+   * physically correct pixel scale (prevents size drift as user moves closer/
+   * farther from the camera).  Leave undefined to use the default proportional
+   * scaling (inter-ear distance).
+   */
+  physicalHeightMM?: number;
 }
 
 // ─── Landmark Primitives ───────────────────────────────────────────────────────

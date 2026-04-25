@@ -546,6 +546,7 @@ export default function VisualSearch({ isOpen, onClose }: VisualSearchProps) {
             </button>
           </div>
         )}
+
       </div>
     </div>
   );

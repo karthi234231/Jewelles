@@ -34,7 +34,24 @@
       "WebFetch(domain:developers.googleblog.com)",
       "WebFetch(domain:developers.snap.com)",
       "WebFetch(domain:medium.com)",
-      "WebFetch(domain:wiki.sipeed.com)"
+      "WebFetch(domain:wiki.sipeed.com)",
+      "WebFetch(domain:lighttracer.org)",
+      "WebFetch(domain:blog.playcanvas.com)",
+      "WebFetch(domain:www.gizmochina.com)",
+      "WebFetch(domain:ar.snap.com)",
+      "WebFetch(domain:techcrunch.com)",
+      "WebFetch(domain:redstapler.co)",
+      "WebFetch(domain:learnopengl.com)",
+      "WebFetch(domain:google.github.io)",
+      "WebFetch(domain:www.advances.realtimerendering.com)",
+      "WebFetch(domain:research.google)",
+      "WebFetch(domain:www.technologyreview.com)",
+      "WebFetch(domain:postindustria.com)",
+      "WebFetch(domain:www.360render.com)",
+      "WebFetch(domain:discourse.threejs.org)",
+      "WebFetch(domain:openreview.net)",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/three/package.json'\\).version\\)\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['version']\\)\")"
     ]
   }
 }
