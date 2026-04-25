@@ -346,3 +346,17 @@
   padding: 8px 16px 16px;
   letter-spacing: 0.05em;
 }
+
+/* ── SHOP THIS BUTTON ────────────────────────── */
+.controlBtnShop {
+  background: linear-gradient(135deg, #C5A059, #a07830);
+  border-color: transparent;
+  color: #1c080a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.controlBtnShop:hover {
+  opacity: 0.9;
+  color: #1c080a;
+  border-color: transparent;
+}

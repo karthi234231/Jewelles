@@ -29,7 +29,7 @@ const MIN_FACE_WIDTH_NORM = 0.12;
  * Base scale: earring image will be rendered at this fraction of the canvas
  * height when the face is at the "reference" depth (z ≈ 0).
  */
-const BASE_SCALE_FACTOR = 0.10;
+const BASE_SCALE_FACTOR = 0.18;
 
 /**
  * Depth sensitivity: how much the z value of the lobe cluster adjusts scale.

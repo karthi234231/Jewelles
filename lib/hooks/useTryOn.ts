@@ -4,10 +4,12 @@
 // and renderer together into a single requestVideoFrameCallback loop.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { MutableRefObject } from 'react';
 import type { TryOnAsset, TryOnState, JewelryType } from '@/lib/tryon/types';
 import { useFaceMesh } from './useFaceMesh';
 import { useHandLandmarks } from './useHandLandmarks';
 import { useCamera } from './useCamera';
+import { useSegmenter } from './useSegmenter';
 
 type Engines = typeof import('@/lib/tryon/earringEngine') &
   typeof import('@/lib/tryon/ringEngine') &
@@ -25,10 +27,60 @@ export interface UseTryOnReturn extends TryOnState {
   shareSnapshot: () => Promise<void>;
 }
 
+// ─── Hair mask helper (module-level) ──────────────────────────────────────────
+
+function applyHairMask(
+  ctx: OffscreenCanvasRenderingContext2D,
+  maskData: Float32Array,
+  maskCanvasRef: MutableRefObject<OffscreenCanvas | null>,
+  canvasW: number,
+  canvasH: number,
+) {
+  const MASK_W = 256, MASK_H = 256;
+  if (!maskCanvasRef.current) maskCanvasRef.current = new OffscreenCanvas(MASK_W, MASK_H);
+  const maskCtx = maskCanvasRef.current.getContext('2d')!;
+  const imgData = maskCtx.createImageData(MASK_W, MASK_H);
+  const pixels = imgData.data;
+  for (let row = 0; row < MASK_H; row++) {
+    for (let col = 0; col < MASK_W; col++) {
+      const srcIdx = row * MASK_W + col;
+      const mirroredCol = MASK_W - 1 - col; // mirror X to match flipped canvas
+      const dstIdx = (row * MASK_W + mirroredCol) * 4;
+      pixels[dstIdx + 3] = Math.min(255, maskData[srcIdx] * 255 * 2.5);
+    }
+  }
+  maskCtx.putImageData(imgData, 0, 0);
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.drawImage(maskCanvasRef.current, 0, 0, canvasW, canvasH);
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+// ─── Watermark helper ─────────────────────────────────────────────────────────
+
+function createWatermarkedCanvas(source: HTMLCanvasElement): HTMLCanvasElement {
+  const copy = document.createElement('canvas');
+  copy.width = source.width;
+  copy.height = source.height;
+  const copyCtx = copy.getContext('2d')!;
+  copyCtx.drawImage(source, 0, 0);
+  const size = Math.max(14, Math.round(source.width * 0.028));
+  copyCtx.font = `600 ${size}px serif`;
+  copyCtx.textAlign = 'right';
+  copyCtx.textBaseline = 'bottom';
+  copyCtx.shadowColor = 'rgba(0,0,0,0.6)';
+  copyCtx.shadowBlur = 6;
+  copyCtx.fillStyle = 'rgba(197, 160, 89, 0.92)';
+  copyCtx.fillText('✦ JoJewells', source.width - 16, source.height - 16);
+  return copy;
+}
+
+// ─── Hook ─────────────────────────────────────────────────────────────────────
+
 export function useTryOn(): UseTryOnReturn {
   const { videoRef, isReady, error: camError, start, stop, dimensions } = useCamera();
   const { detect: detectFace, isLoaded: faceLoaded } = useFaceMesh();
   const { detect: detectHand, isLoaded: handLoaded } = useHandLandmarks();
+  const { segment, isLoaded: segIsLoaded } = useSegmenter();
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafIdRef = useRef<number | null>(null);
@@ -38,6 +90,8 @@ export function useTryOn(): UseTryOnReturn {
   const modeTypeRef = useRef<JewelryType | null>(null);
   const frameCountRef = useRef(0);
   const fpsTimerRef = useRef(Date.now());
+  const offscreenRef = useRef<OffscreenCanvas | null>(null);
+  const maskCanvasRef = useRef<OffscreenCanvas | null>(null);
 
   const [state, setState] = useState<TryOnState>({
     isActive: false,
@@ -125,17 +179,43 @@ export function useTryOn(): UseTryOnReturn {
     if (jewelry && asset && mode) {
       const ts = Math.floor(now);
 
-      if ((mode === 'earring' || mode === 'necklace') && faceLoaded.current) {
+      if (mode === 'earring' && faceLoaded.current) {
         const result = detectFace(video, ts);
         const lm = result?.faceLandmarks?.[0];
         if (lm) {
-          if (mode === 'earring') {
-            const transform = engines.computeEarringTransform(lm, w, h);
-            engines.drawEarring(ctx, jewelry, transform);
-          } else if (mode === 'necklace') {
-            const transform = engines.computeNecklaceTransform(lm, w, h);
-            engines.drawNecklace(ctx, jewelry, transform);
+          const transform = engines.computeEarringTransform(lm, w, h);
+
+          // Draw earrings on an offscreen canvas so we can apply hair mask
+          if (!offscreenRef.current || offscreenRef.current.width !== w || offscreenRef.current.height !== h) {
+            offscreenRef.current = new OffscreenCanvas(w, h);
           }
+          const offCtx = offscreenRef.current.getContext('2d') as OffscreenCanvasRenderingContext2D;
+          offCtx.clearRect(0, 0, w, h);
+          engines.drawEarring(offCtx as unknown as CanvasRenderingContext2D, jewelry, transform);
+
+          // Apply hair occlusion mask if segmenter is ready
+          if (segIsLoaded.current) {
+            const segResult = segment(video, ts);
+            if (segResult?.confidenceMasks?.[1]) {
+              const hairMask = segResult.confidenceMasks[1];
+              const maskData = hairMask.getAsFloat32Array();
+              applyHairMask(offCtx, maskData, maskCanvasRef, w, h);
+              // Free all confidence masks to release GPU memory
+              for (const mask of segResult.confidenceMasks) {
+                try { mask.close(); } catch {}
+              }
+            }
+          }
+
+          // Composite earring layer onto main canvas
+          ctx.drawImage(offscreenRef.current, 0, 0);
+        }
+      } else if (mode === 'necklace' && faceLoaded.current) {
+        const result = detectFace(video, ts);
+        const lm = result?.faceLandmarks?.[0];
+        if (lm) {
+          const transform = engines.computeNecklaceTransform(lm, w, h);
+          engines.drawNecklace(ctx, jewelry, transform);
         }
       }
 
@@ -163,7 +243,7 @@ export function useTryOn(): UseTryOnReturn {
     }
 
     rafIdRef.current = requestAnimationFrame(renderFrame);
-  }, [detectFace, detectHand, faceLoaded, handLoaded, videoRef]);
+  }, [detectFace, detectHand, faceLoaded, handLoaded, videoRef, segment, segIsLoaded]);
 
   const startCamera = useCallback(async () => {
     setState(s => ({ ...s, isLoading: true, error: null }));
@@ -194,16 +274,18 @@ export function useTryOn(): UseTryOnReturn {
   const downloadSnapshot = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const copy = createWatermarkedCanvas(canvas);
     const link = document.createElement('a');
     link.download = 'jojewells-tryon.png';
-    link.href = canvas.toDataURL('image/png');
+    link.href = copy.toDataURL('image/png');
     link.click();
   }, []);
 
   const shareSnapshot = useCallback(async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.toBlob(async blob => {
+    const copy = createWatermarkedCanvas(canvas);
+    copy.toBlob(async blob => {
       if (!blob) return;
       const file = new File([blob], 'jojewells-tryon.png', { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
@@ -222,6 +304,9 @@ export function useTryOn(): UseTryOnReturn {
   useEffect(() => {
     if (camError) setState(s => ({ ...s, error: camError }));
   }, [camError]);
+
+  // suppress unused warning for dimensions (kept for potential future use)
+  void dimensions;
 
   return {
     ...state,

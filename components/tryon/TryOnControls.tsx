@@ -10,9 +10,10 @@ interface Props {
   onDownload: () => void;
   onShare: () => void;
   selectedName?: string;
+  selectedProductId?: string;
 }
 
-export default function TryOnControls({ isActive, onStop, onDownload, onShare, selectedName }: Props) {
+export default function TryOnControls({ isActive, onStop, onDownload, onShare, selectedName, selectedProductId }: Props) {
   if (!isActive) return null;
 
   return (
@@ -21,6 +22,21 @@ export default function TryOnControls({ isActive, onStop, onDownload, onShare, s
         <span className={styles.controlsLabel}>Wearing: {selectedName}</span>
       )}
       <div className={styles.controlsBtns}>
+        {selectedProductId && (
+          <a
+            href={`/products/${selectedProductId}`}
+            className={`${styles.controlBtn} ${styles.controlBtnShop}`}
+            aria-label="View product"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            Shop This
+          </a>
+        )}
+
         <button
           className={styles.controlBtn}
           onClick={onDownload}

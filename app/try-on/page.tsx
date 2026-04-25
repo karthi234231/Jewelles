@@ -73,6 +73,7 @@ export default function TryOnPage() {
         onDownload={downloadSnapshot}
         onShare={shareSnapshot}
         selectedName={mode.asset?.name}
+        selectedProductId={mode.asset?.productId}
       />
 
       {/* Tip */}
