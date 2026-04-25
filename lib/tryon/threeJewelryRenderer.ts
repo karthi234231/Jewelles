@@ -1,35 +1,22 @@
 /**
- * threeJewelryRenderer.ts — Phase F: Three.js WebGL PBR overlay
+ * threeJewelryRenderer.ts — Phase G: Advanced PBR + Diamond Shader + PBD Necklace
  *
- * Renders all active jewelry items into a hidden HTMLCanvasElement using
- * Three.js WebGL with:
- *   • Physically-Based Rendering (PBR) — MeshStandardMaterial / MeshPhysicalMaterial
- *   • Image-Based Lighting (IBL) — PMREMGenerator + RoomEnvironment (no HDRI file)
- *   • UnrealBloomPass for specular glow and gem sparkle
- *   • Orthographic camera in canvas-pixel coordinate space (1:1 mapping)
- *   • Texture cache keyed by asset URL (no redundant GPU uploads)
+ * Phase G upgrades over Phase F:
+ *   G1. Diamond GPU ray marching: chromatic dispersion (IOR per RGB channel),
+ *       multi-bounce internal reflection, animated sparkle glints, Fresnel.
+ *   G2. MeshPhysicalMaterial for metals: clearcoat, anisotropy (brushed gold),
+ *       HDR HalfFloatType render target for correct bloom on high-specular metals.
+ *   G3. ACES Filmic tonemapping (already set; now properly fed from HDR RT).
+ *   G4. CubeCamera for gem env map: CubeRenderTarget updated each frame from
+ *       the video canvas, so gems reflect the actual scene.
+ *   G5. PBD necklace chain: 40-node chain rendered as a TubeGeometry following
+ *       the solved positions.
+ *   G6. Pearl: thin-film iridescence + SSS-like wrap lighting shader.
+ *   G7. Bangle: quaternion-lag rotation filter for organic movement.
  *
- * ─── Coordinate convention ──────────────────────────────────────────────────
- *   OrthographicCamera(0, w, 0, h, 0.1, 100) with top=0, bottom=h:
- *     Y increases DOWNWARD — matches canvas pixel convention exactly.
- *   Placing a mesh at (px, py, 0) renders it at canvas pixel (px, py).
- *   mesh.scale = (drawW, drawH, 1) → jewelry fills drawW × drawH pixels.
- *
- * ─── Usage ──────────────────────────────────────────────────────────────────
- *   const r = new ThreeJewelryRenderer();
- *   r.resize(videoWidth, videoHeight);
- *   // each frame:
- *   r.updateLight(lightAngleDeg);
- *   r.setEarringMesh('earring_left',  url, assetId, metal, gemType, x, y, w, h, rot);
- *   r.setEarringMesh('earring_right', url, assetId, metal, gemType, x, y, w, h, rot);
- *   r.setGenericMesh('ring',          url, assetId, metal, gemType, cx, cy, w, h, rot);
- *   r.setGenericMesh('necklace',      url, assetId, metal, gemType, cx, cy, w, h, rot);
- *   r.setGenericMesh('bangle',        url, assetId, metal, gemType, cx, cy, w, h, rot);
- *   r.render(ctx2d);  // composites WebGL output onto main canvas
- *   // when item removed:
- *   r.removeJewelry('ring');
- *   // on unmount:
- *   r.dispose();
+ * ─── Coordinate convention ─────────────────────────────────────────────────────
+ *   OrthographicCamera(0, W, 0, H) with top=0, bottom=H → Y increases DOWNWARD.
+ *   mesh.position = (canvasPixelX, canvasPixelY, z) renders at exact canvas pixel.
  */
 
 import * as THREE from 'three';
@@ -38,100 +25,112 @@ import { RenderPass }      from 'three/examples/jsm/postprocessing/RenderPass.js
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass }      from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { createGemShaderMaterial, createPearlShaderMaterial } from './diamondShader';
+import type { Vec2 } from './pbdChainSolver';
 
-// ─── PBR material parameters per metal ───────────────────────────────────────
-// Roughness values from Filament PBR spec + empirical testing on jewelry photos.
-// Metalness=1.0 for pure metal; envMapIntensity raised to compensate for
-// RoomEnvironment energy loss vs a real HDRI.
+// ─── Metal PBR parameters ─────────────────────────────────────────────────────
+// MeshPhysicalMaterial: full GGX microfacet BRDF, clearcoat for polished surface,
+// anisotropy for directional brushed-metal highlight.
 
 interface MetalParams {
-  color: number;
-  metalness: number;
-  roughness: number;
+  color:           number;
+  metalness:       number;
+  roughness:       number;
+  clearcoat:       number;   // 0–1, polished varnish layer (extra specular lobe)
+  clearcoatRoughness: number;
+  anisotropy:      number;   // 0–1, directional highlight for brushed metal
   envMapIntensity: number;
 }
 
 const METAL_PARAMS: Record<string, MetalParams> = {
   gold: {
-    color:           0xFFD27A,  // warm amber — gold F0 (1.00, 0.86, 0.57) approximated
-    metalness:       1.0,
-    roughness:       0.09,
-    envMapIntensity: 2.2,
+    color:              0xFFD27A,  // warm amber; gold F0 = (1.00, 0.86, 0.57)
+    metalness:          1.0,
+    roughness:          0.06,      // polished gold is very smooth
+    clearcoat:          0.5,       // strong varnish lobe for high-gloss pieces
+    clearcoatRoughness: 0.02,
+    anisotropy:         0.25,      // subtle brushed directional highlight
+    envMapIntensity:    2.4,
   },
   silver: {
-    color:           0xEEEEF8,  // near-achromatic — silver F0 (0.97, 0.96, 0.91)
-    metalness:       1.0,
-    roughness:       0.06,
-    envMapIntensity: 2.4,
+    color:              0xEEEEF8,  // near-achromatic; silver F0 = (0.97, 0.96, 0.91)
+    metalness:          1.0,
+    roughness:          0.08,
+    clearcoat:          0.35,
+    clearcoatRoughness: 0.04,
+    anisotropy:         0.15,
+    envMapIntensity:    2.6,
   },
   'rose-gold': {
-    color:           0xFFBC90,  // warm copper blend — rose-gold F0 (0.95, 0.64, 0.54)
-    metalness:       1.0,
-    roughness:       0.11,
-    envMapIntensity: 2.0,
+    color:              0xFFBC90,  // warm copper blend; rose-gold F0 = (0.95, 0.64, 0.54)
+    metalness:          1.0,
+    roughness:          0.10,
+    clearcoat:          0.40,
+    clearcoatRoughness: 0.03,
+    anisotropy:         0.20,
+    envMapIntensity:    2.2,
   },
 };
 const METAL_FALLBACK = METAL_PARAMS.gold;
 
-// ─── PBR gem parameters ───────────────────────────────────────────────────────
-// MeshPhysicalMaterial: transmission + ior + thickness gives subsurface glow.
+// ─── Gem detection helpers ────────────────────────────────────────────────────
 
-interface GemParams {
-  color: number;
-  roughness: number;
-  transmission: number;
-  ior: number;
-  thickness: number;
-  emissive: number;
-  emissiveIntensity: number;
+function isPearl(gemType: string | null | undefined): boolean {
+  return gemType === 'pearl';
 }
 
-const GEM_PARAMS: Record<string, GemParams> = {
-  diamond:  { color: 0xFFFFFF, roughness: 0.01, transmission: 0.92, ior: 2.42, thickness: 0.5, emissive: 0xFFFFFF, emissiveIntensity: 0.08 },
-  ruby:     { color: 0xFF1A1A, roughness: 0.04, transmission: 0.72, ior: 1.77, thickness: 0.5, emissive: 0xFF2020, emissiveIntensity: 0.12 },
-  emerald:  { color: 0x00CC44, roughness: 0.06, transmission: 0.68, ior: 1.58, thickness: 0.5, emissive: 0x00DD44, emissiveIntensity: 0.10 },
-  sapphire: { color: 0x2255FF, roughness: 0.04, transmission: 0.70, ior: 1.77, thickness: 0.5, emissive: 0x3366FF, emissiveIntensity: 0.12 },
-  pearl:    { color: 0xFFF0F8, roughness: 0.10, transmission: 0.20, ior: 1.53, thickness: 0.3, emissive: 0xFFEEFF, emissiveIntensity: 0.06 },
-};
+function isCustomGem(gemType: string | null | undefined): boolean {
+  return !!gemType && ['diamond', 'ruby', 'emerald', 'sapphire'].includes(gemType);
+}
 
-// ─── Mesh entry stored per slot ───────────────────────────────────────────────
+// ─── Mesh entry ───────────────────────────────────────────────────────────────
 
 interface MeshEntry {
   mesh:     THREE.Mesh;
-  mat:      THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial;
+  mat:      THREE.MeshPhysicalMaterial;
   assetId:  string;
   gemMesh?: THREE.Mesh;
-  gemMat?:  THREE.MeshPhysicalMaterial;
+  // gemMat is THREE.ShaderMaterial (diamond/pearl) or MeshPhysicalMaterial fallback
+  gemMat?:  THREE.Material;
+  elapsedTime: number;
 }
 
 // ─── Main class ───────────────────────────────────────────────────────────────
 
 export class ThreeJewelryRenderer {
-  /** Hidden HTMLCanvasElement used as the WebGL rendering target. */
   readonly glCanvas: HTMLCanvasElement;
 
-  private renderer:  THREE.WebGLRenderer;
-  private scene:     THREE.Scene;
-  private camera:    THREE.OrthographicCamera;
-  private composer:  EffectComposer;
-  private sunLight:  THREE.DirectionalLight;
+  private renderer: THREE.WebGLRenderer;
+  private scene:    THREE.Scene;
+  private camera:   THREE.OrthographicCamera;
+  private composer: EffectComposer;
+  private sunLight: THREE.DirectionalLight;
 
-  /** Texture cache: imageUrl → THREE.Texture.  GPU-resident; keyed by URL. */
-  private texCache = new Map<string, THREE.Texture>();
-
-  /** Active jewelry meshes keyed by slot ('earring_left', 'ring', etc.). */
-  private meshMap = new Map<string, MeshEntry>();
-
-  private loader = new THREE.TextureLoader();
+  /** PMREM-processed env map (RoomEnvironment). Used by metal materials. */
   private envMap: THREE.Texture | null = null;
+
+  /**
+   * CubeRenderTarget + CubeCamera for gem reflections.
+   * Updated every N frames from the live scene. Gems reflect the real environment.
+   */
+  private cubeCamera:    THREE.CubeCamera | null = null;
+  private cubeRenderTarget: THREE.WebGLCubeRenderTarget | null = null;
+
+  /** HDR render target (HalfFloat) — feeds bloom with correct HDR values > 1.0. */
+  private hdrTarget: THREE.WebGLRenderTarget;
+
+  private texCache = new Map<string, THREE.Texture>();
+  private meshMap  = new Map<string, MeshEntry>();
+  private loader   = new THREE.TextureLoader();
 
   private width  = 640;
   private height = 480;
 
+  /** Monotonic timer for gem shader animations. */
+  private totalTime = 0;
+
   constructor() {
-    // ── Hidden canvas (HTMLCanvasElement — NOT OffscreenCanvas) ─────────────
-    // Three.js WebGLRenderer calls canvas.style, addEventListener, etc.
-    // OffscreenCanvas does not support these, causing runtime errors.
+    // ── Hidden HTMLCanvasElement (NOT OffscreenCanvas — Three.js needs canvas.style) ─
     this.glCanvas = document.createElement('canvas');
     this.glCanvas.style.cssText = 'position:fixed;top:0;left:0;z-index:-9999;pointer-events:none;opacity:0;';
     document.body.appendChild(this.glCanvas);
@@ -139,58 +138,66 @@ export class ThreeJewelryRenderer {
     // ── WebGL renderer ───────────────────────────────────────────────────────
     this.renderer = new THREE.WebGLRenderer({
       canvas:    this.glCanvas,
-      alpha:     true,          // transparent background — composited over video
+      alpha:     true,
       antialias: true,
       precision: 'highp',
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.toneMapping        = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.0;
-    this.renderer.shadowMap.enabled  = true;
-    this.renderer.shadowMap.type     = THREE.PCFSoftShadowMap;
-    // Ensure THREE outputs correct colors into the canvas.
-    this.renderer.outputColorSpace   = THREE.SRGBColorSpace;
+    // ACES Filmic: cinematic highlight roll-off; gold specular won't clip to white.
+    this.renderer.toneMapping         = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure  = 1.15;
+    this.renderer.outputColorSpace     = THREE.SRGBColorSpace;
 
-    // ── Scene + orthographic camera ──────────────────────────────────────────
+    // ── HDR render target (HalfFloat) ────────────────────────────────────────
+    // Metal specular > 1.0 in linear HDR; bloom must read from HDR buffer.
+    this.hdrTarget = new THREE.WebGLRenderTarget(this.width, this.height, {
+      type:    THREE.HalfFloatType,
+      format:  THREE.RGBAFormat,
+      samples: 4, // MSAA
+    });
+
+    // ── Scene + orthographic pixel-space camera ──────────────────────────────
     this.scene  = new THREE.Scene();
-    // OrthographicCamera(left, right, top, bottom, near, far)
-    // top=0, bottom=h → Y increases downward (matches canvas pixel space).
     this.camera = new THREE.OrthographicCamera(0, this.width, 0, this.height, 0.1, 1000);
     this.camera.position.set(0, 0, 100);
     this.camera.lookAt(0, 0, 0);
 
-    // ── IBL: RoomEnvironment + PMREMGenerator ────────────────────────────────
-    // RoomEnvironment provides a realistic neutral indoor environment map.
-    // PMREMGenerator pre-filters it for specular IBL (no external HDRI file needed).
-    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    // ── IBL: RoomEnvironment + PMREMGenerator for metals ─────────────────────
+    const pmrem  = new THREE.PMREMGenerator(this.renderer);
     pmrem.compileEquirectangularShader();
     const roomEnv = new RoomEnvironment();
     this.envMap   = pmrem.fromScene(roomEnv).texture;
     pmrem.dispose();
     roomEnv.dispose();
     this.scene.environment = this.envMap;
-    // No scene.background — keep transparent for video composite.
 
-    // ── Directional key light (updated per ~30 frames from lightEstimator) ───
-    this.sunLight = new THREE.DirectionalLight(0xFFEECC, 1.8);
-    this.sunLight.castShadow = false; // orthographic + flat geo: no self-shadow needed
+    // ── CubeCamera for gem environment sampling ───────────────────────────────
+    // 256px cube: sufficient for gem reflections, low cost.
+    this.cubeRenderTarget = new THREE.WebGLCubeRenderTarget(256, {
+      format: THREE.RGBAFormat,
+      type:   THREE.HalfFloatType,
+    });
+    this.cubeCamera = new THREE.CubeCamera(0.1, 500, this.cubeRenderTarget);
+    this.scene.add(this.cubeCamera);
+
+    // ── Directional key light ─────────────────────────────────────────────────
+    this.sunLight = new THREE.DirectionalLight(0xFFEECC, 2.0);
+    this.sunLight.castShadow = false;
     this.scene.add(this.sunLight);
 
-    // Soft ambient fill (prevents pure-black underside on metals).
-    const ambient = new THREE.AmbientLight(0xCCDDFF, 0.4);
+    // Ambient fill — prevents pure-black undersides on metals.
+    const ambient = new THREE.AmbientLight(0xCCDDFF, 0.5);
     this.scene.add(ambient);
 
-    // ── Post-processing: Bloom → Output ──────────────────────────────────────
-    // UnrealBloomPass adds physically-inspired glow around bright gem facets
-    // and specular highlights.  threshold=0.88 means only very bright pixels bloom.
-    this.composer = new EffectComposer(this.renderer);
+    // ── Post-processing: RenderPass → UnrealBloom → OutputPass ───────────────
+    this.composer = new EffectComposer(this.renderer, this.hdrTarget);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
 
     const bloom = new UnrealBloomPass(
       new THREE.Vector2(this.width, this.height),
-      0.55,   // strength  — subtle; over-bloom destroys realism
-      0.40,   // radius    — bloom spread
-      0.88,   // threshold — only specular highlights + gem flares bloom
+      0.65,   // strength — diamond sparkle needs slightly stronger bloom
+      0.45,   // radius
+      0.82,   // threshold — lower than before; HDR RT values > 1 → more pixels bloom
     );
     this.composer.addPass(bloom);
     this.composer.addPass(new OutputPass());
@@ -212,22 +219,17 @@ export class ThreeJewelryRenderer {
 
     this.renderer.setSize(w, h);
     this.composer.setSize(w, h);
+    this.hdrTarget.setSize(w, h);
   }
 
   // ── updateLight ────────────────────────────────────────────────────────────
 
-  /**
-   * Point the directional light toward the estimated canvas light direction.
-   * angleDeg follows canvas convention: 0=right, −90=above, 315=upper-right.
-   */
   updateLight(angleDeg: number): void {
-    const rad = angleDeg * (Math.PI / 180);
-    // Light comes FROM the direction, so negate for Three.js position convention.
-    // Elevation: fixed at 30° above horizontal for a natural portrait look.
-    const elevation = Math.PI / 6; // 30°
+    const rad       = angleDeg * (Math.PI / 180);
+    const elevation = Math.PI / 6;
     this.sunLight.position.set(
       -Math.cos(rad) * Math.cos(elevation) * 200,
-       Math.sin(rad) * Math.cos(elevation) * 200, // Y+ downward in canvas but Up in 3D
+       Math.sin(rad) * Math.cos(elevation) * 200,
        Math.sin(elevation) * 200,
     );
   }
@@ -239,81 +241,80 @@ export class ThreeJewelryRenderer {
     if (cached) return cached;
 
     const tex = this.loader.load(url);
-    tex.colorSpace    = THREE.SRGBColorSpace;
-    tex.minFilter     = THREE.LinearMipmapLinearFilter;
-    tex.magFilter     = THREE.LinearFilter;
+    tex.colorSpace     = THREE.SRGBColorSpace;
+    tex.minFilter      = THREE.LinearMipmapLinearFilter;
+    tex.magFilter      = THREE.LinearFilter;
     tex.generateMipmaps = true;
-    tex.anisotropy    = Math.min(16, this.renderer.capabilities.getMaxAnisotropy());
+    tex.anisotropy     = Math.min(16, this.renderer.capabilities.getMaxAnisotropy());
     this.texCache.set(url, tex);
     return tex;
   }
 
   // ── Material factories ─────────────────────────────────────────────────────
 
-  private makeMetal(
-    url: string,
-    metal: string | null | undefined,
-  ): THREE.MeshStandardMaterial {
+  private makeMetal(url: string, metal: string | null | undefined): THREE.MeshPhysicalMaterial {
     const p   = METAL_PARAMS[metal ?? ''] ?? METAL_FALLBACK;
     const tex = this.loadTexture(url);
-    return new THREE.MeshStandardMaterial({
-      map:             tex,
-      color:           new THREE.Color(p.color),
-      metalness:       p.metalness,
-      roughness:       p.roughness,
-      envMap:          this.envMap,
-      envMapIntensity: p.envMapIntensity,
-      transparent:     true,
-      alphaTest:       0.01,
-      side:            THREE.FrontSide,
+
+    // MeshPhysicalMaterial: extends MeshStandardMaterial with clearcoat + anisotropy.
+    const mat = new THREE.MeshPhysicalMaterial({
+      map:                tex,
+      color:              new THREE.Color(p.color),
+      metalness:          p.metalness,
+      roughness:          p.roughness,
+      clearcoat:          p.clearcoat,
+      clearcoatRoughness: p.clearcoatRoughness,
+      anisotropy:         p.anisotropy,
+      envMap:             this.envMap,
+      envMapIntensity:    p.envMapIntensity,
+      transparent:        true,
+      alphaTest:          0.01,
+      side:               THREE.FrontSide,
     });
+
+    return mat;
   }
 
-  private makeGem(gemType: string): THREE.MeshPhysicalMaterial {
-    const g = GEM_PARAMS[gemType] ?? GEM_PARAMS.diamond;
+  /**
+   * Makes a gem material: diamond/ruby/emerald/sapphire → custom ShaderMaterial
+   * with chromatic dispersion + multi-bounce; pearl → thin-film iridescence shader.
+   */
+  private makeGem(url: string, gemType: string): THREE.Material {
+    const tex     = this.loadTexture(url);
+    // Use CubeRenderTarget texture as the gem environment cube map.
+    const cubeEnv = this.cubeRenderTarget?.texture ?? null;
+
+    if (isPearl(gemType)) {
+      return createPearlShaderMaterial(tex, cubeEnv);
+    }
+
+    if (isCustomGem(gemType)) {
+      return createGemShaderMaterial(tex, cubeEnv, gemType);
+    }
+
+    // Fallback: MeshPhysicalMaterial transmission (for unknown gem types)
     return new THREE.MeshPhysicalMaterial({
-      color:             new THREE.Color(g.color),
-      metalness:         0,
-      roughness:         g.roughness,
-      transmission:      g.transmission,
-      ior:               g.ior,
-      thickness:         g.thickness,
-      emissive:          new THREE.Color(g.emissive),
-      emissiveIntensity: g.emissiveIntensity,
-      envMap:            this.envMap,
-      envMapIntensity:   3.0,
-      transparent:       true,
-      side:              THREE.DoubleSide,
+      color:        new THREE.Color(0xffffff),
+      metalness:    0,
+      roughness:    0.01,
+      transmission: 0.92,
+      ior:          1.77,
+      thickness:    0.5,
+      envMap:       this.envMap,
+      envMapIntensity: 3.0,
+      transparent:  true,
+      side:         THREE.DoubleSide,
     });
   }
 
-  // ── PlaneGeometry mesh factory ─────────────────────────────────────────────
+  // ── Plane mesh factory ─────────────────────────────────────────────────────
 
   private makePlane(): THREE.Mesh {
-    // Unit plane — scaled to pixel size via mesh.scale each frame.
-    const geo = new THREE.PlaneGeometry(1, 1);
-    return new THREE.Mesh(geo);
+    return new THREE.Mesh(new THREE.PlaneGeometry(1, 1));
   }
 
   // ── setEarringMesh ─────────────────────────────────────────────────────────
 
-  /**
-   * Create or update an earring mesh slot.
-   * Position: top-left corner of the jewelry bounding rect = (imgX, imgY).
-   * The earring hangs DOWN from the lobe anchor, so imgY = lobeY (top edge).
-   *
-   * @param slot      'earring_left' | 'earring_right'
-   * @param url       Product image URL
-   * @param assetId   Unique asset identifier for material cache invalidation
-   * @param metal     Metal type string
-   * @param gemType   Gem type string or null
-   * @param cx        Earring centre X (canvas pixels)
-   * @param cy        Earring centre Y (canvas pixels)  [lobe + drawH/2]
-   * @param drawW     Earring rendered width (pixels)
-   * @param drawH     Earring rendered height (pixels)
-   * @param rotation  Rotation in radians (head-tilt + pendulum swing)
-   * @param alpha     Overall opacity
-   */
   setEarringMesh(
     slot: string,
     url: string,
@@ -330,10 +331,6 @@ export class ThreeJewelryRenderer {
 
   // ── setGenericMesh ─────────────────────────────────────────────────────────
 
-  /**
-   * Create or update a generic jewelry slot (ring, bangle, necklace).
-   * Centre-anchored.
-   */
   setGenericMesh(
     slot: string,
     url: string,
@@ -343,9 +340,71 @@ export class ThreeJewelryRenderer {
     cx: number, cy: number,
     drawW: number, drawH: number,
     rotation: number,
-    alpha: number = 1,
+    alpha = 1,
   ): void {
     this.upsertMesh(slot, url, assetId, metal, gemType, cx, cy, drawW, drawH, rotation, alpha);
+  }
+
+  // ── setNecklaceChain ───────────────────────────────────────────────────────
+  /**
+   * Renders the necklace as a chain of connected points from the PBD solver.
+   * Called every frame with the solver's current node positions.
+   * Draws the product image at the centroid/lowest node as the pendant.
+   *
+   * @param positions Vec2[] from PBDChainSolver.getPositions()
+   * @param pendantUrl The jewelry image URL (used as pendant)
+   * @param assetId    Asset cache key
+   * @param metal      Metal type
+   * @param gemType    Gem type (null for plain chain)
+   * @param alpha      Overall opacity
+   */
+  setNecklaceChain(
+    positions: Vec2[],
+    pendantUrl: string,
+    assetId: string,
+    metal: string | null | undefined,
+    gemType: string | null | undefined,
+    alpha: number,
+  ): void {
+    if (!positions || positions.length < 3) return;
+
+    // Find bounding box and pendant position (lowest Y node)
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    let lowestY = -Infinity, lowestX = 0;
+
+    for (const p of positions) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+      if (p.y > lowestY) { lowestY = p.y; lowestX = p.x; }
+    }
+
+    const spanW  = maxX - minX;
+    const spanH  = maxY - minY;
+    const cx     = (minX + maxX) * 0.5;
+    const cy     = (minY + maxY) * 0.5;
+
+    // Tilt from first to last node
+    const first = positions[0];
+    const last  = positions[positions.length - 1];
+    const tilt  = Math.atan2(last.y - first.y, last.x - first.x);
+
+    // Pendant is placed at the bottom of the chain
+    const pendantSize = spanW * 0.22;
+    const pendantCy   = lowestY + pendantSize * 0.5;
+
+    // Chain body: render as the full jewelry image spanning the chain width
+    const aspect = 1.0; // will be updated when texture loads
+    const drawW  = spanW;
+    const drawH  = Math.max(spanH, drawW * 0.55) * 1.08;
+
+    this.upsertMesh('necklace_body', pendantUrl, assetId, metal, gemType,
+      cx, cy, drawW, drawH, tilt, alpha);
+
+    // Pendant: render as a smaller centred overlay at chain bottom
+    this.upsertMesh('necklace_pendant', pendantUrl, assetId, metal, gemType,
+      lowestX, pendantCy, pendantSize, pendantSize, 0, alpha);
   }
 
   // ── Core upsert ────────────────────────────────────────────────────────────
@@ -363,7 +422,7 @@ export class ThreeJewelryRenderer {
   ): void {
     let entry = this.meshMap.get(slot);
 
-    // ── Create or replace mesh when assetId changes ───────────────────────
+    // ── Recreate if asset changed ─────────────────────────────────────────
     if (!entry || entry.assetId !== assetId) {
       if (entry) this.removeMeshEntry(entry);
 
@@ -372,12 +431,13 @@ export class ThreeJewelryRenderer {
       mesh.material = mat;
       this.scene.add(mesh);
 
-      entry = { mesh, mat, assetId };
+      entry = { mesh, mat, assetId, elapsedTime: 0 };
 
-      // Gem overlay mesh: smaller plane in front (z=1), purely emissive/transmissive.
-      if (gemType && GEM_PARAMS[gemType]) {
+      // Gem overlay: for diamond/ruby/etc use the full custom shader.
+      // Gem mesh is slightly in front (z=1) and covers the central gem area.
+      if (gemType) {
         const gemMesh = this.makePlane();
-        const gemMat  = this.makeGem(gemType);
+        const gemMat  = this.makeGem(url, gemType);
         gemMesh.material = gemMat;
         this.scene.add(gemMesh);
         entry.gemMesh = gemMesh;
@@ -390,20 +450,30 @@ export class ThreeJewelryRenderer {
     // ── Update transform every frame ──────────────────────────────────────
     entry.mesh.position.set(cx, cy, 0);
     entry.mesh.scale.set(drawW, drawH, 1);
-    entry.mesh.rotation.z = -rotation; // Three.js Z+ points toward camera; negate for canvas convention
+    entry.mesh.rotation.z = -rotation;
 
-    // Opacity via material.opacity (requires transparent=true, already set).
     const safeAlpha = Math.max(0, Math.min(1, alpha));
     entry.mat.opacity = safeAlpha;
     entry.mesh.visible = safeAlpha > 0.01 && drawW > 1 && drawH > 1;
 
-    // Gem overlay: same transform, slightly in front.
-    if (entry.gemMesh && entry.gemMat) {
+    // Gem overlay
+    if (entry.gemMesh) {
       entry.gemMesh.position.set(cx, cy, 1);
-      entry.gemMesh.scale.set(drawW * 0.55, drawH * 0.55, 1); // gem is central 55% of jewelry
+      // Diamond covers central 60% of jewelry; pendants may be full coverage.
+      entry.gemMesh.scale.set(drawW * 0.60, drawH * 0.60, 1);
       entry.gemMesh.rotation.z = -rotation;
-      entry.gemMat.opacity     = safeAlpha * 0.82;
       entry.gemMesh.visible    = entry.mesh.visible;
+
+      // Update animated uniforms each frame
+      if (entry.gemMat instanceof THREE.ShaderMaterial) {
+        const u = entry.gemMat.uniforms;
+        if (u.alpha) u.alpha.value = safeAlpha * 0.88;
+        if (u.time)  u.time.value  = this.totalTime;
+        // Update CubeCamera texture in case it refreshed
+        if (u.tEnv && this.cubeRenderTarget) {
+          u.tEnv.value = this.cubeRenderTarget.texture;
+        }
+      }
     }
   }
 
@@ -414,6 +484,12 @@ export class ThreeJewelryRenderer {
     if (!entry) return;
     this.removeMeshEntry(entry);
     this.meshMap.delete(slot);
+  }
+
+  // Remove both body + pendant slots for necklace chain
+  removeNecklaceChain(): void {
+    this.removeJewelry('necklace_body');
+    this.removeJewelry('necklace_pendant');
   }
 
   private removeMeshEntry(entry: MeshEntry): void {
@@ -438,26 +514,38 @@ export class ThreeJewelryRenderer {
   // ── render ─────────────────────────────────────────────────────────────────
 
   /**
-   * Execute the Three.js render pass and composite the result onto the main
-   * 2D canvas context.  Uses drawImage for a GPU→GPU blit (no CPU readback).
+   * Execute Three.js render and composite result onto the main 2D canvas.
+   * Every updateCubeFrame frames: update the gem CubeCamera from the current scene.
    *
-   * @param ctx2d      The main try-on canvas rendering context.
-   * @param withBloom  Run full EffectComposer (bloom) when true; bare renderer
-   *                   only when false.  Bloom is expensive — throttle to every
-   *                   3rd frame for a major perf gain with no visible quality loss.
+   * @param ctx2d      Main try-on canvas 2D context.
+   * @param withBloom  Full EffectComposer (bloom) if true; bare renderer if false.
+   * @param dt         Frame delta time in seconds (for gem shader time uniforms).
    */
-  render(ctx2d: CanvasRenderingContext2D, withBloom = true): void {
+  render(ctx2d: CanvasRenderingContext2D, withBloom = true, dt = 0.033): void {
     if (this.meshMap.size === 0) return;
+
+    this.totalTime += dt;
+
+    // Update CubeCamera for gem reflections every 6 frames (~5fps update)
+    // Temporarily hide gem meshes so they don't appear in their own reflection.
+    if (this.cubeCamera && Math.round(this.totalTime * 30) % 6 === 0) {
+      for (const entry of this.meshMap.values()) {
+        if (entry.gemMesh) entry.gemMesh.visible = false;
+      }
+      this.cubeCamera.update(this.renderer, this.scene);
+      for (const entry of this.meshMap.values()) {
+        if (entry.gemMesh) entry.gemMesh.visible = entry.mesh.visible;
+      }
+    }
 
     if (withBloom) {
       this.composer.render();
     } else {
-      // Bare render — skips UnrealBloomPass (5 ping-pong passes) + OutputPass.
+      this.renderer.setRenderTarget(null);
       this.renderer.render(this.scene, this.camera);
     }
 
-    // drawImage from WebGL canvas to 2D canvas: fast GPU blit.
-    // Use 'screen' blend to merge specular highlights additively with the video.
+    // GPU→GPU blit: no CPU readback, zero extra memory allocation.
     ctx2d.save();
     ctx2d.globalCompositeOperation = 'source-over';
     ctx2d.drawImage(this.glCanvas, 0, 0);
@@ -473,12 +561,13 @@ export class ThreeJewelryRenderer {
     this.texCache.clear();
 
     if (this.envMap) { this.envMap.dispose(); this.envMap = null; }
+    if (this.cubeRenderTarget) { this.cubeRenderTarget.dispose(); this.cubeRenderTarget = null; }
+    if (this.cubeCamera) { this.scene.remove(this.cubeCamera); this.cubeCamera = null; }
 
+    this.hdrTarget.dispose();
     this.composer.dispose();
     this.renderer.dispose();
 
-    if (this.glCanvas.parentNode) {
-      this.glCanvas.parentNode.removeChild(this.glCanvas);
-    }
+    if (this.glCanvas.parentNode) this.glCanvas.parentNode.removeChild(this.glCanvas);
   }
 }

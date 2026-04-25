@@ -313,7 +313,7 @@ function drawSingleEarring(
 ): void {
   if (!anchor.visible || anchor.scale <= 0) return;
 
-  const { x, y, scale, rotation, alpha } = anchor;
+  const { x, y, scale, rotation, alpha, foreshortening = 1.0 } = anchor;
   const {
     lightAngleDeg = 315,
     sparklePhase  = 0,
@@ -323,7 +323,8 @@ function drawSingleEarring(
 
   const aspect = img.width / img.height;
   const drawH  = scale;
-  const drawW  = drawH * aspect;
+  // Apply yaw-based foreshortening to width: earring "turns" with the head.
+  const drawW  = drawH * aspect * foreshortening;
 
   // Local bounding rect (earring hangs DOWN from the lobe anchor).
   const imgX = -drawW / 2;
@@ -337,7 +338,6 @@ function drawSingleEarring(
   ctx.rotate(rotation);
 
   // ── 1. Shadow + jewelry ───────────────────────────────────────────────────
-  // Single drawImage with shadow params: browser renders shadow first, then image.
   ctx.shadowColor   = 'rgba(0,0,0,0.32)';
   ctx.shadowBlur    = Math.round(drawW * 0.22);
   ctx.shadowOffsetX = Math.round(drawW * 0.04);
@@ -346,7 +346,6 @@ function drawSingleEarring(
   clearShadow(ctx);
 
   // ── 2. Specular highlight ─────────────────────────────────────────────────
-  // Subtract the context's current rotation so light stays in canvas (screen) space.
   const localAngle = lightAngleDeg - rotation * (180 / Math.PI);
   drawSpecularHighlight(ctx, imgX, imgY, drawW, drawH, localAngle, metal);
 

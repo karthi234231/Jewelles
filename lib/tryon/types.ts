@@ -55,6 +55,12 @@ export interface EarringAnchor {
   visible: boolean;
   /** Opacity 0–1 — reduced when ear is on far side of turned head */
   alpha: number;
+  /**
+   * Yaw-based X foreshortening factor ∈ [0.25, 1.0].
+   * 1.0 = near-side (full width), <1 = far-side earring appears narrower.
+   * Applied to drawW in the renderer so earring "turns" with the head.
+   */
+  foreshortening?: number;
 }
 
 export interface EarringTransform {

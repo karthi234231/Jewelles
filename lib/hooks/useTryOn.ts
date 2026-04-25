@@ -1,14 +1,12 @@
 'use client';
-// lib/hooks/useTryOn.ts — Phase F orchestration
+// lib/hooks/useTryOn.ts — Phase G orchestration
 //
-// Changes vs Phase E:
-//   1. ThreeJewelryRenderer (WebGL PBR + IBL + UnrealBloom) composited on top
-//      of the Canvas 2D layer — best of both worlds.
-//   2. EarringPendulum: damped pendulum ODE for drop-earring swing physics.
-//   3. Canvas 2D path (Phase E) still runs for shadows + gem sparkle 2D.
-//   4. Three.js layer renders PBR metal sheen + IBL reflections + bloom glow.
-//   5. Pendulum angle added to earring rotation before both layers.
-//   6. ThreeJewelryRenderer.dispose() called on hook unmount.
+// Phase G adds:
+//   G1. Diamond shader (chromatic dispersion via ThreeJewelryRenderer).
+//   G2. MeshPhysicalMaterial for all metals (clearcoat, anisotropy).
+//   G3. PBD necklace chain: ThreeJewelryRenderer.setNecklaceChain() each frame.
+//   G4. dt passed to three.render() for gem shader time uniforms.
+//   G5. Earring foreshortening: yaw-based X-scale fed to Three.js layer.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MutableRefObject } from 'react';
@@ -24,6 +22,7 @@ import { useOneEuroFilter }  from './useOneEuroFilter';
 import { assessQuality }     from '@/lib/tryon/snapshotQuality';
 import { estimateLightAngle } from '@/lib/tryon/lightEstimator';
 import { EarringPendulum }    from '@/lib/tryon/earringPendulum';
+import { PBDChainSolver }     from '@/lib/tryon/pbdChainSolver';
 import type { QualityResult } from '@/lib/tryon/snapshotQuality';
 import type { ThreeJewelryRenderer } from '@/lib/tryon/threeJewelryRenderer';
 
@@ -190,6 +189,11 @@ export function useTryOn(): UseTryOnReturn {
   // ── Phase F: per-earring damped pendulum ──────────────────────────────────
   const pendulumL = useRef(new EarringPendulum());
   const pendulumR = useRef(new EarringPendulum());
+
+  // ── Phase G: PBD necklace chain solver ───────────────────────────────────
+  const pbdNecklaceRef = useRef(new PBDChainSolver(40, 9));
+  /** True once the necklace solver has been reset with shoulder positions. */
+  const pbdNecklaceInitRef = useRef(false);
 
   // ── Phase F: previous frame time for pendulum dt ──────────────────────────
   const prevFrameTimeRef = useRef<number | null>(null);
@@ -560,12 +564,13 @@ export function useTryOn(): UseTryOnReturn {
           engines.drawEarring(offCtx as unknown as CanvasRenderingContext2D, img, transform, opts);
           if (hairMaskData) applyHairMask(offCtx, hairMaskData, maskCanvasRef, w, h);
 
-          // Phase F: push to Three.js PBR layer.
+          // Phase G: push to Three.js PBR layer with foreshortening.
           if (three) {
             const aspect = img.width / img.height;
             if (transform.left.visible) {
-              const dH = transform.left.scale;
-              const dW = dH * aspect;
+              const dH   = transform.left.scale;
+              const fore = transform.left.foreshortening ?? 1.0;
+              const dW   = dH * aspect * fore;
               three.setEarringMesh(
                 'earring_left', asset.imageUrl, asset.id,
                 asset.metal, asset.gemType,
@@ -576,8 +581,9 @@ export function useTryOn(): UseTryOnReturn {
               three.removeJewelry('earring_left');
             }
             if (transform.right.visible) {
-              const dH = transform.right.scale;
-              const dW = dH * aspect;
+              const dH   = transform.right.scale;
+              const fore = transform.right.foreshortening ?? 1.0;
+              const dW   = dH * aspect * fore;
               three.setEarringMesh(
                 'earring_right', asset.imageUrl, asset.id,
                 asset.metal, asset.gemType,
@@ -609,28 +615,41 @@ export function useTryOn(): UseTryOnReturn {
 
           const transform = engines.computeNecklaceTransform(lm, w, h, poseLm);
           engines.drawNecklace(offCtx as unknown as CanvasRenderingContext2D, img, transform, opts);
-          // Hair occlusion: long hair often drapes over necklace chains.
           if (hairMaskData) applyHairMask(offCtx, hairMaskData, maskCanvasRef, w, h);
 
-          // Phase F: Three.js PBR necklace.
+          // Phase G: PBD chain simulation → Three.js necklace rendering.
           if (three && transform.visible && transform.points.length >= 2) {
-            const pts = transform.points;
-            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-            for (const p of pts) {
-              if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
-              if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+            const pts    = transform.points;
+            const leftPt = { x: pts[0].x, y: pts[0].y };
+            const rightPt = { x: pts[pts.length - 1].x, y: pts[pts.length - 1].y };
+
+            // Initialise PBD solver on first valid frame
+            if (!pbdNecklaceInitRef.current) {
+              pbdNecklaceRef.current.reset(leftPt, rightPt);
+              pbdNecklaceInitRef.current = true;
             }
-            const spanW  = maxX - minX;
-            const spanH  = maxY - minY;
-            const bboxCx = (minX + maxX) * 0.5;
-            const bboxCy = (minY + maxY) * 0.5;
-            const aspect = img.width / img.height;
-            const dW     = spanW;
-            const dH     = Math.max(spanH, dW / aspect) * 1.05;
-            const tilt   = Math.atan2(pts[pts.length - 1].y - pts[0].y, pts[pts.length - 1].x - pts[0].x);
-            three.setGenericMesh('necklace', asset.imageUrl, asset.id, asset.metal, asset.gemType, bboxCx, bboxCy, dW, dH, tilt);
+
+            // Pin top nodes to shoulder positions every frame
+            pbdNecklaceRef.current.pinTopNodes(leftPt, rightPt);
+
+            // Set sternum collider from midpoint + estimated chest size
+            const midX  = (leftPt.x + rightPt.x) * 0.5;
+            const midY  = (leftPt.y + rightPt.y) * 0.5;
+            const chestH = Math.abs(rightPt.x - leftPt.x) * 0.80;
+            pbdNecklaceRef.current.setSternumCollider(midX, midY, chestH);
+
+            // Advance physics
+            pbdNecklaceRef.current.step(dt);
+
+            // Feed solved positions to Three.js chain renderer
+            const positions = pbdNecklaceRef.current.getPositions();
+            three.setNecklaceChain(
+              positions, asset.imageUrl, asset.id,
+              asset.metal, asset.gemType, 1.0,
+            );
           } else if (three && !transform.visible) {
-            three.removeJewelry('necklace');
+            three.removeNecklaceChain();
+            pbdNecklaceInitRef.current = false;
           }
         }
       }
@@ -708,7 +727,7 @@ export function useTryOn(): UseTryOnReturn {
       ctx.drawImage(offscreenRef.current!, 0, 0);
     }
 
-    // ── Phase F: prune Three.js slots for removed jewelry types ──────────
+    // ── Phase G: prune Three.js slots for removed jewelry types ──────────
     if (three) {
       const activeTypes = new Set(activeItemsRef.current.keys());
       if (!activeTypes.has('earring')) {
@@ -717,12 +736,15 @@ export function useTryOn(): UseTryOnReturn {
         pendulumL.current.reset();
         pendulumR.current.reset();
       }
-      if (!activeTypes.has('necklace')) three.removeJewelry('necklace');
+      if (!activeTypes.has('necklace')) {
+        three.removeNecklaceChain();
+        pbdNecklaceInitRef.current = false;
+      }
       // Ring and bangle slots auto-removed inside their branches when invisible.
 
-      // Fix 4: throttle Three.js bloom — run full EffectComposer every
-      // BLOOM_THROTTLE frames, renderer-only on off-frames (no bloom passes).
-      three.render(ctx, frameCountRef.current % BLOOM_THROTTLE === 0);
+      // Throttle Three.js bloom: full EffectComposer every BLOOM_THROTTLE frames.
+      // Pass dt so gem shader time uniforms animate correctly.
+      three.render(ctx, frameCountRef.current % BLOOM_THROTTLE === 0, dt);
     }
 
     // ── Close segmentation masks to free GPU memory ───────────────────────

@@ -59,7 +59,13 @@
       "WebFetch(domain:commons.wikimedia.org)",
       "WebFetch(domain:upload.wikimedia.org)",
       "WebFetch(domain:pngtree.com)",
-      "WebFetch(domain:collectionapi.metmuseum.org)"
+      "WebFetch(domain:collectionapi.metmuseum.org)",
+      "WebFetch(domain:www.mirrar.com)",
+      "WebFetch(domain:trillion.jewelry)",
+      "WebFetch(domain:webgi.dev)",
+      "WebFetch(domain:arpost.co)",
+      "Bash(node_modules/.bin/tsc --noEmit --skipLibCheck)",
+      "Read(//tmp/**)"
     ]
   }
 }
