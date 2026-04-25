@@ -44,23 +44,23 @@ function drawSingleEarring(
   img: ImageBitmap,
   anchor: EarringTransform['left'],
 ): void {
-  if (!anchor.visible) return;
+  if (!anchor.visible || anchor.scale <= 0) return;
 
-  const { x, y, scale, rotation } = anchor;
+  const { x, y, scale, rotation, alpha } = anchor;
 
-  // Maintain original aspect ratio; height = scale px
-  const aspect     = img.width / img.height;
-  const drawH      = scale;
-  const drawW      = drawH * aspect;
+  const aspect = img.width / img.height;
+  const drawH  = scale;
+  const drawW  = drawH * aspect;
 
   ctx.save();
-  ctx.imageSmoothingEnabled  = true;
+  ctx.imageSmoothingEnabled = true;
   (ctx as CanvasRenderingContext2D).imageSmoothingQuality = 'high';
+  ctx.globalAlpha = Math.min(1, Math.max(0, alpha ?? 1));
 
   ctx.translate(x, y);
   ctx.rotate(rotation);
 
-  // Draw centred on anchor
+  // Earring hangs downward from the lobe anchor — centred horizontally
   ctx.drawImage(img, -drawW / 2, 0, drawW, drawH);
 
   ctx.restore();

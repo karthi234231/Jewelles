@@ -33,6 +33,7 @@ export function useFaceMesh(): UseFaceMeshReturn {
             delegate: 'GPU',
           },
           outputFaceBlendshapes: false,
+          outputFacialTransformationMatrixes: true,
           runningMode: 'VIDEO',
           numFaces: 1,
         });

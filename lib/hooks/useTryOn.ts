@@ -94,6 +94,11 @@ export function useTryOn(): UseTryOnReturn {
   const offscreenRef = useRef<OffscreenCanvas | null>(null);
   const maskCanvasRef = useRef<OffscreenCanvas | null>(null);
 
+  // EMA smoothing for earring anchors (reduces landmark jitter)
+  const EMA_ALPHA = 0.35;
+  const emaLeft  = useRef({ x: 0, y: 0, init: false });
+  const emaRight = useRef({ x: 0, y: 0, init: false });
+
   // Multi-item: ref holds assets + loaded images; state holds just assets for UI
   const activeItemsRef = useRef<Map<JewelryType, { asset: TryOnAsset; img: ImageBitmap }>>(new Map());
 
@@ -218,7 +223,30 @@ export function useTryOn(): UseTryOnReturn {
         if (type === 'earring') {
           const lm = faceResult?.faceLandmarks?.[0];
           if (lm) {
-            const transform = engines.computeEarringTransform(lm, w, h);
+            // Extract 4×4 transform matrix for yaw-based alpha
+            const rawMatrix = faceResult?.facialTransformationMatrixes?.[0]?.data;
+            const matrix = rawMatrix ? new Float32Array(rawMatrix) : null;
+            const transform = engines.computeEarringTransform(lm, w, h, matrix);
+
+            // EMA smoothing — eliminates landmark jitter
+            if (transform.left.visible) {
+              if (!emaLeft.current.init) { emaLeft.current = { x: transform.left.x, y: transform.left.y, init: true }; }
+              else {
+                emaLeft.current.x = EMA_ALPHA * transform.left.x + (1 - EMA_ALPHA) * emaLeft.current.x;
+                emaLeft.current.y = EMA_ALPHA * transform.left.y + (1 - EMA_ALPHA) * emaLeft.current.y;
+              }
+              transform.left.x = emaLeft.current.x;
+              transform.left.y = emaLeft.current.y;
+            }
+            if (transform.right.visible) {
+              if (!emaRight.current.init) { emaRight.current = { x: transform.right.x, y: transform.right.y, init: true }; }
+              else {
+                emaRight.current.x = EMA_ALPHA * transform.right.x + (1 - EMA_ALPHA) * emaRight.current.x;
+                emaRight.current.y = EMA_ALPHA * transform.right.y + (1 - EMA_ALPHA) * emaRight.current.y;
+              }
+              transform.right.x = emaRight.current.x;
+              transform.right.y = emaRight.current.y;
+            }
 
             // Draw earrings on an offscreen canvas so we can apply hair mask
             if (!offscreenRef.current || offscreenRef.current.width !== w || offscreenRef.current.height !== h) {

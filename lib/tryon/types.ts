@@ -34,12 +34,14 @@ export interface EarringAnchor {
   x: number;
   /** Canvas pixel Y of the anchor point */
   y: number;
-  /** Uniform scale relative to a reference earring size */
+  /** Height in pixels the earring image should be rendered at */
   scale: number;
   /** Rotation in radians (positive = clockwise) */
   rotation: number;
   /** Whether this anchor is currently reliable enough to render */
   visible: boolean;
+  /** Opacity 0–1 — reduced when ear is on far side of turned head */
+  alpha: number;
 }
 
 export interface EarringTransform {
