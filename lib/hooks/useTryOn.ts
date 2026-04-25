@@ -10,6 +10,7 @@ import type { TryOnAsset, TryOnState, JewelryType } from '@/lib/tryon/types';
 import type { FaceLandmarkerResult, HandLandmarkerResult } from '@mediapipe/tasks-vision';
 import { useFaceMesh } from './useFaceMesh';
 import { useHandLandmarks } from './useHandLandmarks';
+import { usePoseLandmarks } from './usePoseLandmarks';
 import { useCamera } from './useCamera';
 import { useSegmenter } from './useSegmenter';
 
@@ -84,6 +85,7 @@ export function useTryOn(): UseTryOnReturn {
   const { videoRef, isReady, error: camError, start, stop, dimensions } = useCamera();
   const { detect: detectFace, isLoaded: faceLoaded } = useFaceMesh();
   const { detect: detectHand, isLoaded: handLoaded } = useHandLandmarks();
+  const { detect: detectPose, isLoaded: poseLoaded } = usePoseLandmarks();
   const { segment, isLoaded: segIsLoaded } = useSegmenter();
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -212,6 +214,12 @@ export function useTryOn(): UseTryOnReturn {
         faceResult = detectFace(video, ts);
       }
 
+      // Detect pose for necklace shoulder landmarks
+      let poseResult = null;
+      if (activeItemsRef.current.has('necklace') && poseLoaded.current) {
+        poseResult = detectPose(video, ts);
+      }
+
       // Detect hand once if any hand-based types are active
       const needsHand = activeItemsRef.current.has('ring') || activeItemsRef.current.has('bangle');
       let handResult: HandLandmarkerResult | null = null;
@@ -275,7 +283,8 @@ export function useTryOn(): UseTryOnReturn {
         } else if (type === 'necklace') {
           const lm = faceResult?.faceLandmarks?.[0];
           if (lm) {
-            const transform = engines.computeNecklaceTransform(lm, w, h);
+            const poseLm = poseResult?.landmarks?.[0] ?? null;
+            const transform = engines.computeNecklaceTransform(lm, w, h, poseLm);
             engines.drawNecklace(ctx, img, transform);
           }
         } else if (type === 'ring') {
@@ -310,7 +319,7 @@ export function useTryOn(): UseTryOnReturn {
     }
 
     rafIdRef.current = requestAnimationFrame(renderFrame);
-  }, [detectFace, detectHand, faceLoaded, handLoaded, videoRef, segment, segIsLoaded]);
+  }, [detectFace, detectHand, detectPose, faceLoaded, handLoaded, poseLoaded, videoRef, segment, segIsLoaded]);
 
   const startCamera = useCallback(async () => {
     setState(s => ({ ...s, isLoading: true, error: null }));
