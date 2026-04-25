@@ -15,7 +15,7 @@
  * browser and Worker execution contexts.
  */
 
-import type { EarringTransform, NecklaceTransform, RingTransform } from './types';
+import type { EarringTransform, NecklaceTransform, RingTransform, BangleTransform } from './types';
 
 // ─── Shared type alias ────────────────────────────────────────────────────────
 
@@ -165,5 +165,33 @@ export function drawNecklace(
   // Draw centred on the bounding-box centre
   ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
 
+  ctx.restore();
+}
+
+// ─── Bangle ───────────────────────────────────────────────────────────────────
+
+/**
+ * Draw a bangle image centred on the wrist placement point.
+ *
+ * The bangle image is stretched to `transform.width` pixels wide while
+ * maintaining its aspect ratio, then rotated to follow the wrist axis.
+ */
+export function drawBangle(
+  ctx: AnyCtx,
+  img: ImageBitmap,
+  transform: BangleTransform,
+): void {
+  if (!transform.visible) return;
+  const { x, y, width, rotation } = transform;
+  const aspect = img.width / img.height;
+  const drawW = width;
+  const drawH = drawW / aspect;
+
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  (ctx as CanvasRenderingContext2D).imageSmoothingQuality = 'high';
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
   ctx.restore();
 }

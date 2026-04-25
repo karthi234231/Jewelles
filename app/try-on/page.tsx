@@ -5,6 +5,7 @@
 import { useCallback } from 'react';
 import type { TryOnAsset } from '@/lib/tryon/types';
 import { useTryOn } from '@/lib/hooks/useTryOn';
+import { useCart } from '@/context/CartContext';
 import TryOnCamera from '@/components/tryon/TryOnCamera';
 import TryOnSelector from '@/components/tryon/TryOnSelector';
 import TryOnControls from '@/components/tryon/TryOnControls';
@@ -18,23 +19,37 @@ export default function TryOnPage() {
     isLoading,
     error,
     fps,
-    mode,
+    activeItems,
     startCamera,
     stopCamera,
-    setAsset,
-    setMode,
+    setItem,
     downloadSnapshot,
     shareSnapshot,
   } = useTryOn();
 
+  const { addToCart } = useCart();
+
   const handleSelectAsset = useCallback(
     (asset: TryOnAsset) => {
-      setMode(asset.type);
-      setAsset(asset);
+      setItem(asset);
       if (!isActive) startCamera();
     },
-    [isActive, setAsset, setMode, startCamera]
+    [isActive, setItem, startCamera]
   );
+
+  const handleAddToCart = useCallback(() => {
+    for (const asset of activeItems.values()) {
+      if (asset.productId) {
+        addToCart({
+          id: asset.productId,
+          name: asset.name,
+          price: asset.price ?? 0,
+          image: asset.imageUrl,
+          qty: 1,
+        });
+      }
+    }
+  }, [activeItems, addToCart]);
 
   return (
     <div className={styles.tryonPage}>
@@ -61,7 +76,7 @@ export default function TryOnPage() {
 
         {/* Jewelry selector */}
         <TryOnSelector
-          selectedAsset={mode.asset}
+          activeItems={activeItems}
           onSelect={handleSelectAsset}
         />
       </main>
@@ -72,13 +87,13 @@ export default function TryOnPage() {
         onStop={stopCamera}
         onDownload={downloadSnapshot}
         onShare={shareSnapshot}
-        selectedName={mode.asset?.name}
-        selectedProductId={mode.asset?.productId}
+        onAddToCart={handleAddToCart}
+        activeItems={activeItems}
       />
 
       {/* Tip */}
       <p className={styles.tryonTip}>
-        For best results: good lighting, face camera straight-on, keep hand steady for rings
+        For best results: good lighting, face camera straight-on, keep hand steady for rings and bangles
       </p>
     </div>
   );

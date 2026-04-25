@@ -26,16 +26,19 @@ const STATIC_ASSETS: TryOnAsset[] = [
   { id: 's8', name: 'Gold Pendant', type: 'necklace', imageUrl: '/tryon/necklaces/pendant-gold.svg', price: 9200, metal: 'gold' },
   { id: 's9', name: 'Gold Chain', type: 'necklace', imageUrl: '/tryon/necklaces/chain-gold.svg', price: 6800, metal: 'gold' },
   { id: 's10', name: 'Statement Pendant', type: 'necklace', imageUrl: '/tryon/necklaces/pendant-large.svg', price: 14500, metal: 'gold' },
+  { id: 's11', name: 'Gold Bangle', type: 'bangle', imageUrl: '/tryon/bangles/bangle-gold.svg', price: 5500, metal: 'gold' },
+  { id: 's12', name: 'Diamond Bangle', type: 'bangle', imageUrl: '/tryon/bangles/bangle-diamond.svg', price: 12000, metal: 'gold' },
+  { id: 's13', name: 'Beaded Bangle', type: 'bangle', imageUrl: '/tryon/bangles/bangle-beaded.svg', price: 3800, metal: 'gold' },
 ];
 
-const CATEGORIES: JewelryType[] = ['earring', 'ring', 'necklace'];
+const CATEGORIES: JewelryType[] = ['earring', 'ring', 'necklace', 'bangle'];
 
 interface Props {
-  selectedAsset: TryOnAsset | null;
+  activeItems: Map<JewelryType, TryOnAsset>;
   onSelect: (asset: TryOnAsset) => void;
 }
 
-export default function TryOnSelector({ selectedAsset, onSelect }: Props) {
+export default function TryOnSelector({ activeItems, onSelect }: Props) {
   const [assets, setAssets] = useState<TryOnAsset[]>(STATIC_ASSETS);
   const [activeCategory, setActiveCategory] = useState<JewelryType>('earring');
 
@@ -93,31 +96,41 @@ export default function TryOnSelector({ selectedAsset, onSelect }: Props) {
 
       {/* Item grid */}
       <div className={styles.selectorGrid}>
-        {filtered.map(asset => (
-          <button
-            key={asset.id}
-            className={`${styles.selectorItem} ${selectedAsset?.id === asset.id ? styles.selectorItemActive : ''}`}
-            onClick={() => onSelect(asset)}
-            aria-label={`Try on ${asset.name}`}
-          >
-            <div className={styles.selectorThumb}>
-              <Image
-                src={asset.thumbnailUrl ?? asset.imageUrl}
-                alt={asset.name}
-                width={80}
-                height={80}
-                style={{ objectFit: 'contain' }}
-                unoptimized
-              />
-            </div>
-            <span className={styles.selectorName}>{asset.name}</span>
-            {asset.price && (
-              <span className={styles.selectorPrice}>
-                ₹{asset.price.toLocaleString('en-IN')}
-              </span>
-            )}
-          </button>
-        ))}
+        {filtered.map(asset => {
+          const isActive = activeItems.get(asset.type)?.id === asset.id;
+          return (
+            <button
+              key={asset.id}
+              className={`${styles.selectorItem} ${isActive ? styles.selectorItemActive : ''}`}
+              onClick={() => onSelect(asset)}
+              aria-label={`Try on ${asset.name}`}
+            >
+              <div className={styles.selectorThumb}>
+                {isActive && (
+                  <div className={styles.selectorCheckmark} aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C5A059" strokeWidth="3">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </div>
+                )}
+                <Image
+                  src={asset.thumbnailUrl ?? asset.imageUrl}
+                  alt={asset.name}
+                  width={80}
+                  height={80}
+                  style={{ objectFit: 'contain' }}
+                  unoptimized
+                />
+              </div>
+              <span className={styles.selectorName}>{asset.name}</span>
+              {asset.price && (
+                <span className={styles.selectorPrice}>
+                  ₹{asset.price.toLocaleString('en-IN')}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

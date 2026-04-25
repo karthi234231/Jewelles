@@ -251,6 +251,7 @@
 }
 
 .selectorThumb {
+  position: relative;
   width: 72px;
   height: 72px;
   background: rgba(255, 255, 255, 0.05);
@@ -359,4 +360,31 @@
   opacity: 0.9;
   color: #1c080a;
   border-color: transparent;
+}
+
+.controlBtnCart {
+  background: linear-gradient(135deg, #832729, #5c1618);
+  border-color: transparent;
+  color: #f8f6ed;
+  font-weight: 700;
+}
+.controlBtnCart:hover {
+  opacity: 0.9;
+  color: #f8f6ed;
+  border-color: transparent;
+}
+
+/* ── SELECTOR CHECKMARK ──────────────────────── */
+.selectorCheckmark {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(28, 8, 10, 0.75);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
 }

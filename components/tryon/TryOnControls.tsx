@@ -1,30 +1,43 @@
 'use client';
 // components/tryon/TryOnControls.tsx
-// Bottom action bar — stop, download, share buttons.
+// Bottom action bar — stop, download, share, add-to-cart buttons.
 
 import styles from '@/styles/tryon/tryon.module.css';
+import type { TryOnAsset, JewelryType } from '@/lib/tryon/types';
 
 interface Props {
   isActive: boolean;
   onStop: () => void;
   onDownload: () => void;
   onShare: () => void;
-  selectedName?: string;
-  selectedProductId?: string;
+  onAddToCart: () => void;
+  activeItems: Map<JewelryType, TryOnAsset>;
 }
 
-export default function TryOnControls({ isActive, onStop, onDownload, onShare, selectedName, selectedProductId }: Props) {
+export default function TryOnControls({ isActive, onStop, onDownload, onShare, onAddToCart, activeItems }: Props) {
   if (!isActive) return null;
+
+  const itemsArray = Array.from(activeItems.values());
+  const count = itemsArray.length;
+  const hasProductId = itemsArray.some(a => a.productId);
+  const firstWithProduct = itemsArray.find(a => a.productId);
+
+  let wearingLabel: string | null = null;
+  if (count === 1) {
+    wearingLabel = `Wearing: ${itemsArray[0].name}`;
+  } else if (count > 1) {
+    wearingLabel = `Wearing: ${count} items`;
+  }
 
   return (
     <div className={styles.controls}>
-      {selectedName && (
-        <span className={styles.controlsLabel}>Wearing: {selectedName}</span>
+      {wearingLabel && (
+        <span className={styles.controlsLabel}>{wearingLabel}</span>
       )}
       <div className={styles.controlsBtns}>
-        {selectedProductId && (
+        {firstWithProduct && (
           <a
-            href={`/products/${selectedProductId}`}
+            href={`/product/${firstWithProduct.productId}`}
             className={`${styles.controlBtn} ${styles.controlBtnShop}`}
             aria-label="View product"
           >
@@ -35,6 +48,21 @@ export default function TryOnControls({ isActive, onStop, onDownload, onShare, s
             </svg>
             Shop This
           </a>
+        )}
+
+        {hasProductId && (
+          <button
+            className={`${styles.controlBtn} ${styles.controlBtnCart}`}
+            onClick={onAddToCart}
+            aria-label="Add to cart"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            Add to Cart
+          </button>
         )}
 
         <button

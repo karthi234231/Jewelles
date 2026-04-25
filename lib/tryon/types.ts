@@ -70,6 +70,14 @@ export interface NecklaceTransform {
   visible: boolean;
 }
 
+export interface BangleTransform {
+  x: number;       // canvas pixel X of wrist center (mirrored)
+  y: number;       // canvas pixel Y of wrist center
+  width: number;   // pixel width to render the bangle
+  rotation: number; // radians
+  visible: boolean;
+}
+
 // ─── Session / State Types ────────────────────────────────────────────────────
 
 export interface TryOnMode {
@@ -80,7 +88,7 @@ export interface TryOnMode {
 export interface TryOnState {
   isActive: boolean;
   isLoading: boolean;
-  mode: TryOnMode;
+  activeItems: Map<JewelryType, TryOnAsset>;
   error: string | null;
   /** Measured frames-per-second of the render loop */
   fps: number;

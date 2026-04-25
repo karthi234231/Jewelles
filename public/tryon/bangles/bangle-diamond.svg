@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" width="280" height="120">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d9a4"/>
+      <stop offset="40%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#e0f0ff"/>
+      <stop offset="100%" stop-color="#a0c8ff"/>
+    </linearGradient>
+    <filter id="s"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.4)"/></filter>
+  </defs>
+  <ellipse cx="140" cy="60" rx="120" ry="46" fill="none" stroke="url(#g1)" stroke-width="14" filter="url(#s)"/>
+  <!-- Diamond accents at top -->
+  <circle cx="140" cy="14" r="8" fill="url(#g2)" stroke="url(#g1)" stroke-width="1.5"/>
+  <circle cx="112" cy="17" r="6" fill="url(#g2)" stroke="url(#g1)" stroke-width="1.5"/>
+  <circle cx="168" cy="17" r="6" fill="url(#g2)" stroke="url(#g1)" stroke-width="1.5"/>
+</svg>

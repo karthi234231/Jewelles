@@ -1,11 +1,13 @@
 'use client';
 // lib/hooks/useTryOn.ts
 // Main orchestration hook — ties camera, FaceMesh, HandLandmarks, engines,
-// and renderer together into a single requestVideoFrameCallback loop.
+// and renderer together into a single requestAnimationFrame loop.
+// Supports multi-item stacking: multiple jewelry types active simultaneously.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MutableRefObject } from 'react';
 import type { TryOnAsset, TryOnState, JewelryType } from '@/lib/tryon/types';
+import type { FaceLandmarkerResult, HandLandmarkerResult } from '@mediapipe/tasks-vision';
 import { useFaceMesh } from './useFaceMesh';
 import { useHandLandmarks } from './useHandLandmarks';
 import { useCamera } from './useCamera';
@@ -14,6 +16,7 @@ import { useSegmenter } from './useSegmenter';
 type Engines = typeof import('@/lib/tryon/earringEngine') &
   typeof import('@/lib/tryon/ringEngine') &
   typeof import('@/lib/tryon/necklaceEngine') &
+  typeof import('@/lib/tryon/bangleEngine') &
   typeof import('@/lib/tryon/renderer');
 
 export interface UseTryOnReturn extends TryOnState {
@@ -21,8 +24,9 @@ export interface UseTryOnReturn extends TryOnState {
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   startCamera: () => Promise<void>;
   stopCamera: () => void;
-  setAsset: (asset: TryOnAsset | null) => void;
-  setMode: (type: JewelryType | null) => void;
+  setItem: (asset: TryOnAsset) => void;
+  removeItem: (type: JewelryType) => void;
+  clearItems: () => void;
   downloadSnapshot: () => void;
   shareSnapshot: () => Promise<void>;
 }
@@ -85,18 +89,18 @@ export function useTryOn(): UseTryOnReturn {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafIdRef = useRef<number | null>(null);
   const enginesRef = useRef<Engines | null>(null);
-  const jewelryImgRef = useRef<ImageBitmap | null>(null);
-  const assetRef = useRef<TryOnAsset | null>(null);
-  const modeTypeRef = useRef<JewelryType | null>(null);
   const frameCountRef = useRef(0);
   const fpsTimerRef = useRef(Date.now());
   const offscreenRef = useRef<OffscreenCanvas | null>(null);
   const maskCanvasRef = useRef<OffscreenCanvas | null>(null);
 
+  // Multi-item: ref holds assets + loaded images; state holds just assets for UI
+  const activeItemsRef = useRef<Map<JewelryType, { asset: TryOnAsset; img: ImageBitmap }>>(new Map());
+
   const [state, setState] = useState<TryOnState>({
     isActive: false,
     isLoading: false,
-    mode: { type: null, asset: null },
+    activeItems: new Map<JewelryType, TryOnAsset>(),
     error: null,
     fps: 0,
   });
@@ -104,55 +108,72 @@ export function useTryOn(): UseTryOnReturn {
   // Lazy-load engines (avoids SSR import issues)
   useEffect(() => {
     async function loadEngines() {
-      const [e, ri, n, r] = await Promise.all([
+      const [e, ri, n, b, r] = await Promise.all([
         import('@/lib/tryon/earringEngine'),
         import('@/lib/tryon/ringEngine'),
         import('@/lib/tryon/necklaceEngine'),
+        import('@/lib/tryon/bangleEngine'),
         import('@/lib/tryon/renderer'),
       ]);
-      enginesRef.current = { ...e, ...ri, ...n, ...r } as Engines;
+      enginesRef.current = { ...e, ...ri, ...n, ...b, ...r } as Engines;
     }
     loadEngines();
   }, []);
 
-  const setAsset = useCallback(async (asset: TryOnAsset | null) => {
-    assetRef.current = asset;
-    jewelryImgRef.current = null;
-
-    if (!asset) {
-      setState(s => ({ ...s, mode: { type: s.mode.type, asset: null } }));
+  const setItem = useCallback(async (asset: TryOnAsset) => {
+    // Toggle off if same item is already active for that type
+    const existing = activeItemsRef.current.get(asset.type);
+    if (existing && existing.asset.id === asset.id) {
+      activeItemsRef.current.delete(asset.type);
+      setState(s => {
+        const next = new Map(s.activeItems);
+        next.delete(asset.type);
+        return { ...s, activeItems: next };
+      });
       return;
     }
 
-    setState(s => ({ ...s, isLoading: true, mode: { type: asset.type, asset } }));
+    setState(s => ({ ...s, isLoading: true }));
     try {
-      // Use HTMLImageElement — createImageBitmap(blob) has poor SVG support cross-browser
       const img = new Image();
       await new Promise<void>((resolve, reject) => {
         img.onload = () => resolve();
         img.onerror = () => reject(new Error(`Failed to load: ${asset.imageUrl}`));
         img.src = asset.imageUrl;
       });
-      jewelryImgRef.current = await createImageBitmap(img);
-      setState(s => ({ ...s, isLoading: false }));
+      const bitmap = await createImageBitmap(img);
+
+      activeItemsRef.current.set(asset.type, { asset, img: bitmap });
+
+      setState(s => {
+        const next = new Map(s.activeItems);
+        next.set(asset.type, asset);
+        return { ...s, isLoading: false, activeItems: next };
+      });
     } catch (err) {
       console.error('[useTryOn] Failed to load jewelry image:', err);
       setState(s => ({ ...s, isLoading: false, error: 'Failed to load jewelry image' }));
     }
   }, []);
 
-  const setMode = useCallback((type: JewelryType | null) => {
-    modeTypeRef.current = type;
-    setState(s => ({ ...s, mode: { ...s.mode, type } }));
+  const removeItem = useCallback((type: JewelryType) => {
+    activeItemsRef.current.delete(type);
+    setState(s => {
+      const next = new Map(s.activeItems);
+      next.delete(type);
+      return { ...s, activeItems: next };
+    });
+  }, []);
+
+  const clearItems = useCallback(() => {
+    activeItemsRef.current.clear();
+    setState(s => ({ ...s, activeItems: new Map() }));
   }, []);
 
   const renderFrame = useCallback(() => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
     const engines = enginesRef.current;
-    const jewelry = jewelryImgRef.current;
-    const mode = modeTypeRef.current;
-    const asset = assetRef.current;
 
     if (!video || !canvas || !engines || video.readyState < 2) {
       rafIdRef.current = requestAnimationFrame(renderFrame);
@@ -176,57 +197,75 @@ export function useTryOn(): UseTryOnReturn {
     ctx.drawImage(video, -w, 0, w, h);
     ctx.restore();
 
-    if (jewelry && asset && mode) {
+    if (activeItemsRef.current.size > 0) {
       const ts = Math.floor(now);
 
-      if (mode === 'earring' && faceLoaded.current) {
-        const result = detectFace(video, ts);
-        const lm = result?.faceLandmarks?.[0];
-        if (lm) {
-          const transform = engines.computeEarringTransform(lm, w, h);
+      // Detect face once if any face-based types are active
+      const needsFace = activeItemsRef.current.has('earring') || activeItemsRef.current.has('necklace');
+      let faceResult: FaceLandmarkerResult | null = null;
+      if (needsFace && faceLoaded.current) {
+        faceResult = detectFace(video, ts);
+      }
 
-          // Draw earrings on an offscreen canvas so we can apply hair mask
-          if (!offscreenRef.current || offscreenRef.current.width !== w || offscreenRef.current.height !== h) {
-            offscreenRef.current = new OffscreenCanvas(w, h);
+      // Detect hand once if any hand-based types are active
+      const needsHand = activeItemsRef.current.has('ring') || activeItemsRef.current.has('bangle');
+      let handResult: HandLandmarkerResult | null = null;
+      if (needsHand && handLoaded.current) {
+        handResult = detectHand(video, ts);
+      }
+
+      for (const [type, { asset: _asset, img }] of activeItemsRef.current) {
+        if (type === 'earring') {
+          const lm = faceResult?.faceLandmarks?.[0];
+          if (lm) {
+            const transform = engines.computeEarringTransform(lm, w, h);
+
+            // Draw earrings on an offscreen canvas so we can apply hair mask
+            if (!offscreenRef.current || offscreenRef.current.width !== w || offscreenRef.current.height !== h) {
+              offscreenRef.current = new OffscreenCanvas(w, h);
+            }
+            const offCtx = offscreenRef.current.getContext('2d') as OffscreenCanvasRenderingContext2D;
+            offCtx.clearRect(0, 0, w, h);
+            engines.drawEarring(offCtx as unknown as CanvasRenderingContext2D, img, transform);
+
+            // Apply hair occlusion mask if segmenter is ready
+            if (segIsLoaded.current) {
+              const segResult = segment(video, ts);
+              if (segResult?.confidenceMasks?.[1]) {
+                const hairMask = segResult.confidenceMasks[1];
+                const maskData = hairMask.getAsFloat32Array();
+                applyHairMask(offCtx, maskData, maskCanvasRef, w, h);
+                for (const mask of segResult.confidenceMasks) {
+                  try { mask.close(); } catch {}
+                }
+              }
+            }
+
+            // Composite earring layer onto main canvas
+            ctx.drawImage(offscreenRef.current, 0, 0);
           }
-          const offCtx = offscreenRef.current.getContext('2d') as OffscreenCanvasRenderingContext2D;
-          offCtx.clearRect(0, 0, w, h);
-          engines.drawEarring(offCtx as unknown as CanvasRenderingContext2D, jewelry, transform);
-
-          // Apply hair occlusion mask if segmenter is ready
-          if (segIsLoaded.current) {
-            const segResult = segment(video, ts);
-            if (segResult?.confidenceMasks?.[1]) {
-              const hairMask = segResult.confidenceMasks[1];
-              const maskData = hairMask.getAsFloat32Array();
-              applyHairMask(offCtx, maskData, maskCanvasRef, w, h);
-              // Free all confidence masks to release GPU memory
-              for (const mask of segResult.confidenceMasks) {
-                try { mask.close(); } catch {}
+        } else if (type === 'necklace') {
+          const lm = faceResult?.faceLandmarks?.[0];
+          if (lm) {
+            const transform = engines.computeNecklaceTransform(lm, w, h);
+            engines.drawNecklace(ctx, img, transform);
+          }
+        } else if (type === 'ring') {
+          if (handResult?.landmarks?.length) {
+            for (const hand of handResult.landmarks) {
+              const transform = engines.computeRingTransform(hand, w, h);
+              if (transform.visible) {
+                engines.drawRing(ctx, img, transform);
               }
             }
           }
-
-          // Composite earring layer onto main canvas
-          ctx.drawImage(offscreenRef.current, 0, 0);
-        }
-      } else if (mode === 'necklace' && faceLoaded.current) {
-        const result = detectFace(video, ts);
-        const lm = result?.faceLandmarks?.[0];
-        if (lm) {
-          const transform = engines.computeNecklaceTransform(lm, w, h);
-          engines.drawNecklace(ctx, jewelry, transform);
-        }
-      }
-
-      if (mode === 'ring' && handLoaded.current) {
-        const result = detectHand(video, ts);
-        const hands = result?.landmarks;
-        if (hands?.length) {
-          for (const hand of hands) {
-            const transform = engines.computeRingTransform(hand, w, h);
-            if (transform.visible) {
-              engines.drawRing(ctx, jewelry, transform);
+        } else if (type === 'bangle') {
+          if (handResult?.landmarks?.length) {
+            for (const hand of handResult.landmarks) {
+              const transform = engines.computeBangleTransform(hand, w, h);
+              if (transform.visible) {
+                engines.drawBangle(ctx, img, transform);
+              }
             }
           }
         }
@@ -314,8 +353,9 @@ export function useTryOn(): UseTryOnReturn {
     canvasRef,
     startCamera,
     stopCamera,
-    setAsset,
-    setMode,
+    setItem,
+    removeItem,
+    clearItems,
     downloadSnapshot,
     shareSnapshot,
   };
