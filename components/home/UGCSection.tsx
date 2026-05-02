@@ -29,7 +29,7 @@ const UGC_POSTS: UGCPost[] = [
     id: "ugc-2",
     imageUrl:
       "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400&q=80",
-    caption: "Festival season ready ✨ #JOJEWELLS",
+    caption: "Festival season ready ✨ #Jewelles",
     handle: "@meena_k",
     productId: "idol-002",
     productName: "Silver Krishna Idol",
@@ -187,7 +187,7 @@ export default function UGCSection() {
             Seen on Our Customers
           </h2>
         </div>
-        <p className="ugc-subtitle">Tag us @jojewells to be featured</p>
+        <p className="ugc-subtitle">Tag us @jewelles to be featured</p>
       </header>
 
       <div className="ugc-masonry" role="feed" aria-label="Customer photos">

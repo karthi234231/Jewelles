@@ -11,7 +11,7 @@
 
 User uploads or takes a photo of any jewellery piece →  
 AI analyzes the image (shape, material, style, color) →  
-Returns ranked matches from JOJEWELLS product catalogue →  
+Returns ranked matches from Jewelles product catalogue →  
 User taps a match and buys it directly.
 
 ---

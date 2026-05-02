@@ -15,7 +15,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Priya Lakshmi",
     location: "Vijayawada",
     rating: 5,
-    text: "The silver Lakshmi idol I ordered is absolutely beautiful. The quality is outstanding and delivery was fast. Highly recommend JoJewells!",
+    text: "The silver Lakshmi idol I ordered is absolutely beautiful. The quality is outstanding and delivery was fast. Highly recommend Jewelles!",
     avatarColor: "#832729",
   },
   {

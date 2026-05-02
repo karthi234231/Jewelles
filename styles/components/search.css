@@ -477,3 +477,76 @@
   border-color: #832729;
   color: #fff;
 }
+
+/* ================================================
+   IMAGE SEARCH BUTTON
+   ================================================ */
+.search-image-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  margin-right: 2px;
+}
+.search-image-btn:hover {
+  color: #832729;
+  background-color: rgba(131, 39, 41, 0.07);
+}
+
+/* ================================================
+   IMAGE SEARCH COMING SOON POPUP
+   ================================================ */
+.search-img-coming-soon {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  border: 1.5px solid #F5C842;
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+  z-index: 1100;
+  text-align: center;
+  min-width: 220px;
+  animation: search-slide-down 0.18s ease both;
+}
+.search-img-soon-badge {
+  display: inline-block;
+  background: #F5C842;
+  color: #1a1a1a;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.search-img-coming-soon p {
+  font-size: 13px;
+  color: #555;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+.search-img-soon-close {
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.search-img-soon-close:hover {
+  background: #832729;
+}

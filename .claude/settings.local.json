@@ -65,7 +65,10 @@
       "WebFetch(domain:webgi.dev)",
       "WebFetch(domain:arpost.co)",
       "Bash(node_modules/.bin/tsc --noEmit --skipLibCheck)",
-      "Read(//tmp/**)"
+      "Read(//tmp/**)",
+      "Bash(xargs sed:*)",
+      "Bash(powershell:*)",
+      "Bash(powershell.exe:*)"
     ]
   }
 }

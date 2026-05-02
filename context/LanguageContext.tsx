@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { Locale, messages } from "@/lib/i18n/messages";
 
-const STORAGE_KEY = "jojewells_locale";
+const STORAGE_KEY = "jewelles_locale";
 const DEFAULT_LOCALE: Locale = "en";
 
 interface LanguageContextValue {

@@ -1,13 +1,13 @@
 # PERSONALIZATION_ENGINE — Feature Design Document
-**JOJEWELLS | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
+**Jewelles | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
 
 ---
 
 ## Executive Summary
 
-The JOJEWELLS Personalization Engine transforms the existing `ForYou` component — currently a local-storage-only, category-affinity model — into a production-grade recommendation system that incorporates collaborative filtering signals, server-side event persistence, real-time model inference, and a privacy-preserving architecture compliant with India's Digital Personal Data Protection (DPDP) Act 2023. The engine serves two goals: increasing session depth (pages per visit) and increasing add-to-cart conversion by surfacing items the user is statistically likely to buy, rather than items that merely belong to a vaguely browsed category.
+The Jewelles Personalization Engine transforms the existing `ForYou` component — currently a local-storage-only, category-affinity model — into a production-grade recommendation system that incorporates collaborative filtering signals, server-side event persistence, real-time model inference, and a privacy-preserving architecture compliant with India's Digital Personal Data Protection (DPDP) Act 2023. The engine serves two goals: increasing session depth (pages per visit) and increasing add-to-cart conversion by surfacing items the user is statistically likely to buy, rather than items that merely belong to a vaguely browsed category.
 
-For JOJEWELLS specifically, the product catalogue is small (currently <200 SKUs) but semantically rich: category, material (gold/silver/imitation), occasion (wedding/daily/festive), price tier, and visual style all carry strong signal. This means content-based filtering — using product attributes rather than user-to-user similarity — will outperform collaborative filtering until the platform reaches ~1,000 monthly active users with purchase history. The architecture is designed to begin with content-based + behavioural signals (Phase 1), layer in collaborative filtering via pgvector embeddings (Phase 2), and introduce server-side A/B testing for recommendation variants (Phase 3). The existing `useRecommendations` hook and `ForYou` component are preserved and progressively enhanced without breaking changes.
+For Jewelles specifically, the product catalogue is small (currently <200 SKUs) but semantically rich: category, material (gold/silver/imitation), occasion (wedding/daily/festive), price tier, and visual style all carry strong signal. This means content-based filtering — using product attributes rather than user-to-user similarity — will outperform collaborative filtering until the platform reaches ~1,000 monthly active users with purchase history. The architecture is designed to begin with content-based + behavioural signals (Phase 1), layer in collaborative filtering via pgvector embeddings (Phase 2), and introduce server-side A/B testing for recommendation variants (Phase 3). The existing `useRecommendations` hook and `ForYou` component are preserved and progressively enhanced without breaking changes.
 
 ---
 

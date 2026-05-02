@@ -34,7 +34,7 @@ export default function CartPage() {
     const handleCheckoutClick = () => {
         const phoneNumber = "9553627999";
 
-        let message = `🛍️ *New Order — JOJEWELLS*\n\n`;
+        let message = `🛍️ *New Order — Jewelles*\n\n`;
         cartItems.forEach((item, i) => {
             message += `${i + 1}. *${item.name}* × ${item.qty}\n`;
             if (item.subtitle) message += `   _${item.subtitle}_\n`;

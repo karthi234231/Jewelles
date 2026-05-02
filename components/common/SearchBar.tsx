@@ -100,6 +100,7 @@ export default function SearchBar({ onClose, autoFocus = false }: SearchBarProps
   const [results, setResults] = useState<Product[]>([]);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showImageComingSoon, setShowImageComingSoon] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -225,6 +226,36 @@ export default function SearchBar({ onClose, autoFocus = false }: SearchBarProps
         aria-label="Search products"
         autoComplete="off"
       />
+
+      {/* Image search button */}
+      <button
+        className="search-image-btn"
+        onClick={() => setShowImageComingSoon(true)}
+        aria-label="Search by image (coming soon)"
+        type="button"
+        title="Image search — coming soon"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+          <circle cx="12" cy="13" r="4" />
+        </svg>
+      </button>
+
+      {/* Image search coming-soon popup */}
+      {showImageComingSoon && (
+        <div className="search-img-coming-soon" role="status">
+          <span className="search-img-soon-badge">Coming Soon</span>
+          <p>Image search is on its way! Search by text for now.</p>
+          <button
+            className="search-img-soon-close"
+            onClick={() => setShowImageComingSoon(false)}
+            type="button"
+            aria-label="Dismiss"
+          >
+            Got it
+          </button>
+        </div>
+      )}
 
       {/* Clear button */}
       {query.length > 0 && (

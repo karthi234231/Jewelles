@@ -1,0 +1,111 @@
+/* =============================================
+   Admin Login Page
+   ============================================= */
+
+.admin-login-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d1a1b 50%, #1a1a1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-login-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.admin-login-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.admin-login-logo-je     { color: #832729; }
+.admin-login-logo-welles { color: #C5A059; }
+
+.admin-login-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 32px;
+}
+
+.admin-login-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  letter-spacing: 0.02em;
+}
+
+.admin-input {
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 15px;
+  color: #111;
+  background: #fafafa;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+.admin-input:focus {
+  border-color: #832729;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(131, 39, 41, 0.1);
+}
+.admin-input::placeholder { color: #c4c4c4; }
+
+.admin-login-btn {
+  background: #832729;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.1s;
+}
+.admin-login-btn:hover:not(:disabled) { background: #6b1f21; }
+.admin-login-btn:active:not(:disabled) { transform: scale(0.99); }
+.admin-login-btn:disabled {
+  background: #c4a0a1;
+  cursor: not-allowed;
+}

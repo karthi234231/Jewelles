@@ -1,0 +1,159 @@
+/* =============================================
+   Admin Dashboard
+   ============================================= */
+
+.dash { max-width: 960px; }
+
+.dash-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 28px;
+  font-family: var(--font-heading, 'Playfair Display', serif);
+}
+
+/* ---- STAT CARDS ---- */
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.dash-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  border: 1px solid #f0f0f0;
+}
+
+.dash-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dash-card-icon--maroon { background: #fdf0f0; color: #832729; }
+.dash-card-icon--gold   { background: #fef9ec; color: #C5A059; }
+.dash-card-icon--green  { background: #f0fdf4; color: #16a34a; }
+.dash-card-icon--orange { background: #fff7ed; color: #ea580c; }
+
+.dash-card-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #888;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dash-card-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #111;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+.dash-review-badge {
+  font-size: 11px;
+  font-weight: 600;
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* ---- SECTION ---- */
+.dash-section { margin-top: 8px; }
+
+.dash-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 16px;
+}
+
+.dash-empty {
+  background: #fff;
+  border: 1px dashed #e0e0e0;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+/* ---- TABLE ---- */
+.dash-table-wrap {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.dash-table thead tr {
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dash-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.dash-table td {
+  padding: 14px 16px;
+  color: #333;
+  border-bottom: 1px solid #f9f9f9;
+  vertical-align: middle;
+}
+
+.dash-table tr:last-child td { border-bottom: none; }
+.dash-table tbody tr:hover { background: #fafafa; }
+
+.dash-order-id { font-family: monospace; font-size: 12px; color: #666; }
+.dash-date     { font-size: 12px; color: #888; }
+
+/* Status pills */
+.dash-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
+}
+.status-pending   { background: #fff7ed; color: #ea580c; }
+.status-paid      { background: #f0fdf4; color: #16a34a; }
+.status-shipped   { background: #eff6ff; color: #2563eb; }
+.status-delivered { background: #f0fdf4; color: #15803d; }
+.status-cancelled { background: #fef2f2; color: #dc2626; }
+
+@media (max-width: 768px) {
+  .dash-cards { grid-template-columns: repeat(2, 1fr); }
+  .dash-table-wrap { overflow-x: auto; }
+}

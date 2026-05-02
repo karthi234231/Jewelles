@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 /** Base URL resolved from env, falling back to production domain. */
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jojewells.com";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jewelles.com";
 
 /**
  * Generates the robots.txt for the site.

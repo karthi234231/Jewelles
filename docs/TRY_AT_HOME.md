@@ -1,13 +1,13 @@
 # TRY_AT_HOME — Feature Design Document
-**JOJEWELLS | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
+**Jewelles | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
 
 ---
 
 ## Executive Summary
 
-The "Try at Home" feature allows JOJEWELLS customers in serviceable pincodes to book a home trial appointment for up to 5 pieces of jewellery. A trained JOJEWELLS executive visits the customer's address with the physical items during the selected time slot. The customer may try the pieces, decide what to purchase, and pay on the spot via UPI or cash. Unselected items are returned. This feature directly addresses the highest-friction barrier in online jewellery commerce: the customer's inability to physically assess weight, finish, and fit before committing ₹3,000–₹30,000.
+The "Try at Home" feature allows Jewelles customers in serviceable pincodes to book a home trial appointment for up to 5 pieces of jewellery. A trained Jewelles executive visits the customer's address with the physical items during the selected time slot. The customer may try the pieces, decide what to purchase, and pay on the spot via UPI or cash. Unselected items are returned. This feature directly addresses the highest-friction barrier in online jewellery commerce: the customer's inability to physically assess weight, finish, and fit before committing ₹3,000–₹30,000.
 
-For JOJEWELLS, which is based out of Bhimavaram (Andhra Pradesh) and serves a local and regional customer base, home trials are operationally feasible within a 25-km radius. The feature will drive significant conversion lift for high-value items (necklace sets, bridal jewellery) where online images are insufficient for purchase confidence. The system must handle the full lifecycle: slot availability management, inventory soft-reservation (preventing the same piece from being booked for two simultaneous trials), WhatsApp-based confirmations, and cancellation/rescheduling with appropriate notice periods. All booking data lives in Supabase with RLS ensuring customers can only see their own appointments.
+For Jewelles, which is based out of Bhimavaram (Andhra Pradesh) and serves a local and regional customer base, home trials are operationally feasible within a 25-km radius. The feature will drive significant conversion lift for high-value items (necklace sets, bridal jewellery) where online images are insufficient for purchase confidence. The system must handle the full lifecycle: slot availability management, inventory soft-reservation (preventing the same piece from being booked for two simultaneous trials), WhatsApp-based confirmations, and cancellation/rescheduling with appropriate notice periods. All booking data lives in Supabase with RLS ensuring customers can only see their own appointments.
 
 ---
 
@@ -619,7 +619,7 @@ Message to customer (wa.me link):
 
 Hello {customerName}! 
 
-Your JOJEWELLS Home Trial is confirmed.
+Your Jewelles Home Trial is confirmed.
 
 Booking Ref: TRY-20260501-7K3M
 Date: 1 May 2026
@@ -634,17 +634,17 @@ Our executive will arrive at your doorstep during the slot.
 You can try the pieces and pay only for what you love (UPI/Cash).
 
 Need to reschedule or cancel?
-Visit: https://jojewells.com/trial/manage/TRY-20260501-7K3M
+Visit: https://jewelles.com/trial/manage/TRY-20260501-7K3M
 
 Or reply "CANCEL TRY-20260501-7K3M" to this message.
 
-JOJEWELLS — Jewellery, Delivered to Your Door
+Jewelles — Jewellery, Delivered to Your Door
 ```
 
 ### 2-Hour Reminder (automated via Supabase cron + pg_notify)
 
 ```
-Hi {customerName}, your JOJEWELLS home trial is in 2 hours!
+Hi {customerName}, your Jewelles home trial is in 2 hours!
 Time: 10:00 AM | Ref: TRY-20260501-7K3M
 Our executive {executiveName} will call before arriving.
 ```

@@ -86,7 +86,7 @@ export default function BlogIndexPage() {
     <main className="blog-page page-with-bottom-nav">
       {/* Hero */}
       <section className="blog-hero">
-        <span className="blog-hero-eyebrow">JOJEWELLS Journal</span>
+        <span className="blog-hero-eyebrow">Jewelles Journal</span>
         <h1>Jewelry Care &amp; Style Guides</h1>
         <p className="blog-hero-desc">
           Expert tips on caring for your jewelry, seasonal style inspiration, and

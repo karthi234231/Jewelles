@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import products from "@/app/utils/products.json";
 
 /** Base URL resolved from env, falling back to production domain. */
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jojewells.com";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jewelles.com";
 
 /**
  * Generates the XML sitemap for the entire site, covering static pages,

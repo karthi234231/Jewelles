@@ -1,15 +1,15 @@
-# JOJEWELLS — Competitive Analysis
+# Jewelles — Competitive Analysis
 ### Indian Jewellery E-Commerce Benchmarking Report
 **Prepared:** April 2026  
 **Author:** Product Strategy Research  
-**Scope:** 8 major Indian jewellery e-commerce competitors vs. JOJEWELLS feature set  
+**Scope:** 8 major Indian jewellery e-commerce competitors vs. Jewelles feature set  
 **Purpose:** Identify every meaningful product gap and prioritize implementation
 
 ---
 
 ## Table of Contents
 1. [Executive Summary](#1-executive-summary)
-2. [JOJEWELLS Current Feature Baseline](#2-jojewells-current-feature-baseline)
+2. [Jewelles Current Feature Baseline](#2-jewelles-current-feature-baseline)
 3. [Competitor Profiles](#3-competitor-profiles)
    - 3.1 CaratLane
    - 3.2 Tanishq / Tata
@@ -21,14 +21,14 @@
    - 3.8 Melorra
 4. [Master Gap Analysis](#4-master-gap-analysis)
 5. [Priority Matrix (Ranked)](#5-priority-matrix-ranked)
-6. [JOJEWELLS Competitive Advantages](#6-jojewells-competitive-advantages)
+6. [Jewelles Competitive Advantages](#6-jewelles-competitive-advantages)
 7. [Strategic Recommendations](#7-strategic-recommendations)
 
 ---
 
 ## 1. Executive Summary
 
-JOJEWELLS operates as a small-format boutique jewellery e-commerce PWA targeting customers in Bhimavaram, Andhra Pradesh. Its core strengths are a WhatsApp-native checkout flow, PWA installability, a multilingual interface, and a loyalty/coupon system. These are genuinely good for its context.
+Jewelles operates as a small-format boutique jewellery e-commerce PWA targeting customers in Bhimavaram, Andhra Pradesh. Its core strengths are a WhatsApp-native checkout flow, PWA installability, a multilingual interface, and a loyalty/coupon system. These are genuinely good for its context.
 
 However, when benchmarked against India's top jewellery e-commerce platforms, **43 meaningful feature gaps** exist. The most damaging to conversion are:
 
@@ -38,11 +38,11 @@ However, when benchmarked against India's top jewellery e-commerce platforms, **
 4. **No order tracking** — customers have no visibility after WhatsApp order
 5. **No user accounts with order history** — every purchase starts from zero
 
-The good news: JOJEWELLS already has several features that competitors lack or do poorly — Telugu language support, visual search (in development), and WhatsApp-first ordering are genuine regional advantages. The goal is to fill trust and payment gaps without losing the boutique, local feel that differentiates JOJEWELLS from faceless national chains.
+The good news: Jewelles already has several features that competitors lack or do poorly — Telugu language support, visual search (in development), and WhatsApp-first ordering are genuine regional advantages. The goal is to fill trust and payment gaps without losing the boutique, local feel that differentiates Jewelles from faceless national chains.
 
 ---
 
-## 2. JOJEWELLS Current Feature Baseline
+## 2. Jewelles Current Feature Baseline
 
 ### Confirmed Built and Live
 | Feature | Notes |
@@ -98,7 +98,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 **Target:** Urban, digital-native Indian women, 25–40  
 **Positioning:** "For the modern Indian woman" — contemporary, aspirational, accessible luxury
 
-#### Key Features JOJEWELLS Lacks
+#### Key Features Jewelles Lacks
 
 **Try-At-Home Program**
 - Customer selects up to 5 products online
@@ -213,7 +213,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 **Target:** Mass-premium, trust-driven, all age groups, Tier 1-2 cities  
 **Positioning:** "The most trusted jewellery brand in India"
 
-#### Key Features JOJEWELLS Lacks
+#### Key Features Jewelles Lacks
 
 **Golden Harvest Scheme (Gold Savings Plan)**
 - Customer deposits a fixed monthly amount (₹2,000–₹50,000)
@@ -221,7 +221,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 - Can be redeemed only at Tanishq stores for jewellery
 - Digital enrollment on website, physical fulfillment
 - This drives extraordinary repeat engagement and lifetime value
-- Equivalent for JOJEWELLS: a WhatsApp-managed layaway/savings scheme
+- Equivalent for Jewelles: a WhatsApp-managed layaway/savings scheme
 
 **Exchange Program**
 - "Exchange your old gold" — walk in with old jewellery, get assessed, buy new at reduced price
@@ -300,7 +300,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 **Target:** Digital-native, millennial women, premium segment  
 **Positioning:** "Fine jewellery, simplified"
 
-#### Key Features JOJEWELLS Lacks
+#### Key Features Jewelles Lacks
 
 **Product Comparison Tool**
 - Checkbox on product cards: "Compare"
@@ -380,7 +380,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 **Target:** Conservative, premium, South Indian, diaspora  
 **Positioning:** "World's 6th largest jewellery retailer"
 
-#### Key Features JOJEWELLS Lacks
+#### Key Features Jewelles Lacks
 
 **Gold Scheme / Advance Purchase Scheme**
 - Multiple savings schemes online: Monthly Gold Savings, Advance Purchase Plan
@@ -436,7 +436,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 **Target:** Conservative, value-conscious, pan-India mass premium  
 **Positioning:** "Your trust, our tradition"
 
-#### Key Features JOJEWELLS Lacks
+#### Key Features Jewelles Lacks
 
 **My Kalyan App (Separate App)**
 - Loyalty app with distinct features from the main website
@@ -488,7 +488,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 **Target:** Maharashtra/Pune stronghold, premium conservative buyers  
 **Positioning:** "188 years of trust" — heritage positioning
 
-#### Key Features JOJEWELLS Lacks
+#### Key Features Jewelles Lacks
 
 **Heritage Storytelling**
 - "Since 1832" isn't just a tagline — every product page includes a brief note on the craft tradition
@@ -497,7 +497,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 
 **Traditional Occasion-Based Collections (Maharashtra-specific)**
 - Collections for Ganapati Utsav, Navratri, Gudi Padwa — specific to Maharashtra calendar
-- Similar regional opportunity for JOJEWELLS: Ugadi, Sankranti, Dasara (Andhra-specific)
+- Similar regional opportunity for Jewelles: Ugadi, Sankranti, Dasara (Andhra-specific)
 - Content and collection strategy tied to the local festival calendar, not generic Indian festivals
 
 **Live Auction / Flash Events**
@@ -510,7 +510,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 - WhatsApp catalog integrated (actual WhatsApp Business Catalog, not just WhatsApp number)
 - Product photos and prices inside WhatsApp
 - "Add to Cart" within WhatsApp Catalog (for orders submitted directly in WhatsApp)
-- This is different from JOJEWELLS's approach: PNG uses WhatsApp's native catalog, not a web app checkout
+- This is different from Jewelles's approach: PNG uses WhatsApp's native catalog, not a web app checkout
 
 **Store-Within-Store Model**
 - Partnerships with jewellery brands (Tanishq, international brands)
@@ -525,7 +525,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 **Target:** Urban millennials, digital-first, contemporary design  
 **Positioning:** "Contemporary jewellery for the modern woman"
 
-#### Key Features JOJEWELLS Lacks
+#### Key Features Jewelles Lacks
 
 **"Lab Grown Diamonds" Section**
 - Dedicated LGD (Lab Grown Diamond) section with full education content
@@ -582,13 +582,13 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 **Target:** Working women, daily-wear, contemporary, metropolitan  
 **Positioning:** "Jewellery for everyday you"
 
-#### Key Features JOJEWELLS Lacks
+#### Key Features Jewelles Lacks
 
 **"Everyday Wearable" Category (Positioning)**
 - Their entire product strategy targets daily-wear: office, casual, travel
 - "Lightweight" and "under 2 grams" filters prominent
 - This is a category that CaratLane and Tanishq don't own well
-- JOJEWELLS equivalent: position a "Daily Wear" section for Bhimavaram working women
+- Jewelles equivalent: position a "Daily Wear" section for Bhimavaram working women
 
 **Metal Tone Switcher (best-in-class)**
 - On every product page: toggle between Yellow Gold / Rose Gold / Silver / Two-Tone
@@ -600,7 +600,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 - Upload a photo of your outfit (saree, kurti, western)
 - AI identifies the outfit type and dominant color
 - Returns matching jewellery recommendations from their catalogue
-- Closest competitor to JOJEWELLS's visual search but from the other direction
+- Closest competitor to Jewelles's visual search but from the other direction
 
 **Subscription Box**
 - "Melorra Box" — monthly curated jewellery subscription
@@ -653,7 +653,7 @@ The good news: JOJEWELLS already has several features that competitors lack or d
 
 ## 4. Master Gap Analysis
 
-Every feature present at 2+ major competitors that JOJEWELLS currently lacks, with attribution and impact scoring.
+Every feature present at 2+ major competitors that Jewelles currently lacks, with attribution and impact scoring.
 
 ### Payment & Finance Gaps
 
@@ -677,7 +677,7 @@ Every feature present at 2+ major competitors that JOJEWELLS currently lacks, wi
 | **Certificate Download (post-purchase)** | CaratLane, Malabar | MEDIUM | Medium | PDF authenticity certificate emailed after purchase |
 | **Video on Product Pages** | BlueStone, Tanishq, Melorra | HIGH | Easy (content is the cost) | Every competitor has product videos; yours doesn't |
 | **Live Chat (human)** | CaratLane, Tanishq | HIGH | Hard | Start with extended-hours WhatsApp response; add Tidio/Intercom later |
-| **Chatbot (FAQ + product reco)** | Melorra, Candere | HIGH | Medium | JOJEWELLS has Claude API already — this is buildable in days |
+| **Chatbot (FAQ + product reco)** | Melorra, Candere | HIGH | Medium | Jewelles has Claude API already — this is buildable in days |
 | **Video Consultation Booking** | Tanishq, Malabar | MEDIUM | Medium | WhatsApp Video Call booking — already available via WhatsApp |
 | **"X people bought this today" (verified)** | CaratLane, Melorra | MEDIUM | Easy | Currently simulated; connect to real order count |
 
@@ -701,7 +701,7 @@ Every feature present at 2+ major competitors that JOJEWELLS currently lacks, wi
 |-----|----------------------|----------------|--------------------------|-------|
 | **Working Loyalty Points Backend** | ALL 8 | HIGH | Hard | UI exists; needs Supabase backend + actual earning/redemption |
 | **Tiered Loyalty Program** | CaratLane, Melorra, Candere | MEDIUM | Hard | Silver/Gold/Platinum with real benefits per tier |
-| **Gold Savings / Monthly Scheme** | Tanishq, Malabar, Kalyan | HIGH | Hard | "JoSavings" — monthly ₹500-5000 plan, JOJEWELLS adds ₹X bonus on completion |
+| **Gold Savings / Monthly Scheme** | Tanishq, Malabar, Kalyan | HIGH | Hard | "JoSavings" — monthly ₹500-5000 plan, Jewelles adds ₹X bonus on completion |
 | **Birthday/Anniversary Rewards** | Melorra, CaratLane, Candere | MEDIUM | Easy | Collect DOB at account creation; auto-trigger double points or discount email |
 | **Price Drop Push Notifications** | CaratLane, Melorra | HIGH | Medium | Wishlist + Web Push API → notify when wishlisted item drops in price |
 | **Referral Program** | Candere, Melorra | MEDIUM | Medium | "Refer a friend, both get ₹200 off" — generate shareable code from account |
@@ -814,9 +814,9 @@ These should be implemented in the next 2-4 weeks. Each is a meaningful conversi
 
 ---
 
-## 6. JOJEWELLS Competitive Advantages
+## 6. Jewelles Competitive Advantages
 
-Features JOJEWELLS has that most competitors do NOT have well:
+Features Jewelles has that most competitors do NOT have well:
 
 | Advantage | Status | Competitor Status |
 |-----------|--------|-------------------|
@@ -827,15 +827,15 @@ Features JOJEWELLS has that most competitors do NOT have well:
 | **AI recommendation engine** | Live | CaratLane has sophisticated version; Melorra has quiz-based |
 | **PWA (installable web app)** | Live | None of the competitors have a high-quality PWA |
 | **Wishlist sharing via URL** | Live | Only CaratLane has a shareable registry |
-| **Pincode delivery checker** | Live | All have it; JOJEWELLS has it correctly implemented |
-| **BIS hallmark badges on product page** | Live | All have it; JOJEWELLS implements it cleanly |
+| **Pincode delivery checker** | Live | All have it; Jewelles has it correctly implemented |
+| **BIS hallmark badges on product page** | Live | All have it; Jewelles implements it cleanly |
 | **Offline browsing capability** | Live | No competitor has offline product browsing |
 
 **The boutique local advantage that no national brand can match:**
-- JOJEWELLS can offer same-day or next-day delivery in Bhimavaram — no national player can match 2-hour delivery
+- Jewelles can offer same-day or next-day delivery in Bhimavaram — no national player can match 2-hour delivery
 - Personal WhatsApp relationship with customers — national brands are faceless
 - Telugu-language WhatsApp communication is more natural and trustworthy than Hindi-default national brands
-- Local SEO: JOJEWELLS should own "jewellery shop Bhimavaram" and every variation of it
+- Local SEO: Jewelles should own "jewellery shop Bhimavaram" and every variation of it
 
 ---
 
@@ -847,7 +847,7 @@ Features JOJEWELLS has that most competitors do NOT have well:
 The gap between WhatsApp checkout and a real payment gateway costs real sales every day. Urban customers, young buyers, and anyone sharing a product link to a friend won't complete a WhatsApp order. Razorpay enables: UPI, cards, NetBanking, wallets, EMI, BNPL — all in one integration. The implementation plan already exists in `memory/project_razorpay.md`.
 
 **2. Surface the Return Policy Everywhere**
-BlueStone's "30-day return" messaging is on their homepage hero, product page above the fold, cart page, and checkout. JOJEWELLS likely has a policy but it's buried. Add a trust bar to every product page: "✓ 7-day easy returns | ✓ BIS Hallmark | ✓ Bhimavaram Delivery."
+BlueStone's "30-day return" messaging is on their homepage hero, product page above the fold, cart page, and checkout. Jewelles likely has a policy but it's buried. Add a trust bar to every product page: "✓ 7-day easy returns | ✓ BIS Hallmark | ✓ Bhimavaram Delivery."
 
 **3. WhatsApp Business Catalog**
 This is free, takes 2 hours, and puts your products inside WhatsApp natively. It's the single highest-leverage action for your customer demographic. Your customers browse WhatsApp more than they browse your website.
@@ -865,7 +865,7 @@ After a customer sends a WhatsApp order, they go dark. Build a simple Supabase-b
 
 ### The Bhimavaram-Specific Opportunity
 
-No national brand is genuinely competing for "jewellery shop Bhimavaram" customers. They're optimized for Hyderabad, Bangalore, and Mumbai. JOJEWELLS can own:
+No national brand is genuinely competing for "jewellery shop Bhimavaram" customers. They're optimized for Hyderabad, Bangalore, and Mumbai. Jewelles can own:
 
 - **Local SEO:** City + neighbourhood + specific streets — "jewellery shop near Clock Tower Bhimavaram," "gold jewellery Bhimavaram Andhra Pradesh"
 - **Telugu-language product descriptions:** Write your product copy in Telugu and serve it as the default for Bhimavaram-area IP addresses
@@ -875,7 +875,7 @@ No national brand is genuinely competing for "jewellery shop Bhimavaram" custome
 
 ### The One Differentiator Worth Doubling Down On
 
-**Telugu-first experience.** No national jewellery brand has a genuinely good Telugu experience. Kalyan has translated their website but it's clearly a translation afterthought — not designed for Telugu speakers. JOJEWELLS has the language switcher live. Go further:
+**Telugu-first experience.** No national jewellery brand has a genuinely good Telugu experience. Kalyan has translated their website but it's clearly a translation afterthought — not designed for Telugu speakers. Jewelles has the language switcher live. Go further:
 
 - Make Telugu the default for Andhra Pradesh visitors (detect by IP or browser locale)
 - Write original Telugu product descriptions (not Google Translate)
@@ -883,13 +883,13 @@ No national brand is genuinely competing for "jewellery shop Bhimavaram" custome
 - Telugu WhatsApp template messages
 - Telugu-language Google Ads targeting Bhimavaram, West Godavari district
 
-This would make JOJEWELLS the only Telugu-native jewellery e-commerce experience in the market — a genuine first-mover advantage that national brands will be slow to copy.
+This would make Jewelles the only Telugu-native jewellery e-commerce experience in the market — a genuine first-mover advantage that national brands will be slow to copy.
 
 ---
 
 ## Appendix: Feature Checklist by Competitor
 
-| Feature | CaratLane | Tanishq | BlueStone | Malabar | Kalyan | PNG | Candere | Melorra | JOJEWELLS |
+| Feature | CaratLane | Tanishq | BlueStone | Malabar | Kalyan | PNG | Candere | Melorra | Jewelles |
 |---------|-----------|---------|-----------|---------|--------|-----|---------|---------|-----------|
 | Payment gateway | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | EMI | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
@@ -928,6 +928,6 @@ This would make JOJEWELLS the only Telugu-native jewellery e-commerce experience
 
 ---
 
-*JOJEWELLS Internal Research Document — April 2026*  
+*Jewelles Internal Research Document — April 2026*  
 *Benchmarked against: CaratLane, Tanishq, BlueStone, Malabar Gold, Kalyan Jewellers, PNG Jewellers, Candere by Kalyan, Melorra*  
 *Data sources: Published competitor websites, app store reviews, UX teardowns, industry reports through August 2025*

@@ -1,4 +1,4 @@
-# JOJEWELLS — Next-Phase Feature Roadmap
+# Jewelles — Next-Phase Feature Roadmap
 ### Competitive Intelligence Report · April 2026
 > Benchmarked against: CaratLane, BlueStone, Tanishq, Kalyan Jewellers, Malabar Gold, Melorra
 
@@ -405,7 +405,7 @@
 **Implementation:**
 - Manual curation: collect 10–20 customer photos → store as JSON → render as masonry grid
 - Later: Instagram Basic Display API to pull tagged photos automatically
-- "Tag us @jojewells for a chance to be featured" CTA on order confirmation page
+- "Tag us @jewelles for a chance to be featured" CTA on order confirmation page
 
 **Priority:** 🟡 High · ⚙️ Low · 💰 Trust + Brand + Virality
 
@@ -433,7 +433,7 @@
 **What it is:** Every product page gets unique `<title>`, `<meta description>`, and Open Graph image tags for rich previews when shared on WhatsApp, Instagram, Twitter.
 
 **Why it matters:**
-- Currently all product pages likely share the same generic title "JOJEWELLS."
+- Currently all product pages likely share the same generic title "Jewelles."
 - When your WhatsApp buyers share a product link, it shows a rich preview with product name, price, and image — massively increases click-through.
 - Google also needs unique titles/descriptions to rank individual product pages.
 
@@ -698,4 +698,4 @@
 
 ---
 
-*Generated: April 2026 · JOJEWELLS Internal Roadmap · Not for distribution*
+*Generated: April 2026 · Jewelles Internal Roadmap · Not for distribution*

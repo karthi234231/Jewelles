@@ -259,7 +259,7 @@ function buildWhatsAppMessage(answers: QuizAnswers): string {
     `Metal: ${metalLabel}`,
   ].join("\n");
 
-  return `Hi! I used the Gift Finder on JOJEWELLS. My answers were:\n${answersText}\nCan you recommend something?`;
+  return `Hi! I used the Gift Finder on Jewelles. My answers were:\n${answersText}\nCan you recommend something?`;
 }
 
 // ─── Generic Option Button ────────────────────────────────────────────────────
@@ -328,7 +328,7 @@ function ResultProductCard({ matchScore, rank }: ProductCardProps) {
   const handleWhatsApp = () => {
     const phone = "9553627999";
     const msg =
-      `Hi! I found this on JOJEWELLS via Gift Finder:\n*${product.name}*\nPrice: ₹${product.price.toLocaleString("en-IN")}\nLink: ${window.location.origin}/product/${product.id}\n\nPlease confirm availability.`;
+      `Hi! I found this on Jewelles via Gift Finder:\n*${product.name}*\nPrice: ₹${product.price.toLocaleString("en-IN")}\nLink: ${window.location.origin}/product/${product.id}\n\nPlease confirm availability.`;
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
@@ -640,7 +640,7 @@ export default function GiftFinderPage() {
       <div className="gf-container">
         {/* Page Header */}
         <header className="gf-header">
-          <span className="gf-header-eyebrow">JOJEWELLS Gift Finder</span>
+          <span className="gf-header-eyebrow">Jewelles Gift Finder</span>
           <h1 className="gf-header-title">Find the Perfect Gift</h1>
           <p className="gf-header-subtitle">
             Answer 5 quick questions and we&apos;ll curate the best picks for you.

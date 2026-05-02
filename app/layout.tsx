@@ -1,15 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "@/styles/globals.css";
-import Footer from "@/components/layout/Footer";
-import Navbar from "@/components/layout/Navbar";
-import BottomNav from "@/components/layout/BottomNav";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { LanguageProvider } from "@/context/LanguageContext";
-import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
-import WhatsAppBtn from "@/components/layout/FloatingWhatsAppButton";
-import SplashProvider from "./loading"; // your splash provider
+import ConditionalLayout from "@/components/layout/ConditionalLayout";
+import SplashProvider from "./loading";
 import SkipLink from "@/components/common/SkipLink";
 
 const playfair = Playfair_Display({
@@ -23,13 +19,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "JOJEWELLS",
+  title: "Jewelles",
   description: "Timeless Jewellery Collection",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "JOJEWELLS",
+    title: "Jewelles",
   },
   formatDetection: { telephone: false },
 };
@@ -47,15 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SplashProvider>
             <WishlistProvider>
               <CartProvider>
-                <Navbar />
-                <div id="main-content">{children}</div>
-                <Footer />
-                <WhatsAppBtn />
-                <BottomNav />
-                {/* Floating language switcher — bottom-right, above BottomNav on mobile */}
-                <div className="lang-switcher-float">
-                  <LanguageSwitcher />
-                </div>
+                <ConditionalLayout>
+                  {children}
+                </ConditionalLayout>
               </CartProvider>
             </WishlistProvider>
           </SplashProvider>

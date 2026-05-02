@@ -44,7 +44,7 @@ const WhatsAppBtn = () => {
         e.currentTarget.style.backgroundColor = "#1a1a1a";
         e.currentTarget.style.color = "#d4af37";
       }}
-      aria-label="Contact JOJEWELLS on WhatsApp"
+      aria-label="Contact Jewelles on WhatsApp"
     >
       <svg
         width="24" // Smaller icon for a high-end look

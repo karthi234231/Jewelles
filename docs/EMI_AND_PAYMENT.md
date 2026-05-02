@@ -1,11 +1,11 @@
 # EMI_AND_PAYMENT — Feature Design Document
-**JOJEWELLS | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
+**Jewelles | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
 
 ---
 
 ## Executive Summary
 
-JOJEWELLS currently operates a WhatsApp-based checkout where the customer sends a cart summary via WhatsApp and the owner manually confirms orders. This is a zero-infrastructure approach that works at low volume but is the primary conversion bottleneck at scale: there is no payment capture, no order tracking, no fraud protection, and the checkout flow breaks entirely outside of business hours. This document specifies the complete payment infrastructure upgrade — from Razorpay integration (the primary gateway) through BNPL instruments (Simpl, LazyPay), UPI deep links, NetBanking, and Cash-on-Delivery.
+Jewelles currently operates a WhatsApp-based checkout where the customer sends a cart summary via WhatsApp and the owner manually confirms orders. This is a zero-infrastructure approach that works at low volume but is the primary conversion bottleneck at scale: there is no payment capture, no order tracking, no fraud protection, and the checkout flow breaks entirely outside of business hours. This document specifies the complete payment infrastructure upgrade — from Razorpay integration (the primary gateway) through BNPL instruments (Simpl, LazyPay), UPI deep links, NetBanking, and Cash-on-Delivery.
 
 The jewellery category in India has a specific payment dynamic: average order values (AOV) above ₹2,000 make BNPL highly relevant (Simpl and LazyPay cover up to ₹5,000 and ₹1,00,000 respectively), while COD remains critical for first-time buyers who do not yet trust the brand. The payment layer must be designed to handle the full Indian payment stack, be PCI DSS scope-reducing (tokenization via Razorpay Vault), and degrade gracefully back to WhatsApp if all payment APIs fail. Security is non-negotiable: jewellery businesses are high-value targets for payment fraud.
 
@@ -448,7 +448,7 @@ export function calculateEMI(principal: number, annualRate: number, tenure: numb
 
 ### Scope Reduction Strategy
 
-JOJEWELLS must **never** touch raw card numbers. The architecture achieves this through:
+Jewelles must **never** touch raw card numbers. The architecture achieves this through:
 
 1. **Razorpay.js hosted payment modal** — card entry happens inside Razorpay's iframe (their PCI scope, not ours)
 2. **Razorpay Vault** — recurring card payments use tokens, stored in `saved_payment_methods.razorpay_token_id`

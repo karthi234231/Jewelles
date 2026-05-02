@@ -1,11 +1,11 @@
 # PUSH_NOTIFICATIONS — Feature Design Document
-**JOJEWELLS | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
+**Jewelles | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
 
 ---
 
 ## Executive Summary
 
-Web Push Notifications are the highest-ROI re-engagement channel for e-commerce brands that cannot yet afford a native mobile app. For JOJEWELLS, a buyer who viewed a gold chain last week but did not purchase can be brought back with a single well-timed "Price dropped 15%" notification — without any recurring cost per notification. The Web Push API (supported in all modern browsers including Chrome, Firefox, Edge, and Safari 16.4+) enables JOJEWELLS to send notifications that appear in the OS notification centre, survive browser closure, and deep-link directly to the relevant product or order page.
+Web Push Notifications are the highest-ROI re-engagement channel for e-commerce brands that cannot yet afford a native mobile app. For Jewelles, a buyer who viewed a gold chain last week but did not purchase can be brought back with a single well-timed "Price dropped 15%" notification — without any recurring cost per notification. The Web Push API (supported in all modern browsers including Chrome, Firefox, Edge, and Safari 16.4+) enables Jewelles to send notifications that appear in the OS notification centre, survive browser closure, and deep-link directly to the relevant product or order page.
 
 The architecture proposed here is intentionally lightweight for a small-catalogue jewellery store: Supabase handles subscription storage and trigger logic, a Next.js API route handles subscription management and test sends, and Supabase scheduled functions handle bulk sends (restocks, new arrivals, sale announcements). The system enforces a hard rate limit of 2 notifications per user per day across all categories, respects per-category opt-out preferences, and handles iOS limitations honestly rather than pretending they do not exist. All notification content is personalised using the behaviour data from the Personalization Engine.
 
@@ -16,7 +16,7 @@ The architecture proposed here is intentionally lightweight for a small-catalogu
 1. **As a customer who viewed a product without buying**, I want to receive a push notification if that specific product's price drops by 10% or more, so that I am prompted to complete my purchase.
 2. **As a customer who added an item to their wishlist**, I want a notification when that item goes back in stock after being sold out, with a direct link to buy it.
 3. **As a customer**, I want granular control over which notification categories I receive (price drops / restocks / new arrivals / order updates), so that I only get relevant messages.
-4. **As a customer who opted into push notifications**, I want to be able to revoke permission entirely from within the JOJEWELLS app settings, without going to browser settings.
+4. **As a customer who opted into push notifications**, I want to be able to revoke permission entirely from within the Jewelles app settings, without going to browser settings.
 5. **As a customer who completed an order**, I want a WhatsApp confirmation AND a push notification when my order is dispatched, so that I get the update on whichever channel I am on.
 6. **As a customer on iOS using Safari**, I want a clear explanation of the iOS-specific steps required to enable push notifications (Add to Home Screen first), so that I am not confused.
 7. **As the store owner**, I want to send a "New collection arrived" push notification to all opted-in users, from an admin panel, with a preview before sending.
@@ -233,7 +233,7 @@ npx web-push generate-vapid-keys
 ```env
 NEXT_PUBLIC_VAPID_PUBLIC_KEY=BGk7...
 VAPID_PRIVATE_KEY=YZ3...
-VAPID_CONTACT_EMAIL=tech@jojewells.com
+VAPID_CONTACT_EMAIL=tech@jewelles.com
 ```
 
 ---
@@ -252,7 +252,7 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data.json();
   } catch {
-    data = { title: 'JOJEWELLS', body: event.data.text(), url: '/' };
+    data = { title: 'Jewelles', body: event.data.text(), url: '/' };
   }
 
   const options = {
@@ -544,7 +544,7 @@ if (iosNotInstalled) {
 │  1. Tap the Share button  ↑             │
 │  2. Scroll down and tap                 │
 │     "Add to Home Screen"                │
-│  3. Open JOJEWELLS from your            │
+│  3. Open Jewelles from your            │
 │     Home Screen                         │
 │  4. You'll be asked to allow            │
 │     notifications                       │

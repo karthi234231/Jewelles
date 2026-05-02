@@ -31,10 +31,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) {
-    return { title: "Article Not Found | JOJEWELLS Blog" };
+    return { title: "Article Not Found | Jewelles Blog" };
   }
   return {
-    title: `${post.title} | JOJEWELLS Blog`,
+    title: `${post.title} | Jewelles Blog`,
     description: post.excerpt.slice(0, 160),
   };
 }
@@ -148,7 +148,7 @@ export default async function BlogArticlePage({
         </div>
         <h1 className="blog-article-title">{post.title}</h1>
         <div className="blog-article-byline">
-          <span>JOJEWELLS Journal</span>
+          <span>Jewelles Journal</span>
           <span className="blog-article-byline-dot" aria-hidden="true">·</span>
           <span>{post.date}</span>
           {post.tags.slice(0, 2).map((tag) => (
@@ -191,7 +191,7 @@ export default async function BlogArticlePage({
         <section className="blog-shop-look" aria-label="Shop the Look">
           <h2 className="blog-shop-look-heading">Shop the Look</h2>
           <p className="blog-shop-look-sub">
-            Products featured or relevant to this article — available now at JOJEWELLS.
+            Products featured or relevant to this article — available now at Jewelles.
           </p>
           <div className="blog-related-products">
             {relatedProducts.map((product) => (

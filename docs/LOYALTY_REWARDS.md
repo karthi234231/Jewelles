@@ -1,13 +1,13 @@
 # LOYALTY_REWARDS — Feature Design Document
-**JOJEWELLS | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
+**Jewelles | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
 
 ---
 
 ## Executive Summary
 
-The JOJEWELLS Loyalty Rewards system is a tiered points programme designed to increase customer lifetime value (LTV) and repeat purchase rate — the two metrics that most directly determine whether a jewellery brand survives past its first cohort of buyers. Jewellery is a high-consideration, low-frequency purchase category: the average customer buys once and disappears unless there is a structural incentive to return. A well-designed loyalty programme solves the re-engagement problem by making every interaction — a purchase, a review, a referral — convert into a tangible future benefit that pulls the customer back.
+The Jewelles Loyalty Rewards system is a tiered points programme designed to increase customer lifetime value (LTV) and repeat purchase rate — the two metrics that most directly determine whether a jewellery brand survives past its first cohort of buyers. Jewellery is a high-consideration, low-frequency purchase category: the average customer buys once and disappears unless there is a structural incentive to return. A well-designed loyalty programme solves the re-engagement problem by making every interaction — a purchase, a review, a referral — convert into a tangible future benefit that pulls the customer back.
 
-For JOJEWELLS specifically, the programme is designed around the Indian cultural context of gifting and festival cycles (Diwali, Akshaya Tritiya, Dhanteras, weddings). Points earned in April should feel urgently redeemable before Diwali in October. The tier system (Silver → Gold → Platinum) mirrors the jewellery metals themselves — a deliberate naming choice that reinforces brand identity. Platinum members will receive early access to new collections and home trial priority slots, creating an aspirational tier that drives organic advocacy. The entire system is built on Supabase with Row Level Security, ensuring user data isolation without application-level middleware.
+For Jewelles specifically, the programme is designed around the Indian cultural context of gifting and festival cycles (Diwali, Akshaya Tritiya, Dhanteras, weddings). Points earned in April should feel urgently redeemable before Diwali in October. The tier system (Silver → Gold → Platinum) mirrors the jewellery metals themselves — a deliberate naming choice that reinforces brand identity. Platinum members will receive early access to new collections and home trial priority slots, creating an aspirational tier that drives organic advocacy. The entire system is built on Supabase with Row Level Security, ensuring user data isolation without application-level middleware.
 
 ---
 
@@ -541,7 +541,7 @@ interface RedeemResponse {
 ```typescript
 interface ReferralCodeResponse {
   code: string;          // e.g., "JOJE-PRIYA-3X7K"
-  shareUrl: string;      // https://jojewells.com/?ref=JOJE-PRIYA-3X7K
+  shareUrl: string;      // https://jewelles.com/?ref=JOJE-PRIYA-3X7K
   whatsappShareText: string;
 }
 ```

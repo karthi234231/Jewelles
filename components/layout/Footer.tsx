@@ -18,7 +18,7 @@ const Footer = () => {
         <div className="footer-grid">
           {/* Business Info */}
           <div>
-            <h3>JOJEWELLS</h3>
+            <h3>Jewelles</h3>
             <p className="text-gray-400">
               Sanjana Estates, Bhimavaram<br />
               Andhra Pradesh &ndash; 534202
@@ -99,7 +99,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="footer-bottom">
-          <p>&copy; 2026 JoJewells Luxury Brand. All rights reserved.</p>
+          <p>&copy; 2026 Jewelles Luxury Brand. All rights reserved.</p>
         </div>
       </div>
     </footer>

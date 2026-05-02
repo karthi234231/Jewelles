@@ -42,7 +42,7 @@ function decodeWishlist(encoded: string): SharedWishlistItem[] | null {
 
 function buildWhatsAppUrl(productName: string, price: number): string {
   const text = encodeURIComponent(
-    `Hi! I'd like to buy ${productName} as a gift. It's on the JOJEWELLS wishlist. Price: ₹${price.toLocaleString("en-IN")}`
+    `Hi! I'd like to buy ${productName} as a gift. It's on the Jewelles wishlist. Price: ₹${price.toLocaleString("en-IN")}`
   );
   return `https://wa.me/?text=${text}`;
 }
@@ -121,7 +121,7 @@ function SharedWishlistContent() {
     <div className="ws-page">
       {/* Hero */}
       <div className="ws-hero">
-        <p className="ws-hero-eyebrow">JOJEWELLS — Timeless Elegance</p>
+        <p className="ws-hero-eyebrow">Jewelles — Timeless Elegance</p>
         <h1 className="ws-hero-title">💛 {pageTitle}</h1>
         <p className="ws-hero-subtitle">
           A curated collection of beautiful jewellery, shared just for you.
@@ -216,4 +216,4 @@ export default function WishlistSharePage() {
 // Next.js. To set the page title, create a separate Server Component wrapper
 // (app/wishlist/share/layout.tsx) that exports metadata, or use next/head
 // inside the component. The title specified in the spec is:
-// "Wishlist | JOJEWELLS — Timeless Elegance"
+// "Wishlist | Jewelles — Timeless Elegance"

@@ -1,4 +1,4 @@
-# CSS Audit — JOJEWELLS E-Commerce App
+# CSS Audit — Jewelles E-Commerce App
 
 **Date:** 2026-04-23  
 **Auditor:** Senior UI/UX Engineer (CSS Audit Agent)  
@@ -1598,4 +1598,4 @@ These five changes have the highest visual and quality impact relative to implem
 
 ---
 
-*End of CSS Audit — JOJEWELLS · 2026-04-23*
+*End of CSS Audit — Jewelles · 2026-04-23*

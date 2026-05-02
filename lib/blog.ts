@@ -154,7 +154,7 @@ export const blogPosts: BlogPost[] = [
 <p>Measure your fingers in the afternoon or evening — fingers are slightly larger at these times due to natural swelling from daily activity. Avoid measuring first thing in the morning when fingers are at their smallest. If your knuckle is notably larger than the base of your finger, measure both and choose a size that fits over the knuckle comfortably. For wide band rings (above 6mm), go up half a size as wide bands feel tighter.</p>
 
 <h2>When Rings Don't Fit</h2>
-<p>If a ring is slightly too loose, a ring adjuster clip (easily available online for under ₹100) can solve the problem temporarily. If it's slightly too tight, a jeweler can professionally resize most silver and gold rings. At JOJEWELLS, we recommend messaging us on WhatsApp before placing any ring order — we'll help you confirm the right size based on your measurements.</p>`,
+<p>If a ring is slightly too loose, a ring adjuster clip (easily available online for under ₹100) can solve the problem temporarily. If it's slightly too tight, a jeweler can professionally resize most silver and gold rings. At Jewelles, we recommend messaging us on WhatsApp before placing any ring order — we'll help you confirm the right size based on your measurements.</p>`,
     coverImage: "/blog/cover-ring-sizing-guide-india.jpg",
     featured: false,
     tags: ["ring sizing", "Indian jewelry sizes", "buying guide", "online jewelry"],

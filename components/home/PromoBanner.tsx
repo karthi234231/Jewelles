@@ -34,7 +34,7 @@ export default function PromoBanner() {
             <div className="promo-overlay" />
 
             <div className="promo-brand">
-                <span>JOJEWELLS</span>
+                <span>Jewelles</span>
             </div>
         </section>
     );

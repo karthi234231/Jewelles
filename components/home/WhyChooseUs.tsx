@@ -47,7 +47,7 @@ export default function WhyChooseUs() {
   return (
     <section className="why-section">
       <h2 className="why-heading">
-        Why Choose <span>JoJewells?</span>
+        Why Choose <span>Jewelles?</span>
       </h2>
       <div className="why-grid">
         {FEATURES.map((feature) => (

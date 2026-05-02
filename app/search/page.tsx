@@ -77,8 +77,8 @@ function SearchPageInner() {
   /* Keep page title in sync */
   useEffect(() => {
     document.title = urlQuery
-      ? `Search: "${urlQuery}" — JOJEWELLS`
-      : "Search — JOJEWELLS";
+      ? `Search: "${urlQuery}" — Jewelles`
+      : "Search — Jewelles";
   }, [urlQuery]);
 
   return (

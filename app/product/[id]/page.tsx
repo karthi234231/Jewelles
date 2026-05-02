@@ -5,7 +5,7 @@ import ProductPage from "./ProductPage";
 import { ProductJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 /** Base URL resolved from env, falling back to production domain. */
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jojewells.com";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jewelles.com";
 
 // ─── Static params ────────────────────────────────────────────────────────────
 
@@ -37,7 +37,7 @@ export async function generateMetadata({
   if (!product) {
     // Return minimal metadata — the page render will call notFound().
     return {
-      title: "Product Not Found | JOJEWELLS",
+      title: "Product Not Found | Jewelles",
       description: "The product you are looking for could not be found.",
     };
   }
@@ -49,7 +49,7 @@ export async function generateMetadata({
     product.description?.trim() ||
     `${product.name} — ${product.subtitle ?? ""} | ${
       product.category ?? "Jewelry"
-    } collection at JOJEWELLS, Bhimavaram.`.trim();
+    } collection at Jewelles, Bhimavaram.`.trim();
 
   // Keywords: tokenise product name + fixed terms.
   const nameWords = product.name
@@ -62,7 +62,7 @@ export async function generateMetadata({
     ...(product.category ? [product.category] : []),
     "jewelry",
     "jewellery",
-    "JOJEWELLS",
+    "Jewelles",
     "Bhimavaram",
     "silver",
     "gold",
@@ -82,7 +82,7 @@ export async function generateMetadata({
     : [];
 
   return {
-    title: `${product.name} | JOJEWELLS — Timeless Elegance`,
+    title: `${product.name} | Jewelles — Timeless Elegance`,
     description,
     keywords,
     alternates: {
@@ -91,14 +91,14 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: canonicalUrl,
-      title: `${product.name} | JOJEWELLS — Timeless Elegance`,
+      title: `${product.name} | Jewelles — Timeless Elegance`,
       description,
-      siteName: "JOJEWELLS",
+      siteName: "Jewelles",
       images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.name} | JOJEWELLS — Timeless Elegance`,
+      title: `${product.name} | Jewelles — Timeless Elegance`,
       description,
       images: product.images[0] ? [product.images[0]] : [],
     },

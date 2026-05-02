@@ -1,13 +1,13 @@
 # REVIEW_AND_UGC — Feature Design Document
-**JOJEWELLS | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
+**Jewelles | Version 1.0 | Author: Engineering Team | Date: 2026-04-23**
 
 ---
 
 ## Executive Summary
 
-User-generated content — reviews, photos, and ratings — is the most credible marketing asset a small jewellery brand can possess. For JOJEWELLS, where customers cannot physically inspect pieces before buying, peer reviews substitute for the touch-and-feel experience that a physical store provides. A product with 12 genuine reviews and a 4.8-star average converts at significantly higher rates than the same product with no social proof — industry benchmarks suggest a 15–30% lift in add-to-cart rate at 5+ reviews. The current `ReviewSection` component already has a solid frontend implementation with star ratings, helpful voting, and a form — but it operates entirely in localStorage with seeded data. This document specifies the upgrade to a fully Supabase-backed system with verified purchase detection, photo/video upload, moderation, structured data for SEO, and an incentivised review programme tied to the Loyalty Rewards system.
+User-generated content — reviews, photos, and ratings — is the most credible marketing asset a small jewellery brand can possess. For Jewelles, where customers cannot physically inspect pieces before buying, peer reviews substitute for the touch-and-feel experience that a physical store provides. A product with 12 genuine reviews and a 4.8-star average converts at significantly higher rates than the same product with no social proof — industry benchmarks suggest a 15–30% lift in add-to-cart rate at 5+ reviews. The current `ReviewSection` component already has a solid frontend implementation with star ratings, helpful voting, and a form — but it operates entirely in localStorage with seeded data. This document specifies the upgrade to a fully Supabase-backed system with verified purchase detection, photo/video upload, moderation, structured data for SEO, and an incentivised review programme tied to the Loyalty Rewards system.
 
-The UGC strategy for JOJEWELLS is deliberately restrained: no anonymous spam, no unverified reviews from day one. Every review is stored, every submission is moderated (auto-approved if spam score is low), and photos are stored in Supabase Storage with virus scanning. The anti-spam system does not require ML at launch — a combination of text heuristics, rate limiting, and verified-purchase flags is sufficient for a catalogue of <200 products and a small, primarily regional customer base. Sentiment analysis and category-level analytics are Phase 2 additions once there is enough review volume.
+The UGC strategy for Jewelles is deliberately restrained: no anonymous spam, no unverified reviews from day one. Every review is stored, every submission is moderated (auto-approved if spam score is low), and photos are stored in Supabase Storage with virus scanning. The anti-spam system does not require ML at launch — a combination of text heuristics, rate limiting, and verified-purchase flags is sufficient for a catalogue of <200 products and a small, primarily regional customer base. Sentiment analysis and category-level analytics are Phase 2 additions once there is enough review volume.
 
 ---
 
@@ -637,13 +637,13 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     name: product.name,
     image: product.images,
     description: product.description,
-    brand: { '@type': 'Brand', name: 'JOJEWELLS' },
+    brand: { '@type': 'Brand', name: 'Jewelles' },
     offers: {
       '@type': 'Offer',
       price: product.price,
       priceCurrency: 'INR',
       availability: 'https://schema.org/InStock',
-      url: `https://jojewells.com/product/${params.id}`,
+      url: `https://jewelles.com/product/${params.id}`,
     },
     ...(summary.totalCount > 0 && {
       aggregateRating: {

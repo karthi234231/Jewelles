@@ -135,7 +135,7 @@ export default function OfflinePage() {
           letterSpacing: "0.05em",
         }}
       >
-        &copy; {new Date().getFullYear()} JOJEWELLS &mdash; Crafted with love
+        &copy; {new Date().getFullYear()} Jewelles &mdash; Crafted with love
       </p>
     </div>
   );

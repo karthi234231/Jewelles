@@ -1,7 +1,7 @@
 {
-    "name": "JOJEWELLS",
-    "short_name": "JOJEWELLS",
-    "description": "Discover exquisite jewellery collections at JOJEWELLS",
+    "name": "Jewelles",
+    "short_name": "Jewelles",
+    "description": "Discover exquisite jewellery collections at Jewelles",
     "start_url": "/",
     "display": "standalone",
     "orientation": "portrait",

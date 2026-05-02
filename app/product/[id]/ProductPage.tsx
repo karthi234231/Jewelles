@@ -129,7 +129,7 @@ export default function ProductPage({ product, relatedProducts }: ProductPagePro
   const handleShare = async () => {
     const shareData = {
       title: product.name,
-      text: `Check out ${product.name} at JoJewells!`,
+      text: `Check out ${product.name} at Jewelles!`,
       url: window.location.href,
     };
     if (navigator.share) {

@@ -7,7 +7,7 @@ const COUPONS: Record<string, { discount: number; type: "percent" | "flat"; labe
   WELCOME10: { discount: 10, type: "percent", label: "10% off" },
   DIWALI20: { discount: 20, type: "percent", label: "20% off" },
   FLAT100: { discount: 100, type: "flat", label: "₹100 off" },
-  JOJEWELLS: { discount: 15, type: "percent", label: "15% off" },
+  Jewelles: { discount: 15, type: "percent", label: "15% off" },
 };
 
 interface CouponInputProps {

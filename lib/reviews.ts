@@ -66,7 +66,7 @@ const SEED_REVIEWS: Omit<Review, 'id' | 'productId'>[] = [
   {
     reviewerName: 'Meena T.',
     rating: 5,
-    body: 'The craftsmanship is beautiful. Will definitely order again from JOJEWELLS. Highly recommend to anyone looking for quality jewelry.',
+    body: 'The craftsmanship is beautiful. Will definitely order again from Jewelles. Highly recommend to anyone looking for quality jewelry.',
     verifiedPurchase: false,
     helpfulCount: 5,
     createdAt: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),

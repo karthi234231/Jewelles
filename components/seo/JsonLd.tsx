@@ -11,7 +11,7 @@
 import type { JSX } from "react";
 
 /** Base URL resolved from env, falling back to production domain. */
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jojewells.com";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jewelles.com";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -85,7 +85,7 @@ export function ProductJsonLd({
     image: product.images,
     brand: {
       "@type": "Brand",
-      name: "JOJEWELLS",
+      name: "Jewelles",
     },
     offers: {
       "@type": "Offer",
@@ -105,7 +105,7 @@ export function ProductJsonLd({
     },
     seller: {
       "@type": "Organization",
-      name: "JOJEWELLS",
+      name: "Jewelles",
       url: BASE_URL,
     },
   };
@@ -139,8 +139,8 @@ export function WebsiteJsonLd(): JSX.Element {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "JOJEWELLS",
-    alternateName: "JoJewells — Timeless Elegance",
+    name: "Jewelles",
+    alternateName: "Jewelles — Timeless Elegance",
     url: BASE_URL,
     potentialAction: {
       "@type": "SearchAction",
@@ -167,9 +167,9 @@ export function WebsiteJsonLd(): JSX.Element {
  * @example
  * <BreadcrumbJsonLd
  *   items={[
- *     { name: "Home", url: "https://jojewells.com/" },
- *     { name: "Jhumkas", url: "https://jojewells.com/categories/jhumkas" },
- *     { name: "Royal Rajwadi Jhumka", url: "https://jojewells.com/product/jhumka-001" },
+ *     { name: "Home", url: "https://jewelles.com/" },
+ *     { name: "Jhumkas", url: "https://jewelles.com/categories/jhumkas" },
+ *     { name: "Royal Rajwadi Jhumka", url: "https://jewelles.com/product/jhumka-001" },
  *   ]}
  * />
  */

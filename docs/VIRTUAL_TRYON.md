@@ -1,7 +1,7 @@
 # AI Virtual Try-On for Jewellery
 ## A Deep Technical Research Paper for Production Development
 
-**Project:** JOJEWELLS E-Commerce Platform  
+**Project:** Jewelles E-Commerce Platform  
 **Classification:** Computer Vision · Generative AI · Real-Time Rendering · AR/XR  
 **Constraint:** Zero paid third-party AI APIs — fully self-hostable  
 **Research basis:** 40+ papers, 15+ open-source repositories, industry deployments  
@@ -1439,7 +1439,7 @@ export function useTryOn(asset: TryOnAsset | null) {
       if (!blob) return;
       const a = Object.assign(document.createElement("a"), {
         href: URL.createObjectURL(blob),
-        download: `jojewells-tryon-${Date.now()}.png`,
+        download: `jewelles-tryon-${Date.now()}.png`,
       });
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -1451,7 +1451,7 @@ export function useTryOn(asset: TryOnAsset | null) {
     canvasRef.current.toBlob(async blob => {
       if (!blob) return;
       await navigator.share({
-        title: "I tried this on at JOJEWELLS!",
+        title: "I tried this on at Jewelles!",
         files: [new File([blob], "tryon.png", { type: "image/png" })],
       });
     });
@@ -1489,7 +1489,7 @@ Clients: Gucci, Tiffany & Co., Graff, Dior, Chaumet. Tech: Advanced 3D rendering
 - **Endpoints:** Virtual Try-On, Product-to-Model, Face-to-Model, Model Create, Edit, Reframe, Image-to-Video, Background Remove
 - **Open-source comparison:** https://fashn.ai/blog/comparing-the-top-4-open-source-virtual-try-on-viton-models
 
-**Relevance:** FASHN AI demonstrates that diffusion-based try-on at production quality is achievable with 18M training pairs. For JOJEWELLS, we achieve similar quality self-hosted using IDM-VTON on 73K jewellery-specific pairs (CatVTON showed 73K is sufficient for apparel; jewellery is simpler geometrically).
+**Relevance:** FASHN AI demonstrates that diffusion-based try-on at production quality is achievable with 18M training pairs. For Jewelles, we achieve similar quality self-hosted using IDM-VTON on 73K jewellery-specific pairs (CatVTON showed 73K is sufficient for apparel; jewellery is simpler geometrically).
 
 ---
 
@@ -1613,7 +1613,7 @@ Training cost: 48h on single A100 (free on Colab TPU over 5 days)
 Inference: 15–25 steps DDIM, 3–8s on consumer GPU
 ```
 
-This approach produces results indistinguishable from real photography — no compositing artifacts, correct occlusion, correct lighting on skin. The convergence of CatVTON's radical simplification with jewellery-specific training data is the highest-impact direction for JOJEWELLS.
+This approach produces results indistinguishable from real photography — no compositing artifacts, correct occlusion, correct lighting on skin. The convergence of CatVTON's radical simplification with jewellery-specific training data is the highest-impact direction for Jewelles.
 
 ### 16.3 Gaussian Avatar for Full Try-On Preview
 

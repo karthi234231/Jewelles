@@ -142,7 +142,7 @@ function createWatermarkedCanvas(source: HTMLCanvasElement): HTMLCanvasElement {
   copyCtx.shadowColor   = 'rgba(0,0,0,0.6)';
   copyCtx.shadowBlur    = 6;
   copyCtx.fillStyle     = 'rgba(197,160,89,0.92)';
-  copyCtx.fillText('✦ JoJewells', source.width - 16, source.height - 16);
+  copyCtx.fillText('✦ Jewelles', source.width - 16, source.height - 16);
 
   return copy;
 }
@@ -809,7 +809,7 @@ export function useTryOn(): UseTryOnReturn {
     if (!canvas) return;
     const copy = createWatermarkedCanvas(canvas);
     const link = document.createElement('a');
-    link.download = 'jojewells-tryon.png';
+    link.download = 'jewelles-tryon.png';
     link.href     = copy.toDataURL('image/png');
     link.click();
   }, []);
@@ -822,14 +822,14 @@ export function useTryOn(): UseTryOnReturn {
     const copy = createWatermarkedCanvas(canvas);
     copy.toBlob(async blob => {
       if (!blob) return;
-      const file = new File([blob], 'jojewells-tryon.png', { type: 'image/png' });
+      const file = new File([blob], 'jewelles-tryon.png', { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'My JoJewells Try-On' });
+        await navigator.share({ files: [file], title: 'My Jewelles Try-On' });
       } else {
         const url = URL.createObjectURL(blob);
         const a   = document.createElement('a');
         a.href     = url;
-        a.download = 'jojewells-tryon.png';
+        a.download = 'jewelles-tryon.png';
         a.click();
         URL.revokeObjectURL(url);
       }

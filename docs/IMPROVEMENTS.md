@@ -1,4 +1,4 @@
-# JOJEWELLS — Deep Improvement Blueprint
+# Jewelles — Deep Improvement Blueprint
 > A comprehensive guide covering UI/UX enhancements, accessibility, and new feature ideas for the Jewelles luxury jewelry e-commerce PWA.
 
 ---
@@ -20,7 +20,7 @@
 
 ## 1. Project Summary
 
-**JOJEWELLS** is a luxury jewelry e-commerce Progressive Web App (PWA) built with:
+**Jewelles** is a luxury jewelry e-commerce Progressive Web App (PWA) built with:
 - **Next.js 16** (App Router, TypeScript)
 - **Tailwind CSS** + **Material UI**
 - **Firebase** (Auth), **localStorage** (Cart)
@@ -311,7 +311,7 @@ Design friendly, helpful empty states for:
 
 ## 4. Accessibility — All Age Groups
 
-> Making JOJEWELLS usable and enjoyable for users aged 15 to 70+
+> Making Jewelles usable and enjoyable for users aged 15 to 70+
 
 ### 4.1 Font Size & Readability
 
@@ -561,7 +561,7 @@ Replace hamburger menu with persistent bottom nav for mobile:
 
 **Enhanced WhatsApp message:**
 ```
-🛍️ *New Order from JOJEWELLS*
+🛍️ *New Order from Jewelles*
 
 Hello! I'd like to place the following order:
 
@@ -619,7 +619,7 @@ Multi-step checkout process before WhatsApp handoff:
 Each page should have:
 ```typescript
 export const metadata: Metadata = {
-  title: "Silver Ganesh Idol | Buy Online | JOJEWELLS",
+  title: "Silver Ganesh Idol | Buy Online | Jewelles",
   description: "Shop authentic sterling silver Ganesh idol...",
   openGraph: {
     images: [{ url: productImage }],
@@ -800,5 +800,5 @@ Simple admin panel (Firebase + protected route):
 ---
 
 *Document created: April 2026*
-*Project: JOJEWELLS Luxury Jewelry E-Commerce*
+*Project: Jewelles Luxury Jewelry E-Commerce*
 *Stack: Next.js 16, Tailwind CSS, Firebase, WhatsApp Checkout*
