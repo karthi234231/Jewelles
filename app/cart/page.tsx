@@ -32,7 +32,7 @@ export default function CartPage() {
     };
 
     const handleCheckoutClick = () => {
-        const phoneNumber = "9553627999";
+        const phoneNumber = "9963489861";
 
         let message = `🛍️ *New Order — Jewelles*\n\n`;
         cartItems.forEach((item, i) => {

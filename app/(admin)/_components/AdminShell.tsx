@@ -5,7 +5,7 @@ import AdminSidebar from './AdminSidebar'
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const isLogin = pathname === '/admin/login'
+  const isLogin = pathname === '/login'
 
   if (isLogin) return <>{children}</>
 

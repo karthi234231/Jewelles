@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { requireAdmin } from '@/lib/admin-auth'
 import { getServiceClient } from '@/lib/supabase'
 import '@/styles/admin/dashboard.css'
@@ -119,6 +120,22 @@ export default async function DashboardPage() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="dash-actions">
+        <Link href="/products/new" className="dash-action-btn dash-action-btn--primary">
+          Add New Product
+        </Link>
+        <Link href="/orders" className="dash-action-btn dash-action-btn--outline">
+          View All Orders
+        </Link>
+        <Link href="/reviews" className="dash-action-btn dash-action-btn--outline">
+          Manage Reviews
+          {stats.pendingReviews > 0 && (
+            <span className="dash-action-badge">{stats.pendingReviews}</span>
+          )}
+        </Link>
       </div>
 
       {/* Recent Orders */}

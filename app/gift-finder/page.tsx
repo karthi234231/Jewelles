@@ -326,7 +326,7 @@ function ResultProductCard({ matchScore, rank }: ProductCardProps) {
       : 0;
 
   const handleWhatsApp = () => {
-    const phone = "9553627999";
+    const phone = "9963489861";
     const msg =
       `Hi! I found this on Jewelles via Gift Finder:\n*${product.name}*\nPrice: ₹${product.price.toLocaleString("en-IN")}\nLink: ${window.location.origin}/product/${product.id}\n\nPlease confirm availability.`;
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
@@ -518,7 +518,7 @@ export default function GiftFinderPage() {
   // ── WhatsApp Stylist ────────────────────────────────────────────────────────
 
   const handleWhatsAppStylist = () => {
-    const phone = "9553627999";
+    const phone = "9963489861";
     const msg = buildWhatsAppMessage(answers);
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
   };

@@ -278,7 +278,7 @@ function RingContent() {
           Ask Us on WhatsApp
         </h3>
         <a
-          href="https://wa.me/919876543210?text=Hi%20Jewelles!%20I%20need%20help%20finding%20my%20ring%20size%20%F0%9F%92%8D"
+          href="https://wa.me/919963489861?text=Hi%20Jewelles!%20I%20need%20help%20finding%20my%20ring%20size%20%F0%9F%92%8D"
           className="sg-whatsapp-block"
           target="_blank"
           rel="noopener noreferrer"
@@ -357,7 +357,7 @@ function BangleContent() {
       <div className="sg-divider" aria-hidden="true" />
 
       <a
-        href="https://wa.me/919876543210?text=Hi%20Jewelles!%20I%20need%20help%20with%20my%20bangle%20size"
+        href="https://wa.me/919963489861?text=Hi%20Jewelles!%20I%20need%20help%20with%20my%20bangle%20size"
         className="sg-whatsapp-block"
         target="_blank"
         rel="noopener noreferrer"
@@ -387,7 +387,7 @@ function EarringContent() {
         Earrings at Jewelles use standard hook, stud, or hoop fittings — no
         sizing needed! If you have a specific requirement, feel free to{" "}
         <a
-          href="https://wa.me/919876543210?text=Hi%20Jewelles!%20I%20have%20a%20question%20about%20earrings"
+          href="https://wa.me/919963489861?text=Hi%20Jewelles!%20I%20have%20a%20question%20about%20earrings"
           target="_blank"
           rel="noopener noreferrer"
           style={{ color: "#832729", fontWeight: 600 }}

@@ -198,11 +198,9 @@ export default function UGCSection() {
 
       <div className="ugc-cta">
         <a
-          href="https://instagram.com/karthii_k1"
+          href="#"
           className="ugc-cta-btn"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Share your look on Instagram — opens Instagram"
+          aria-label="Share your look on Instagram"
         >
           <span className="ugc-cta-icon" aria-hidden="true">
             <InstagramIcon />

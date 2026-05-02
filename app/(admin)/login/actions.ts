@@ -21,11 +21,11 @@ export async function signIn(
 
   if (error) return 'Invalid credentials. Please try again.'
 
-  redirect('/admin/dashboard')
+  redirect('/dashboard')
 }
 
 export async function signOut() {
   const supabase = await createSupabaseServerClient()
   await supabase.auth.signOut()
-  redirect('/admin/login')
+  redirect('/login')
 }

@@ -155,7 +155,7 @@ export default function HowToOrderPage() {
             Browse Collections
           </Link>
           <a
-            href="https://wa.me/919999999999"
+            href="https://wa.me/919963489861"
             target="_blank"
             rel="noopener noreferrer"
             className="hto-cta-secondary"

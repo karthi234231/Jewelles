@@ -4,7 +4,7 @@ import React from "react";
 import "@/styles/fab.css";
 
 const WhatsAppBtn = () => {
-  const phoneNumber = "9553627999"; // Replace with your actual number (include country code, no + or spaces)
+  const phoneNumber = "9963489861"; // Replace with your actual number (include country code, no + or spaces)
   const message = "Hello! I'm interested in your jewellery collection."; // Optional pre-filled message
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;

@@ -1,0 +1,120 @@
+/* =============================================
+   Admin Reviews Page
+   ============================================= */
+
+.admin-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.admin-review-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #f0f0f0;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.admin-reviewer-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111;
+}
+
+.admin-review-stars {
+  color: #C5A059;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.admin-review-product {
+  font-size: 11px;
+  font-family: monospace;
+  color: #888;
+}
+
+.admin-review-body {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.admin-review-date {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.admin-review-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+/* Status badges */
+.admin-status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.admin-status-approved {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.admin-status-pending {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+/* Action buttons */
+.admin-review-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-btn-approve {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.admin-btn-approve:hover {
+  background: #dcfce7;
+}
+
+.admin-btn-delete {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.admin-btn-delete:hover {
+  background: #fee2e2;
+}

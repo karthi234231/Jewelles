@@ -117,7 +117,7 @@ export default function ProductPage({ product, relatedProducts }: ProductPagePro
   };
 
   const handleBuyNow = () => {
-    const phone = "9553627999";
+    const phone = "9963489861";
     const total = product.price + (giftWrap ? 50 : 0);
     const msg =
       `Hi! I'd like to buy:\n*${product.name}*\nPrice: ₹${product.price}` +
@@ -150,7 +150,7 @@ export default function ProductPage({ product, relatedProducts }: ProductPagePro
 
   const handleAskQuestion = () => {
     window.open(
-      `https://wa.me/9553627999?text=${encodeURIComponent(
+      `https://wa.me/9963489861?text=${encodeURIComponent(
         "Hi! I have a question about " + product.name
       )}`,
       "_blank"

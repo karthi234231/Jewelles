@@ -19,10 +19,6 @@ const Footer = () => {
           {/* Business Info */}
           <div>
             <h3>Jewelles</h3>
-            <p className="text-gray-400">
-              Sanjana Estates, Bhimavaram<br />
-              Andhra Pradesh &ndash; 534202
-            </p>
           </div>
 
           {/* Contact Info */}
@@ -31,15 +27,15 @@ const Footer = () => {
             <p className="text-gray-400 mb-2">
               Phone:{' '}
               <a
-                href="tel:+919553627999"
-                aria-label="Call us at +91 9553627999"
+                href="tel:+919963489861"
+                aria-label="Call us at +91 9963489861"
                 className="footer-tel-link"
               >
-                +91 9553627999
+                +91 9963489861
               </a>
             </p>
             <a
-              href="https://wa.me/919553627999"
+              href="https://wa.me/919963489861"
               target="_blank"
               rel="noopener noreferrer"
               className="contact-btn"
@@ -68,11 +64,9 @@ const Footer = () => {
           <div>
             <h3>Follow Us</h3>
             <a
-              href="https://instagram.com/karthii_k1"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
               className="footer-instagram-link"
-              aria-label="Follow us on Instagram @karthii_k1"
+              aria-label="Follow us on Instagram"
             >
               {/* Instagram icon */}
               <svg
