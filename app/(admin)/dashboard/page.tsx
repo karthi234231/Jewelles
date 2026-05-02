@@ -2,6 +2,14 @@ import { requireAdmin } from '@/lib/admin-auth'
 import { getServiceClient } from '@/lib/supabase'
 import '@/styles/admin/dashboard.css'
 
+interface RecentOrder {
+  id: string
+  customer_name: string
+  amount_paise: number
+  status: string
+  created_at: string
+}
+
 async function getStats() {
   const supabase = getServiceClient()
 
@@ -29,7 +37,7 @@ async function getStats() {
     pendingOrders: pendingOrders ?? 0,
     pendingReviews: pendingReviews ?? 0,
     totalRevenue,
-    recentOrders: recentOrders ?? [],
+    recentOrders: (recentOrders ?? []) as RecentOrder[],
   }
 }
 
@@ -132,7 +140,7 @@ export default async function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {stats.recentOrders.map((order: any) => (
+                {stats.recentOrders.map((order) => (
                   <tr key={order.id}>
                     <td className="dash-order-id">#{order.id.slice(0, 8).toUpperCase()}</td>
                     <td>{order.customer_name}</td>
