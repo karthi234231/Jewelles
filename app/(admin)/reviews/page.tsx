@@ -34,9 +34,11 @@ function truncate(text: string, max = 150) {
 export default async function ReviewsPage({
   searchParams,
 }: {
-  searchParams: { status?: string }
+  searchParams: Promise<{ status?: string }>
 }) {
   await requireAdmin()
+
+  const { status } = await searchParams
 
   const supabase = getServiceClient()
   const { data: allReviews } = await supabase
@@ -47,7 +49,7 @@ export default async function ReviewsPage({
   const reviews = (allReviews ?? []) as Review[]
   const pendingCount = reviews.filter((r) => !r.is_approved).length
 
-  const activeStatus = searchParams.status?.toLowerCase() ?? 'all'
+  const activeStatus = status?.toLowerCase() ?? 'all'
   const filtered =
     activeStatus === 'all'
       ? reviews
