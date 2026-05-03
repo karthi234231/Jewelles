@@ -56,7 +56,7 @@ export default async function ProductsPage() {
                 const thumb = product.images && product.images.length > 0 ? product.images[0] : null
                 return (
                   <tr key={product.id}>
-                    <td>
+                    <td data-label="Image">
                       {thumb ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -72,27 +72,23 @@ export default async function ProductsPage() {
                         </div>
                       )}
                     </td>
-                    <td>
+                    <td data-label="Name">
                       <div style={{ fontWeight: 600 }}>{product.name}</div>
                       {product.subtitle && (
                         <div style={{ fontSize: 12, color: '#888', marginTop: 2 }}>{product.subtitle}</div>
                       )}
                     </td>
-                    <td style={{ textTransform: 'capitalize' }}>
+                    <td data-label="Category" style={{ textTransform: 'capitalize' }}>
                       {product.category.replace(/-/g, ' ')}
                     </td>
-                    <td>₹{product.price.toLocaleString('en-IN')}</td>
-                    <td>
+                    <td data-label="Price">₹{product.price.toLocaleString('en-IN')}</td>
+                    <td data-label="Old Price">
                       {product.oldPrice ? `₹${product.oldPrice.toLocaleString('en-IN')}` : '—'}
                     </td>
-                    <td>
+                    <td data-label="Actions">
                       <div className="admin-table-actions">
-                        <button className="admin-btn-outline" type="button">
-                          Edit
-                        </button>
-                        <button className="admin-btn-danger" type="button">
-                          Delete
-                        </button>
+                        <button className="admin-btn-outline" type="button">Edit</button>
+                        <button className="admin-btn-danger" type="button">Delete</button>
                       </div>
                     </td>
                   </tr>

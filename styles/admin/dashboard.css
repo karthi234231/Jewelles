@@ -204,5 +204,53 @@
 
 @media (max-width: 768px) {
   .dash-cards { grid-template-columns: repeat(2, 1fr); }
-  .dash-table-wrap { overflow-x: auto; }
+  .dash-actions { flex-direction: column; }
+  .dash-action-btn { width: 100%; justify-content: center; }
+
+  /* Responsive table → card layout */
+  .dash-table-wrap {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .dash-table thead { display: none; }
+  .dash-table,
+  .dash-table tbody { display: block; }
+
+  .dash-table tr {
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .dash-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 13px;
+  }
+  .dash-table td:last-child { border-bottom: none; }
+
+  .dash-table td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    margin-right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-cards { grid-template-columns: 1fr; }
 }

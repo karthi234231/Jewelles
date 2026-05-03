@@ -159,15 +159,15 @@ export default async function DashboardPage() {
               <tbody>
                 {stats.recentOrders.map((order) => (
                   <tr key={order.id}>
-                    <td className="dash-order-id">#{order.id.slice(0, 8).toUpperCase()}</td>
-                    <td>{order.customer_name}</td>
-                    <td>{formatCurrency(order.amount_paise / 100)}</td>
-                    <td>
+                    <td data-label="Order ID" className="dash-order-id">#{order.id.slice(0, 8).toUpperCase()}</td>
+                    <td data-label="Customer">{order.customer_name}</td>
+                    <td data-label="Amount">{formatCurrency(order.amount_paise / 100)}</td>
+                    <td data-label="Status">
                       <span className={`dash-status ${STATUS_COLORS[order.status] ?? ''}`}>
                         {order.status}
                       </span>
                     </td>
-                    <td className="dash-date">{formatDate(order.created_at)}</td>
+                    <td data-label="Date" className="dash-date">{formatDate(order.created_at)}</td>
                   </tr>
                 ))}
               </tbody>

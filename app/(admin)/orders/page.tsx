@@ -102,19 +102,19 @@ export default async function OrdersPage({
             <tbody>
               {filtered.map((order) => (
                 <tr key={order.id}>
-                  <td className="admin-order-id">
+                  <td data-label="Order ID" className="admin-order-id">
                     #{order.id.slice(0, 8).toUpperCase()}
                   </td>
-                  <td>{order.customer_name}</td>
-                  <td>{order.customer_phone}</td>
-                  <td>{formatCurrency(order.amount_paise)}</td>
-                  <td>
+                  <td data-label="Customer">{order.customer_name}</td>
+                  <td data-label="Phone">{order.customer_phone}</td>
+                  <td data-label="Amount">{formatCurrency(order.amount_paise)}</td>
+                  <td data-label="Status">
                     <span className={`admin-status ${STATUS_COLORS[order.status] ?? ''}`}>
                       {order.status}
                     </span>
                   </td>
-                  <td className="admin-date">{formatDate(order.created_at)}</td>
-                  <td>
+                  <td data-label="Date" className="admin-date">{formatDate(order.created_at)}</td>
+                  <td data-label="Actions">
                     <span className="admin-btn-view">View</span>
                   </td>
                 </tr>

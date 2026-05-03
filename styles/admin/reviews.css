@@ -118,3 +118,8 @@
 .admin-btn-delete:hover {
   background: #fee2e2;
 }
+
+@media (max-width: 768px) {
+  .admin-reviews-grid { grid-template-columns: 1fr; }
+  .admin-review-card { padding: 16px; }
+}
