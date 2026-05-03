@@ -49,7 +49,7 @@ export async function addProduct(prevState: string | null, formData: FormData): 
 
     if (error) return error.message
 
-    revalidateTag('products')
+    revalidateTag('products', {})
     return 'success'
   } catch (err) {
     console.error('[addProduct]', err)

@@ -69,7 +69,8 @@
       "Bash(xargs sed:*)",
       "Bash(powershell:*)",
       "Bash(powershell.exe:*)",
-      "Bash(python3 -c \"import json,sys; p=json.load\\(sys.stdin\\); print\\(f'{len\\(p\\)} products'\\); [print\\(f'  {x[\\\\\"id\\\\\"]} | {x[\\\\\"category\\\\\"]}'\\) for x in p]\")"
+      "Bash(python3 -c \"import json,sys; p=json.load\\(sys.stdin\\); print\\(f'{len\\(p\\)} products'\\); [print\\(f'  {x[\\\\\"id\\\\\"]} | {x[\\\\\"category\\\\\"]}'\\) for x in p]\")",
+      "Bash(xargs grep:*)"
     ]
   }
 }

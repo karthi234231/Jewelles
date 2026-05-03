@@ -42,7 +42,7 @@ export async function updateProduct(id: string, prevState: string | null, formDa
 
     if (error) return error.message
 
-    revalidateTag('products')
+    revalidateTag('products', {})
     return 'success'
   } catch (err) {
     console.error('[updateProduct]', err)
@@ -54,6 +54,6 @@ export async function deleteProduct(id: string): Promise<void> {
   await requireAdmin()
   const supabase = getServiceClient()
   await supabase.from('products').delete().eq('id', id)
-  revalidateTag('products')
+  revalidateTag('products', {})
   redirect('/products')
 }
