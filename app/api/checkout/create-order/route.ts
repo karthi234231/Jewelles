@@ -57,7 +57,9 @@ export async function POST(request: NextRequest) {
   }
 
   // Create Razorpay order
-  let rzpOrder: Awaited<ReturnType<InstanceType<typeof Razorpay>['orders']['create']>>
+  // Use a minimal interface — ReturnType<> resolves to void due to the callback overload
+  interface RzpCreatedOrder { id: string; amount: number | string; currency: string }
+  let rzpOrder: RzpCreatedOrder
 
   try {
     const razorpay = new Razorpay({
@@ -65,11 +67,11 @@ export async function POST(request: NextRequest) {
       key_secret: process.env.RAZORPAY_KEY_SECRET!,
     })
 
-    rzpOrder = await razorpay.orders.create({
+    rzpOrder = (await razorpay.orders.create({
       amount: body.totals.totalPaise,
       currency: 'INR',
       receipt: `rcpt_${Date.now()}`,
-    })
+    })) as unknown as RzpCreatedOrder
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Failed to create Razorpay order'
     return NextResponse.json({ error: message }, { status: 500 })
