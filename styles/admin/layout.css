@@ -160,6 +160,7 @@
 /* ---- MOBILE HEADER (hidden on desktop) ---- */
 .admin-mobile-header { display: none; }
 .admin-sidebar-close  { display: none; }
+.admin-mobile-signout { display: none; }
 
 /* ---- RESPONSIVE ---- */
 @media (max-width: 768px) {
@@ -248,6 +249,22 @@
     -webkit-tap-highlight-color: transparent;
   }
   .admin-sidebar-close:active { background: #f5f5f5; }
+
+  /* Sign out icon in mobile header */
+  .admin-mobile-signout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #832729;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .admin-mobile-signout:active { background: #fdf4f4; }
 
   /* Nav items stay vertical in drawer */
   .admin-nav { flex-direction: column; }
