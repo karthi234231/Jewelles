@@ -1,19 +1,8 @@
 'use server'
 
-import fs from 'fs'
-import path from 'path'
 import { requireAdmin } from '@/lib/admin-auth'
-
-interface Product {
-  id: string
-  name: string
-  subtitle: string
-  category: string
-  price: number
-  oldPrice?: number
-  images: string[]
-  description: string
-}
+import { getServiceClient } from '@/lib/supabase'
+import { revalidateTag } from 'next/cache'
 
 export async function addProduct(prevState: string | null, formData: FormData): Promise<string> {
   try {
@@ -27,16 +16,12 @@ export async function addProduct(prevState: string | null, formData: FormData): 
     const imageUrlsRaw = (formData.get('imageUrls') as string | null) ?? ''
     const description = (formData.get('description') as string | null)?.trim() ?? ''
 
-    if (!name) {
-      return 'Product name is required.'
-    }
+    if (!name) return 'Product name is required.'
 
     const price = parseFloat(priceRaw)
-    if (!priceRaw || isNaN(price) || price <= 0) {
-      return 'Price must be a positive number.'
-    }
+    if (!priceRaw || isNaN(price) || price <= 0) return 'Price must be a positive number.'
 
-    const oldPrice = oldPriceRaw ? parseFloat(oldPriceRaw) : undefined
+    const oldPrice = oldPriceRaw ? parseFloat(oldPriceRaw) : null
     if (oldPriceRaw && (isNaN(oldPrice!) || oldPrice! <= 0)) {
       return 'Original price must be a positive number if provided.'
     }
@@ -48,28 +33,26 @@ export async function addProduct(prevState: string | null, formData: FormData): 
 
     const id = `${category}-${Date.now()}`
 
-    const newProduct: Product = {
+    const supabase = getServiceClient()
+    const { error } = await supabase.from('products').insert({
       id,
       name,
       subtitle,
       category,
       price,
-      ...(oldPrice !== undefined && { oldPrice }),
+      old_price: oldPrice,
       images,
       description,
-    }
+      in_stock: true,
+      is_featured: false,
+    })
 
-    const filePath = path.join(process.cwd(), 'app/utils/products.json')
-    const raw = fs.readFileSync(filePath, 'utf-8')
-    const products: Product[] = JSON.parse(raw)
+    if (error) return error.message
 
-    products.push(newProduct)
-
-    fs.writeFileSync(filePath, JSON.stringify(products, null, 2), 'utf-8')
-
+    revalidateTag('products')
     return 'success'
   } catch (err) {
     console.error('[addProduct]', err)
-    return err instanceof Error ? err.message : 'An unexpected error occurred. Please try again.'
+    return err instanceof Error ? err.message : 'An unexpected error occurred.'
   }
 }

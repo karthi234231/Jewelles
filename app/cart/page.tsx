@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import CartHeader from "@/components/cart/CartHeader";
 import CartItemCard from "@/components/cart/CartItemCard";
 import OrderSummary from "@/components/cart/OrderSummary";
@@ -11,6 +12,7 @@ import { useCart } from "@/context/CartContext";
 
 export default function CartPage() {
     const { cartItems } = useCart();
+    const router = useRouter();
 
     const [appliedCode, setAppliedCode] = useState<string | null>(null);
     const [couponDiscount, setCouponDiscount] = useState(0);
@@ -32,28 +34,7 @@ export default function CartPage() {
     };
 
     const handleCheckoutClick = () => {
-        const phoneNumber = "9963489861";
-
-        let message = `🛍️ *New Order — Jewelles*\n\n`;
-        cartItems.forEach((item, i) => {
-            message += `${i + 1}. *${item.name}* × ${item.qty}\n`;
-            if (item.subtitle) message += `   _${item.subtitle}_\n`;
-            message += `   Price: ₹${(item.price * item.qty).toLocaleString("en-IN")}\n`;
-            if (item.giftWrap) message += `   🎁 Gift Wrap (+₹${50 * item.qty})\n`;
-            message += `   🔗 ${window.location.origin}/product/${item.id}\n\n`;
-        });
-        message += `━━━━━━━━━━━━━━━\n`;
-        message += `Subtotal: ₹${subtotal.toLocaleString("en-IN")}\n`;
-        if (giftWrapTotal > 0) message += `Gift Wrap: ₹${giftWrapTotal}\n`;
-        if (couponDiscount > 0) message += `Discount (${appliedCode}): -₹${couponDiscount}\n`;
-        message += `Tax (5%): ₹${tax}\n`;
-        message += `Delivery: ${shipping === 0 ? "FREE" : "₹" + shipping}\n`;
-        message += `━━━━━━━━━━━━━━━\n`;
-        message += `*TOTAL: ₹${total.toLocaleString("en-IN")}*\n\n`;
-        message += `Please confirm my order! 🙏`;
-
-        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-        window.open(whatsappUrl, "_blank");
+        router.push("/checkout");
     };
 
     const freeShippingGap = 999 - subtotal;

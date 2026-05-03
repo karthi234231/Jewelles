@@ -200,3 +200,230 @@
   .admin-tabs { gap: 6px; }
   .admin-tab { padding: 6px 12px; font-size: 12px; }
 }
+
+/* =============================================
+   Admin Order Detail Page
+   ============================================= */
+
+.order-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Timeline */
+.order-timeline {
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+  padding: 20px 24px 16px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  gap: 0;
+}
+
+.order-timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+}
+
+.order-timeline-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  border: 2px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.order-timeline-step.done .order-timeline-dot {
+  background: #832729;
+  border-color: #832729;
+}
+
+.order-timeline-step.done .order-timeline-dot::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.order-timeline-step.active .order-timeline-dot {
+  background: #832729;
+  border-color: #832729;
+  box-shadow: 0 0 0 5px rgba(131,39,41,0.15);
+}
+
+.order-timeline-connector {
+  height: 2px;
+  background: #e5e7eb;
+  flex: 1;
+  margin-top: 10px;
+  min-width: 16px;
+}
+
+.order-timeline-connector.done {
+  background: #832729;
+}
+
+.order-timeline-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #bbb;
+  margin-top: 7px;
+  text-align: center;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.order-timeline-step.done .order-timeline-label,
+.order-timeline-step.active .order-timeline-label {
+  color: #832729;
+}
+
+/* Two-column grid */
+.order-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .order-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .order-detail-right {
+    order: -1;
+  }
+}
+
+.order-detail-left,
+.order-detail-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Info cards */
+.order-detail-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.order-detail-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #aaa;
+  margin-bottom: 14px;
+}
+
+.order-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f9f9f9;
+  gap: 12px;
+}
+
+.order-detail-row:last-child { border-bottom: none; }
+
+.order-detail-row > span:first-child {
+  color: #888;
+  flex-shrink: 0;
+}
+
+.order-detail-row > strong,
+.order-detail-row > code {
+  color: #222;
+  text-align: right;
+  word-break: break-all;
+}
+
+/* Items list */
+.order-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 14px;
+}
+
+.order-item-row:last-child { border-bottom: none; }
+
+.order-item-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.order-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-items-totals {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 12px;
+}
+
+.order-items-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+  padding: 4px 0;
+}
+
+.order-grand-total {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  padding-top: 10px !important;
+  margin-top: 6px;
+  border-top: 2px solid #f0f0f0;
+}
+
+/* status-processing pill */
+.status-processing { background: #fdf4ff; color: #9333ea; }
+
+/* Sticky right panel on desktop */
+@media (min-width: 901px) {
+  .order-detail-right {
+    position: sticky;
+    top: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .order-timeline { padding: 16px 12px 12px; }
+  .order-timeline-label { font-size: 10px; }
+  .order-detail-card { padding: 16px; }
+}

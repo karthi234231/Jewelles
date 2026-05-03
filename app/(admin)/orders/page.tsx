@@ -1,5 +1,6 @@
 import { requireAdmin } from '@/lib/admin-auth'
 import { getServiceClient } from '@/lib/supabase'
+import Link from 'next/link'
 import '@/styles/admin/orders.css'
 
 interface Order {
@@ -115,7 +116,7 @@ export default async function OrdersPage({
                   </td>
                   <td data-label="Date" className="admin-date">{formatDate(order.created_at)}</td>
                   <td data-label="Actions">
-                    <span className="admin-btn-view">View</span>
+                    <Link href={`/orders/${order.id}`} className="admin-btn-view">View</Link>
                   </td>
                 </tr>
               ))}

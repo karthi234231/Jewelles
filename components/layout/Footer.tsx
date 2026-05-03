@@ -54,6 +54,7 @@ const Footer = () => {
                 <li><a href="/collections">{t('collections')}</a></li>
                 <li><a href="/cart">{t('cart')}</a></li>
                 <li><a href="/wishlist">{t('wishlist')}</a></li>
+                <li><a href="/track-order">Track Order</a></li>
                 <li><a href="/how-to-order">How to Order</a></li>
                 <li><a href="/blog">Blog</a></li>
               </ul>

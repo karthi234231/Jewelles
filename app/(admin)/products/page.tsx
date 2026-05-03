@@ -1,7 +1,6 @@
-import fs from 'fs'
-import path from 'path'
 import Link from 'next/link'
 import { requireAdmin } from '@/lib/admin-auth'
+import { getServiceClient } from '@/lib/supabase'
 import '@/styles/admin/products.css'
 
 interface Product {
@@ -10,17 +9,22 @@ interface Product {
   subtitle?: string
   category: string
   price: number
-  oldPrice?: number
+  old_price?: number
   images?: string[]
   description?: string
+  in_stock?: boolean
 }
 
 export default async function ProductsPage() {
   await requireAdmin()
 
-  const filePath = path.join(process.cwd(), 'app/utils/products.json')
-  const raw = fs.readFileSync(filePath, 'utf-8')
-  const products: Product[] = JSON.parse(raw)
+  const supabase = getServiceClient()
+  const { data } = await supabase
+    .from('products')
+    .select('id, name, subtitle, category, price, old_price, images, in_stock')
+    .order('created_at', { ascending: false })
+
+  const products: Product[] = data ?? []
 
   return (
     <div>
@@ -83,12 +87,14 @@ export default async function ProductsPage() {
                     </td>
                     <td data-label="Price">₹{product.price.toLocaleString('en-IN')}</td>
                     <td data-label="Old Price">
-                      {product.oldPrice ? `₹${product.oldPrice.toLocaleString('en-IN')}` : '—'}
+                      {product.old_price ? `₹${product.old_price.toLocaleString('en-IN')}` : '—'}
                     </td>
                     <td data-label="Actions">
                       <div className="admin-table-actions">
-                        <button className="admin-btn-outline" type="button">Edit</button>
-                        <button className="admin-btn-danger" type="button">Delete</button>
+                        <Link href={`/products/${product.id}`} className="admin-btn-outline">Edit</Link>
+                        <form action={`/api/admin/delete-product?id=${product.id}`} method="POST" style={{ display: 'inline' }}>
+                          <button className="admin-btn-danger" type="submit">Delete</button>
+                        </form>
                       </div>
                     </td>
                   </tr>

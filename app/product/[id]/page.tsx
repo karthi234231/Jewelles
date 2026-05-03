@@ -1,38 +1,30 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import products from "@/app/utils/products.json";
+import { getAllProducts, getProductById } from "@/lib/products";
 import ProductPage from "./ProductPage";
 import { ProductJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 /** Base URL resolved from env, falling back to production domain. */
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://jewelles.com";
 
+export const revalidate = 60;
+
 // ─── Static params ────────────────────────────────────────────────────────────
 
-/**
- * Pre-renders every product page at build time.
- * Returns the full list of product IDs so Next.js can statically generate
- * each /product/[id] route.
- */
-export function generateStaticParams(): { id: string }[] {
+export async function generateStaticParams(): Promise<{ id: string }[]> {
+  const products = await getAllProducts();
   return products.map((p) => ({ id: p.id }));
 }
 
 // ─── generateMetadata ─────────────────────────────────────────────────────────
 
-/**
- * Generates per-product <head> metadata consumed by Next.js.
- *
- * Sets the page title, meta description, keyword list, OpenGraph tags,
- * Twitter Card, and canonical URL for each product detail page.
- */
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const product = products.find((p) => p.id === id);
+  const product = await getProductById(id);
 
   if (!product) {
     // Return minimal metadata — the page render will call notFound().
@@ -122,14 +114,15 @@ export default async function ProductRoute({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = products.find((p) => p.id === id);
+  const product = await getProductById(id);
 
   if (!product) {
     notFound();
   }
 
+  const allProducts = await getAllProducts();
   // Pass up to 4 related products from the same category (excluding current).
-  const relatedProducts = products
+  const relatedProducts = allProducts
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);
 
