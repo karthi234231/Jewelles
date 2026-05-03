@@ -37,9 +37,11 @@ function formatDate(iso: string) {
 export default async function OrdersPage({
   searchParams,
 }: {
-  searchParams: { status?: string }
+  searchParams: Promise<{ status?: string }>
 }) {
   await requireAdmin()
+
+  const { status } = await searchParams
 
   const supabase = getServiceClient()
   const { data: allOrders } = await supabase
@@ -49,7 +51,7 @@ export default async function OrdersPage({
 
   const orders = (allOrders ?? []) as Order[]
 
-  const activeStatus = searchParams.status?.toLowerCase() ?? 'all'
+  const activeStatus = status?.toLowerCase() ?? 'all'
   const filtered =
     activeStatus === 'all'
       ? orders
