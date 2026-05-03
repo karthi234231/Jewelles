@@ -34,7 +34,7 @@ export default function SplashProvider({ children }: { children: React.ReactNode
 
             {/* Brand name */}
             <div className="splash-logo-text" aria-label="Jewelles">
-              JO<span>JEWELLS</span>
+              Je<span>welles</span>
             </div>
 
             {/* Tagline */}
