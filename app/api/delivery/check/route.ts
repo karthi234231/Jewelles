@@ -42,9 +42,9 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
-/* ─── Local pincodes (Bhimavaram area) ──────────────────────────────────── */
+/* ─── Local pincodes (Visakhapatnam area) ───────────────────────────────── */
 
-const LOCAL_PINCODES = new Set(["534201", "534202", "534203", "534204", "534205", "534206"]);
+const LOCAL_PINCODES = new Set(["530001", "530002", "530003", "530004", "530005", "530006", "530007", "530008", "530016", "530017"]);
 
 /* ─── Route handler ──────────────────────────────────────────────────────── */
 
@@ -73,7 +73,7 @@ export async function GET(request: NextRequest): Promise<NextResponse<DeliveryRe
     );
   }
 
-  // ── Local (Bhimavaram) ──
+  // ── Local (Visakhapatnam) ──
   if (LOCAL_PINCODES.has(pincode)) {
     return NextResponse.json({
       available: true,

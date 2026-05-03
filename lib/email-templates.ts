@@ -78,7 +78,7 @@ function layout(title: string, bodyHtml: string): string {
                 <a href="tel:+919963489861" style="color:#832729;text-decoration:none;">+91 9963489861</a>
               </p>
               <p style="margin:8px 0 0;font-size:11px;color:#bbb;">
-                © 2026 Jewelles, Bhimavaram. All rights reserved.
+                © 2026 Jewelles, Visakhapatnam. All rights reserved.
               </p>
             </td>
           </tr>

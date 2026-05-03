@@ -45,7 +45,7 @@ const STEPS: Step[] = [
     num: 4,
     icon: "✅",
     title: "Confirm & Pay",
-    desc: "Our team will confirm your order within 1–2 hours. We'll share payment details (UPI, bank transfer, or cash on delivery in Bhimavaram area).",
+    desc: "Our team will confirm your order within 1–2 hours. We'll share payment details (UPI, bank transfer, or cash on delivery in Visakhapatnam area).",
     action: null,
     note: null,
   },
@@ -53,12 +53,12 @@ const STEPS: Step[] = [
 
 const FAQS = [
   {
-    q: "Do you deliver outside Bhimavaram?",
+    q: "Do you deliver outside Visakhapatnam?",
     a: "Yes! We deliver across Andhra Pradesh and all major Indian cities. Delivery takes 3–5 business days.",
   },
   {
     q: "What payment methods do you accept?",
-    a: "We accept UPI (GPay, PhonePe, Paytm), bank transfer, and cash on delivery (Bhimavaram only).",
+    a: "We accept UPI (GPay, PhonePe, Paytm), bank transfer, and cash on delivery (Visakhapatnam only).",
   },
   {
     q: "Can I return or exchange?",

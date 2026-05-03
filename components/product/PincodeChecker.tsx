@@ -153,7 +153,7 @@ export default function PincodeChecker({ productId: _productId }: PincodeChecker
                 </span>
                 {result.label
                   ? isLocal
-                    ? "Same-day delivery available (Bhimavaram area)"
+                    ? "Same-day delivery available (Visakhapatnam area)"
                     : `Estimated delivery in ${result.label}`
                   : "Delivery available"}
               </span>

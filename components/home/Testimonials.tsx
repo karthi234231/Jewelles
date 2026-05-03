@@ -27,7 +27,7 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     name: "Sunitha Devi",
-    location: "Bhimavaram",
+    location: "Visakhapatnam",
     rating: 5,
     text: "Ordered Ganesh idol for housewarming. The craftsmanship is exceptional. WhatsApp ordering was so easy - highly recommended!",
     avatarColor: "#22863a",

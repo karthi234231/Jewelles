@@ -23,7 +23,7 @@ export default function HeroBanner() {
 
       <div ref={contentRef} className="hero-content">
         {/* Establishment tag */}
-        <span className="hero-tag">Est. 2020 · Bhimavaram, Andhra Pradesh</span>
+        <span className="hero-tag">Est. 2020 · Visakhapatnam, Andhra Pradesh</span>
 
         {/* Main heading */}
         <h1 className="hero-heading">
@@ -49,7 +49,7 @@ export default function HeroBanner() {
         </div>
 
         {/* Footer tag line */}
-        <p className="hero-footer">Est. 2020 · Bhimavaram, Andhra Pradesh</p>
+        <p className="hero-footer">Est. 2020 · Visakhapatnam, Andhra Pradesh</p>
       </div>
     </section>
   );

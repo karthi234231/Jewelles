@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
-import { useActionState, useEffect, useState } from 'react'
+import { useParams, useSearchParams } from 'next/navigation'
+import { useActionState, useEffect, useState, Suspense } from 'react'
 import { updateProduct, deleteProduct } from './actions'
 import '@/styles/admin/products.css'
 
@@ -33,9 +33,11 @@ interface Product {
   is_featured: boolean
 }
 
-export default function EditProductPage() {
+function EditProductInner() {
   const params = useParams()
+  const searchParams = useSearchParams()
   const id = params.id as string
+  const urlError = searchParams.get('error')
 
   const [product, setProduct] = useState<Product | null>(null)
   const [loading, setLoading] = useState(true)
@@ -63,6 +65,7 @@ export default function EditProductPage() {
 
       {isSuccess && <div className="admin-success-msg">Product updated successfully!</div>}
       {isError && <div className="admin-error-msg">{state}</div>}
+      {urlError && <div className="admin-error-msg">Delete failed: {urlError}</div>}
 
       <div className="admin-form-card">
         <form action={formAction}>
@@ -150,5 +153,13 @@ export default function EditProductPage() {
         </form>
       </div>
     </div>
+  )
+}
+
+export default function EditProductPage() {
+  return (
+    <Suspense fallback={<div style={{ padding: 32, color: '#888' }}>Loading...</div>}>
+      <EditProductInner />
+    </Suspense>
   )
 }

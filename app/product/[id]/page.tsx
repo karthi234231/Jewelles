@@ -41,7 +41,7 @@ export async function generateMetadata({
     product.description?.trim() ||
     `${product.name} — ${product.subtitle ?? ""} | ${
       product.category ?? "Jewelry"
-    } collection at Jewelles, Bhimavaram.`.trim();
+    } collection at Jewelles, Visakhapatnam.`.trim();
 
   // Keywords: tokenise product name + fixed terms.
   const nameWords = product.name
@@ -55,7 +55,7 @@ export async function generateMetadata({
     "jewelry",
     "jewellery",
     "Jewelles",
-    "Bhimavaram",
+    "Visakhapatnam",
     "silver",
     "gold",
     "handcrafted",

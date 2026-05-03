@@ -53,7 +53,10 @@ export async function updateProduct(id: string, prevState: string | null, formDa
 export async function deleteProduct(id: string): Promise<void> {
   await requireAdmin()
   const supabase = getServiceClient()
-  await supabase.from('products').delete().eq('id', id)
+  const { error } = await supabase.from('products').delete().eq('id', id)
+  if (error) {
+    redirect(`/products/${id}?error=${encodeURIComponent(error.message)}`)
+  }
   revalidateTag('products', {})
   redirect('/products')
 }
